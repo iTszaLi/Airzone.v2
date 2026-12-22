@@ -28,9 +28,11 @@ top.addEventListener('click', () => scrollTo({ top: 0, behavior: calm ? 'auto' :
 const peek = $('.peek');
 if (peek && mouse && !calm) {
   document.body.append(peek); const px = gsap.quickTo(peek, 'x', { duration: .5, ease: 'power3' }), py = gsap.quickTo(peek, 'y', { duration: .5, ease: 'power3' });
+  // `jump` places it at the cursor at once, so it never flies in from the corner of the page
+  const follow = (e: PointerEvent, jump = false) => { const x = Math.min(innerWidth - 320, e.clientX + 28), y = Math.max(90, e.clientY - 110); if (jump) { gsap.set(peek, { x, y }); px(x, x); py(y, y); } else { px(x); py(y); } };
   $$('[data-peek] summary').forEach(s => { const d = s.parentElement as HTMLDetailsElement;
-    s.addEventListener('pointermove', e => { px(e.clientX + 28); py(e.clientY - 110); });
-    s.addEventListener('pointerenter', () => { if (d.open) return; $$('div', peek).forEach(x => x.classList.toggle('on', x.dataset.for === d.dataset.peek)); peek.classList.add('on'); });
+    s.addEventListener('pointermove', e => follow(e as PointerEvent));
+    s.addEventListener('pointerenter', e => { if (d.open) return; if (!peek.classList.contains('on')) follow(e as PointerEvent, true); $$('div', peek).forEach(x => x.classList.toggle('on', x.dataset.for === d.dataset.peek)); peek.classList.add('on'); });
     ['pointerleave', 'click'].forEach(ev => s.addEventListener(ev, () => peek.classList.remove('on'))); });
 }
 // Commitments carousel

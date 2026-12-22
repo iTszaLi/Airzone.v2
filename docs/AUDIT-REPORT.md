@@ -27,6 +27,7 @@ There is no login, database, payment, file upload or server code in this site, s
 | Browser errors on devices without 3D graphics | `home.ts` |
 | Old addresses of the current site would have shown "not found" | `vercel.json` redirects |
 | Shipment box read like live tracking | `Logistics.astro`: now says staff reply on WhatsApp |
+| Service hover picture flew in from the top-left corner of the page | `motion.ts` |
 
 ## 3. Visual and responsive
 
@@ -56,7 +57,7 @@ See KEYWORD-MAP.csv, LOCAL-SEO.md, AI-SEARCH.md, MEASUREMENT.md and CONTENT-ROAD
 
 ## 6. Automated tests
 
-`npm test`: **67 passed, 0 failed**. They cover accessibility rules (WCAG A and AA, by axe), overflow, links, phone numbers, headers, redirects, 404, titles, menus, forms, language switching, reduced motion and the map vehicles. Lighthouse accessibility: 100 on home, logistics and customs clearance; 96 on travel, where it measured text contrast during a fade.
+`npm test`: **68 passed, 0 failed**. They cover accessibility rules (WCAG A and AA, by axe), overflow, links, phone numbers, headers, redirects, 404, titles, menus, forms, language switching, reduced motion and the map vehicles. Lighthouse accessibility: 100 on home, logistics and customs clearance; 96 on travel, where it measured text contrast during a fade.
 
 Not tested: real iPhones and Android phones, Safari, screen readers used by a person, and actually sending a WhatsApp message or email.
 
@@ -69,7 +70,7 @@ Not tested: real iPhones and Android phones, Safari, screen readers used by a pe
 | Which GCC road routes are actually run | Logistics |
 | Authority to arrange Umrah and visa help, and the travel licence | Travel |
 | CR and VAT numbers, office hours | Management |
-| Written permission for the five photos supplied by chat (Türkiye, Maldives, France, Malaysia, UK), and for the Eiffel Tower lit at night, whose lighting has its own rights | Management |
+| Written permission for the six photos supplied by chat (Turkey, Maldives, France, Malaysia, UK, and the container port, which also shows other companies' names: Maersk, MSC, Hanjin), and for the Eiffel Tower lit at night, whose lighting has its own rights | Management |
 | Privacy notice and terms | Saudi lawyer |
 | Arabic wording | Native reader |
 | Real photos of Airzone trucks, stores and staff | Management |

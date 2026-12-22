@@ -2,10 +2,10 @@
  *  moved in map coordinates so they stay on their sea lane and road at every screen size. */
 import meta from '../data/map-vehicles.json';
 type View = { s: number; vx: number; vy: number; W: number };
-type Kind = 'ship' | 'truck';
+type Kind = 'ship' | 'ship-east' | 'ship-west' | 'truck';
 /** The part of each route used, [start, end] from 0 to 1, chosen so vehicles never pass under a place name. */
-const part: Record<Kind, Record<'big' | 'wide' | 'mid' | 'small', [number, number]>> = { ship: { big: [.12, .93], wide: [.12, .93], mid: [.02, .5], small: [.18, .38] }, truck: { big: [.43, .68], wide: [.25, .63], mid: [.14, .56], small: [.16, .58] } };
-const lap = { ship: 38, truck: 26 }, first = { ship: .45, truck: .3 }, TILT = Math.sin(43 * Math.PI / 180);
+const part: Record<Kind, Record<'big' | 'wide' | 'mid' | 'small', [number, number]>> = { ship: { big: [.12, .93], wide: [.12, .93], mid: [.02, .5], small: [.18, .38] }, 'ship-east': { big: [0, 1], wide: [0, 1], mid: [0, 1], small: [0, 1] }, 'ship-west': { big: [0, 1], wide: [0, 1], mid: [0, 1], small: [0, 1] }, truck: { big: [.43, .68], wide: [.25, .63], mid: [.14, .56], small: [.16, .58] } };
+const lap = { ship: 38, 'ship-east': 46, 'ship-west': 52, truck: 26 }, first = { ship: .45, 'ship-east': .4, 'ship-west': .3, truck: .3 }, TILT = Math.sin(43 * Math.PI / 180);
 
 export function startFleet(net: HTMLElement, calm: boolean) {
   let view: View | null = null, clock = 0, last = 0;
@@ -14,7 +14,7 @@ export function startFleet(net: HTMLElement, calm: boolean) {
     const pts = Array.from({ length: N + 1 }, (_, i) => { const p = path.getPointAtLength(len * i / N); return [p.x, p.y]; });
     return { el, kind, m: meta[kind], lit: [...net.querySelectorAll<SVGPathElement>(`[data-lit=${kind}]`)], pts, N, frame: -1 };
   }), still = [...net.querySelectorAll<HTMLElement>('[data-stack]')];
-  const width = () => view!.W > 900 ? { ship: 66, truck: 54, stack: 25 } : { ship: 38, truck: 34, stack: 16 }, grow = () => view!.W > 900 ? Math.min(1.45, Math.max(.9, view!.s / 1.07)) : Math.min(1.5, Math.max(1, view!.s / .5));
+  const width = () => view!.W > 900 ? { ship: 66, 'ship-east': 64, 'ship-west': 58, truck: 54, stack: 25 } : { ship: 38, 'ship-east': 36, 'ship-west': 34, truck: 34, stack: 16 }, grow = () => view!.W > 900 ? Math.min(1.45, Math.max(.9, view!.s / 1.07)) : Math.min(1.5, Math.max(1, view!.s / .5));
   const draw = () => {
     if (!view) return; const { s, vx, vy, W } = view, size = W > 1500 ? 'big' : W > 1240 ? 'wide' : W > 900 ? 'mid' : 'small';
     for (const u of units) {

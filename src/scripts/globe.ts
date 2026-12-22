@@ -148,7 +148,7 @@ export function startGlobe(host: HTMLElement, labels: HTMLElement, calm: boolean
     cam.position.copy(vec(cur.lat + ptr.y * 6, cur.lng + drift + ptr.x * -8, cur.dist)); cam.up.set(0, 1, 0); cam.lookAt(0, 0, 0);
     cam.fov = cur.fov * (wide ? 1 : Math.min(1.5, Math.max(1, .95 / cam.aspect)));
     // Wide screens hold the Earth on the right; narrow ones in the lower half
-    cam.setViewOffset(W, H, wide ? -W * .22 * side : 0, wide ? -H * .06 * (1 - cur.mix) : -H * (.2 + .15 * (1 - cur.mix)), W, H);
+    cam.setViewOffset(W, H, wide ? -W * .22 * side : 0, wide ? -H * .06 * (1 - cur.mix) : -H * (.215 + .15 * (1 - cur.mix)), W, H);
     cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     U.eye.value.copy(cam.position); U.haze.value = .42 + .5 * cur.mix; if (!calm) U.spin.value = age * .00035;
     fades.forEach(f => { f.u.value += (1 - f.u.value) * (calm ? 1 : 1 - Math.exp(-dt * 2.2)); });

@@ -127,7 +127,7 @@
  "cappadocia": {
   "w": 1920,
   "h": 1440,
-  "alt": "Hot-air balloons over the rock formations of Cappadocia, Türkiye",
+  "alt": "Hot-air balloons over the rock formations of Cappadocia, Turkey",
   "altAr": "مناطيد الهواء الساخن فوق التكوينات الصخرية في كابادوكيا بتركيا",
   "credit": "Netha Hussain",
   "license": "CC0",
@@ -273,7 +273,8 @@
   "alt": "Istanbul skyline with ferries on the water at sunset",
   "altAr": "أفق إسطنبول والعبّارات على الماء عند الغروب",
   "credit": "Supplied by Airzone Group",
-  "license": "Licence to be confirmed before launch"
+  "license": "Licence to be confirmed before launch",
+  "focus": "61% 50%"
  },
  "maldives-villa": {
   "w": 1400,
@@ -293,17 +294,27 @@
  },
  "kuala-lumpur-towers": {
   "w": 1400,
-  "h": 1110,
+  "h": 1575,
   "alt": "The Petronas Towers and the Kuala Lumpur skyline",
   "altAr": "برجا بتروناس وأفق كوالالمبور",
   "credit": "Supplied by Airzone Group",
-  "license": "Licence to be confirmed before launch"
+  "license": "Licence to be confirmed before launch",
+  "focus": "4% 100%"
  },
  "london-big-ben": {
   "w": 1400,
   "h": 1110,
   "alt": "Big Ben, Westminster Bridge and the River Thames in London",
   "altAr": "ساعة بيغ بن وجسر وستمنستر ونهر التايمز في لندن",
+  "credit": "Supplied by Airzone Group",
+  "license": "Licence to be confirmed before launch"
+ },
+ "container-port": {
+  "w": 2200,
+  "h": 1760,
+  "wide": 2200,
+  "alt": "Container ship being loaded by red cranes at a port",
+  "altAr": "سفينة حاويات تُحمَّل برافعات حمراء في ميناء",
   "credit": "Supplied by Airzone Group",
   "license": "Licence to be confirmed before launch"
  }

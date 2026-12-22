@@ -9,7 +9,7 @@ The group has two businesses, and the site must always present both:
 
 ## Rules from the owner
 
-- Same logos, phone numbers, WhatsApp numbers and emails as the current site. They live only in `src/data/contacts.ts`. Never change a phone or WhatsApp number. Exception made by the owner on 22 Dec 2026: 058 367 1739 is not used on this site; logistics uses only +966 50 226 0256.
+- Same logos, phone numbers, WhatsApp numbers and emails as the current site. They live only in `src/data/contacts.ts`. Never change a phone or WhatsApp number. Set by the owner on 22 Dec 2026 (replaces an earlier choice that day): Logistics calls use +966 58 367 1739; Logistics WhatsApp is +966 50 226 0256.
 - The look must be modern, cinematic and full of motion. The first version (white, flat, static) was rejected as "plain and old".
 - The owner asked for the 40 animations listed in `docs/ANIMATIONS.md`. Keep them working, except the custom cursor, which the owner had removed.
 - The owner removed exhibition cargo and ATA Carnet from the services, and the phone number from the top bar (22 Dec 2026). Do not add them back.
@@ -37,7 +37,9 @@ Astro 7 (static), plain CSS, TypeScript, GSAP (ScrollTrigger, SplitText, DrawSVG
 - The destinations row is pinned and moves sideways only from 901px wide; phones swipe it.
 
 - Service pages: `src/data/services-logistics.json`, `services-travel.ts`, `src/views/Service.astro`.
-- Map ship, trailer, containers: 3D models in `tools/map-vehicles`, pre-rendered to `public/assets/map`, moved by `src/scripts/fleet.ts`. They must stay on water or road and clear of place names (tested).
+- Hero logos (owner's request, 22 Dec 2026): Logistics logo above the map headline, Travel logo above the globe headline.
+- Destination windows named by country where the owner asked: Turkey, Malaysia. Photo crop points are `focus` in `photos.json`.
+- Map ships (one in the Red Sea, two in the Arabian Sea; one of those hidden below 1240px), trailer, containers: 3D models in `tools/map-vehicles`, pre-rendered to `public/assets/map`, moved by `src/scripts/fleet.ts`. They must stay on water or road and clear of place names (tested).
 - Globe jets: `src/scripts/plane.ts` (model) and `globe.ts` (`jets`). Three on phones, four elsewhere.
 - Security headers: `npm run build && npm run headers` rewrites `vercel.json`; repeat after changing the inline script in `Base.astro`. Test everything with `npm test`.
 - Reports and plans are in `docs/`, starting with `AUDIT-REPORT.md`.

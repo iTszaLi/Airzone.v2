@@ -7,11 +7,11 @@ const box = (g, w, h, d, x, y, z, m, ry = 0) => { const b = new T.Mesh(new T.Box
 const ribs = c => { const k = document.createElement('canvas'); k.width = 256; k.height = 64; const g = k.getContext('2d'), col = new T.Color(c); g.fillStyle = `#${col.getHexString()}`; g.fillRect(0, 0, 256, 64); for (let x = 0; x < 256; x += 12) { g.fillStyle = 'rgba(0,0,0,.26)'; g.fillRect(x, 3, 4, 58); g.fillStyle = 'rgba(255,255,255,.16)'; g.fillRect(x + 5, 3, 3, 58); } g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(0, 0, 256, 3); g.fillRect(0, 61, 256, 3); const t = new T.CanvasTexture(k); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return new T.MeshStandardMaterial({ map: t, roughness: .55, metalness: .1 }); };
 const blue = '#1553b8', cols = ['#1553b8', '#b3262b', '#e9ecef', '#1f7a4d', '#d9772b', '#0f3a86', '#7b8794', '#c9ccd1'].map(ribs);
 
-export function ship() {
+export function ship(seed = 3) {
   const g = new T.Group(), L = 10, B = 1.5, s = new T.Shape(); s.moveTo(-L / 2, -B / 2 * .86); s.lineTo(L * .27, -B / 2); s.quadraticCurveTo(L * .44, -B / 2 * .9, L / 2, 0); s.quadraticCurveTo(L * .44, B / 2 * .9, L * .27, B / 2); s.lineTo(-L / 2, B / 2 * .86); s.closePath();
   const hull = (h, y, c, k = 1) => { const e = new T.Mesh(new T.ExtrudeGeometry(s, { depth: h, bevelEnabled: false, curveSegments: 18 }), mat(c, .5, .15)); e.rotation.x = -Math.PI / 2; e.scale.set(k, k, 1); e.position.y = y; e.castShadow = e.receiveShadow = true; g.add(e); };
   hull(.16, 0, '#9c2a25', .985); hull(.62, .16, '#0f2f66'); hull(.05, .78, '#e8edf3', 1.004); hull(.02, .83, '#7d3b32', .985);
-  let n = 3; const rnd = () => (n = (n * 16807) % 2147483647) / 2147483647;
+  let n = seed; const rnd = () => (n = (n * 16807) % 2147483647) / 2147483647;
   for (let bay = 0; bay < 11; bay++) { const x = 3.35 - bay * .66 - (bay > 7 ? .95 : 0); if (x < -4.7) break; const across = bay < 1 ? 3 : 5, high = bay < 1 ? 2 : bay < 2 ? 3 : 3 + (rnd() > .5 ? 1 : 0); for (let a = 0; a < across; a++) for (let h = 0; h < high - (rnd() > .72 ? 1 : 0); h++) box(g, .61, .255, .245, x, .85 + h * .26, (a - (across - 1) / 2) * .258, cols[Math.floor(rnd() * cols.length)]); }
   const w = mat('#f4f6f8', .45), glass = mat('#16324f', .2, .4); box(g, .52, 1.75, 1.16, -2.33, .84, 0, w); box(g, .5, .16, 1.62, -2.31, 2.5, 0, w); box(g, .06, .15, 1.5, -2.05, 2.36, 0, glass); for (let i = 0; i < 4; i++) box(g, .02, .07, .95, -2.065, 1.12 + i * .3, 0, glass);
   box(g, .44, 1.35, .6, -2.98, .84, 0, mat('#123f8f', .5)); box(g, .46, .2, .62, -2.98, 1.75, 0, w); box(g, .05, .62, .05, -2.33, 2.65, 0, w); box(g, .05, .5, .05, 4.35, .84, 0, w);
@@ -31,11 +31,11 @@ export function truck() {
 }
 export function stack() { const g = new T.Group(); [[0, 0, 0, 0], [0, 0, 1.12, 1], [0, 0, 2.24, 5], [0, 1, .1, 2], [0, 1, 1.22, 0], [.1, 2, .6, 4], [2.75, 0, .2, 3], [2.75, 0, 1.32, 5], [2.75, 1, .7, 1]].forEach(([x, l, z, c]) => box(g, 2.6, 1.08, 1.04, x, l * 1.09, z, cols[c])); return g; }
 
-window.shoot = async ({ kind, headings, span, w, h, soft }) => {
+window.shoot = async ({ kind, seed, headings, span, w, h, soft }) => {
   const r = new T.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }), S = 3; r.setSize(w * S, h * S); r.setClearColor(0, 0); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.12;
   const sc = new T.Scene(), e = 43 * Math.PI / 180, cam = new T.OrthographicCamera(-span / 2, span / 2, span * h / w / 2, -span * h / w / 2, .1, 200); cam.position.set(0, Math.sin(e) * 60, Math.cos(e) * 60); cam.lookAt(0, kind === 'ship' ? .5 : 1, 0);
   sc.add(new T.HemisphereLight('#dfeeff', kind === 'ship' ? '#2a6f94' : '#c69a63', 1.5)); const sun = new T.DirectionalLight('#fff2dc', 3.4); sun.position.set(-14, 26, -7); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); const q = span * .8; Object.assign(sun.shadow.camera, { left: -q, right: q, top: q, bottom: -q, near: 1, far: 90 }); sun.shadow.radius = 5; sun.shadow.bias = -.0006; sun.shadow.normalBias = .02; sc.add(sun);
   const floor = new T.Mesh(new T.PlaneGeometry(400, 400), new T.ShadowMaterial({ opacity: soft ?? .42, color: kind === 'ship' ? '#02182c' : '#2a1605' })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; sc.add(floor);
-  const m = { ship, truck, stack }[kind](); sc.add(m); const out = []; for (const a of headings) { m.rotation.y = a; r.render(sc, cam); out.push(r.domElement.toDataURL('image/png')); } r.dispose(); return out; };
+  const m = { ship, truck, stack }[kind](seed); sc.add(m); const out = []; for (const a of headings) { m.rotation.y = a; r.render(sc, cam); out.push(r.domElement.toDataURL('image/png')); } r.dispose(); return out; };
 document.title = 'ready';
 </script>
