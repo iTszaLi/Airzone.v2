@@ -26,7 +26,7 @@ if (!calm) {
     gsap.fromTo(w, { clipPath: 'inset(8% 5% 0% 5% round 56px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: w, start: 'top bottom', end: 'top top', scrub: true } });
     gsap.fromTo(img, { scale: 1.22 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: w, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
-  gsap.fromTo('.vowline span', { opacity: .16 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '.vowline', start: 'top 78%', end: 'bottom 52%', scrub: true } });
+  gsap.fromTo('.vow-l span', { opacity: .16 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '.vowline', start: 'top 78%', end: 'bottom 60%', scrub: true } });
   gsap.fromTo('.vowscene img', { yPercent: -10 }, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.vowscene', start: 'top bottom', end: 'bottom top', scrub: true } });
 }
 // Light follows the pointer across the service tiles

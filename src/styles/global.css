@@ -297,3 +297,6 @@ details { interpolate-size: allow-keywords; } @media (prefers-reduced-motion: no
 @media (max-width: 1240px) { .net-fleet .ship-west, .net-ways [data-way=ship-west], .net-ways [data-lit=ship-west] { display: none; } }
 @media (max-width: 520px) { .says .btn { padding-inline: 17px; } }
 @media (max-width: 1100px) { .lhero::before, [dir=rtl] .lhero::before { background: linear-gradient(rgb(4 14 38 / .8), rgb(4 16 44 / .76)); } }
+/* Three short promises over the Riyadh skyline: moderate size, one per line, darker behind the words */
+.vowline, [lang=ar] .vowline { position: relative; z-index: 1; font-size: clamp(25px, 3.3vw, 54px); font-stretch: 108%; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; text-wrap: balance; } .vow-l { display: block; } .vow-l + .vow-l { margin-top: .5em; }
+.vowscene::before { background: linear-gradient(90deg, rgb(4 10 24 / .72), rgb(4 10 24 / .35) 55%, transparent 80%), linear-gradient(var(--bg), rgb(4 10 24 / .34) 30%, rgb(4 10 24 / .4) 70%, var(--bg)); } [dir=rtl] .vowscene::before { background: linear-gradient(270deg, rgb(4 10 24 / .72), rgb(4 10 24 / .35) 55%, transparent 80%), linear-gradient(var(--bg), rgb(4 10 24 / .34) 30%, rgb(4 10 24 / .4) 70%, var(--bg)); }

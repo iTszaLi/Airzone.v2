@@ -8,7 +8,7 @@ import { pair, to, type Lang } from '../i18n';
 import { getTravel } from '../data/travel';
 interface Props { lang: Lang }
 const { lang } = Astro.props, T = pair(lang), L = to(lang), { windows } = getTravel(lang), B = '/assets/brand/';
-const vow = T('Clear communication. Realistic commitments. Everything confirmed in writing before work begins.', 'تواصل واضح. التزامات واقعية. وكل شيء مؤكد كتابياً قبل بدء العمل.').split(' ');
+const vow = T('Clear communication.|Realistic commitments.|Everything in writing before work begins.', 'تواصل واضح.|التزامات واقعية.|كل شيء مكتوب قبل بدء العمل.').split('|');
 const stats: [string, string][] = [['2', T('companies in one group', 'شركتان في مجموعة واحدة')], ['4', T('Saudi cities with warehousing', 'مدن سعودية للتخزين')], ['6', T('countries reached by road', 'دول نصل إليها براً')], ['9', T('vehicle types to choose from', 'أنواع مركبات تختار منها')]];
 ---
 <Base lang={lang} title={T('Airzone Group | Logistics and travel in Saudi Arabia', 'مجموعة إيرزون | اللوجستية والسفر في المملكة العربية السعودية')} description={T('Airzone Group is two businesses in Saudi Arabia: Airzone Logistics for customs, freight, transport and storage, and Airzone Travel & Tourism for holidays and business trips.', 'مجموعة إيرزون شركتان في المملكة: إيرزون للخدمات اللوجستية للجمارك والشحن والنقل والتخزين، وإيرزون للسفر والسياحة للعطلات ورحلات العمل.')}>
@@ -74,7 +74,7 @@ const stats: [string, string][] = [['2', T('companies in one group', 'شركتا
     <ul class="rail" dir="ltr" tabindex="0" aria-label={T('Destinations', 'الوجهات')}>{windows.map(w => <li dir="auto"><a href={L(`/travel?to=${encodeURIComponent(w.id)}#pass`)}><Photo name={w.photo} sizes="(max-width:820px) 74vw, 420px" /><div><h3>{w.id}</h3><p>{w.text}</p></div></a></li>)}</ul>
   </section>
 
-  <section class="vowscene"><canvas class="dust" aria-hidden="true"></canvas><Photo name="riyadh-skyline" /><p class="vowline wrap">{vow.map(w => <><span>{w}</span>{' '}</>)}</p></section>
+  <section class="vowscene"><canvas class="dust" aria-hidden="true"></canvas><Photo name="riyadh-skyline" /><p class="vowline wrap">{vow.map(line => <span class="vow-l">{line.split(' ').map(w => <><span>{w}</span>{' '}</>)}</span>)}</p></section>
   <section class="talk aurora"><i class="au a1"></i><i class="au a2"></i><i class="au a3"></i><div class="wrap"><h2 class="h2">{T('Talk to the right team', 'تحدث إلى الفريق المناسب')}</h2><ContactDocs lang={lang} /></div></section>
   <script>import '../scripts/home.ts';</script>
 </Base>
