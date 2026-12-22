@@ -4,7 +4,6 @@ const wa = (digits: string, text: string) => `https://wa.me/${digits}?text=${enc
 export const logistics = {
   name: 'Airzone Logistics',
   phone: { label: '+966 50 226 0256', href: 'tel:+966502260256' },
-  phone2: { label: '058 367 1739', href: 'tel:0583671739' },
   whatsapp: '966502260256',
   whatsappLabel: '+966 50 226 0256',
   email: 'info@airzonelogistics.net',

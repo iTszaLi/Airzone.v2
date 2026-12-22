@@ -9,7 +9,7 @@ The group has two businesses, and the site must always present both:
 
 ## Rules from the owner
 
-- Same logos, phone numbers, WhatsApp numbers and emails as the current site. They live only in `src/data/contacts.ts`. Never change a phone or WhatsApp number.
+- Same logos, phone numbers, WhatsApp numbers and emails as the current site. They live only in `src/data/contacts.ts`. Never change a phone or WhatsApp number. Exception made by the owner on 22 Dec 2026: 058 367 1739 is not used on this site; logistics uses only +966 50 226 0256.
 - The look must be modern, cinematic and full of motion. The first version (white, flat, static) was rejected as "plain and old".
 - The owner asked for the 40 animations listed in `docs/ANIMATIONS.md`. Keep them working, except the custom cursor, which the owner had removed.
 
