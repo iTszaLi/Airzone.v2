@@ -1,11 +1,12 @@
 import * as T from 'three';
+import { makePlane, makeShadow } from './plane';
 
 type Mode = 'log' | 'trv';
 type City = [name: string, lat: number, lng: number, side?: string];
 const RUH: City = ['Riyadh', 24.7, 46.7];
 const routes: Record<Mode, City[]> = {
   log: [],
-  trv: [['Maldives', 3.2, 73.2], ['Istanbul', 41, 28.97, 'up'], ['Santorini', 36.4, 25.4], ['Paris', 48.85, 2.35], ['Bali', -8.4, 115.2], ['Tokyo', 35.7, 139.7]],
+  trv: [['Maldives', 3.2, 73.2], ['Istanbul', 41, 28.97, 'up'], ['Santorini', 36.4, 25.4], ['Paris', 48.85, 2.35, 'high'], ['Bali', -8.4, 115.2], ['Tokyo', 35.7, 139.7]],
 };
 const views: Record<Mode, { lat: number; lng: number; fov: number; dist: number }> = {
   log: { lat: 15, lng: 47, fov: 17.5, dist: 3.4 },
@@ -91,6 +92,7 @@ export function startGlobe(host: HTMLElement, labels: HTMLElement, calm: boolean
   scene.add(orbit);
 
   // Routes
+  const paths: Record<string, T.CubicBezierCurve3> = {};
   const sets = {} as Record<Mode, { group: T.Group; mats: T.ShaderMaterial[]; pins: { el: HTMLElement; at: T.Vector3 }[]; dots: T.SpriteMaterial }>;
   const cv = document.createElement('canvas'); cv.width = cv.height = 64; const cx = cv.getContext('2d')!, gr = cx.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, '#fff'); gr.addColorStop(.3, '#fff'); gr.addColorStop(.36, 'rgba(255,255,255,.4)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64); const dot = new T.CanvasTexture(cv);
   (['log', 'trv'] as Mode[]).forEach(m => {
@@ -102,6 +104,7 @@ export function startGlobe(host: HTMLElement, labels: HTMLElement, calm: boolean
     routes[m].forEach((c, i) => {
       const to = pin(c), len = from.distanceTo(to), up = 1 + len * (small ? .3 : .34);
       const q = new T.CubicBezierCurve3(from, from.clone().lerp(to, .25).normalize().multiplyScalar(up), from.clone().lerp(to, .75).normalize().multiplyScalar(up), to);
+      paths[c[0]] = q;
       const mat = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { c: { value: tint[m] }, time: { value: i * .37 }, op: { value: small ? 1 : 0 } },
         vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
         fragmentShader: 'uniform vec3 c;uniform float time,op;varying vec2 u;void main(){float h=fract(time*.32),d=h-u.x;d=d<0.?d+1.:d;float t=exp(-d*7.);gl_FragColor=vec4(mix(c,vec3(1.),t*t),op*(.7+t*.3));\n#include <colorspace_fragment>\n}' });
@@ -109,6 +112,23 @@ export function startGlobe(host: HTMLElement, labels: HTMLElement, calm: boolean
     });
     sets[m] = { group, mats, pins, dots }; scene.add(group);
   });
+
+  // Passenger jets: each flies out along one orange route and back again, in its own time. `span` keeps it clear of the place names.
+  const lamp = new T.DirectionalLight('#fff4e4', 3.1); scene.add(lamp, lamp.target, new T.HemisphereLight('#cfe2ff', '#5b6c8c', 1.7));
+  const body = makePlane(), shade = makeShadow(body), jets = ([['Tokyo', 46, .42, .23, .85], ['Bali', 40, .5, .1, .74], ['Maldives', 30, .16, .12, .9], ['Paris', 34, .62, .4, .95]] as [string, number, number, number, number][]).map(([to, lap, start, a, b]) => {
+    const mat = new T.MeshStandardMaterial({ vertexColors: true, roughness: .42, metalness: .08, transparent: true }), dark = new T.MeshBasicMaterial({ color: '#01060f', transparent: true, depthWrite: false, opacity: 0 }), mesh = new T.Mesh(body, mat), under = new T.Mesh(shade, dark);
+    mesh.renderOrder = 3; under.renderOrder = 1; scene.add(mesh, under); return { to, path: paths[to], lap, start, a, b, mesh, under, mat, dark };
+  });
+  const F = new T.Vector3(), R = new T.Vector3(), Up = new T.Vector3(), P = new T.Vector3(), M = new T.Matrix4(); let air_ = 0;
+  const fly = (dt: number, wide: boolean) => { if (!calm) air_ += dt; jets.forEach(j => {
+    // One lap is out (0 to 1) then back (1 to 2); it fades out and in at each end while it turns round
+    const k = (air_ / j.lap + j.start) % 2, back = k > 1, p = back ? k - 1 : k, e = p + Math.sin(p * Math.PI * 2) * -.035, t = back ? j.b + (j.a - j.b) * e : j.a + (j.b - j.a) * e;
+    j.path.getPoint(t, P); j.path.getTangent(t, F); if (back) F.negate(); Up.copy(P).normalize(); R.crossVectors(F, Up).normalize(); Up.crossVectors(R, F).normalize();
+    const o = Math.min(1, p / .08, (1 - p) / .08) * Math.max(0, cur.mix * 1.6 - .6), size = (wide ? .1 : .115); M.makeBasis(F, Up, R); j.mesh.quaternion.setFromRotationMatrix(M);
+    j.mesh.position.copy(P).addScaledVector(Up, .012); j.mesh.scale.setScalar(size); j.mat.opacity = o; j.mesh.visible = j.under.visible = o > .01 && (wide || j.to !== 'Bali');
+    // Shadow on the ground straight below, softer the higher it flies
+    const high = P.length() - 1; Up.copy(P).normalize(); F.addScaledVector(Up, -F.dot(Up)).normalize(); R.crossVectors(F, Up); j.under.quaternion.setFromRotationMatrix(M.makeBasis(F, Up, R)); j.under.position.copy(Up).multiplyScalar(1.0095); j.under.scale.setScalar(size * (1 + high * .5)); j.dark.opacity = o * Math.max(.1, .42 - high * .6);
+  }); };
 
   let mode: Mode = 'log', W = 1, H = 1; const cur = { ...views.log, mix: 0 }, ptr = { x: 0, y: 0, tx: 0, ty: 0 };
   const size = () => { W = host.clientWidth; H = host.clientHeight; gl.setSize(W, H); cam.aspect = W / H; dirty = true; };
@@ -138,6 +158,7 @@ export function startGlobe(host: HTMLElement, labels: HTMLElement, calm: boolean
     ribbons.forEach(r => { r.uniforms.time.value = age; if (!calm) { const p = Math.min(1, Math.max(0, (age - r.userData.delay) / 1.8)); r.uniforms.grow.value = 1 - Math.pow(1 - p, 4); } r.uniforms.op.value = .12 + .88 * cur.mix; });
     (['log', 'trv'] as Mode[]).forEach(m => { const s = sets[m], o = m === 'trv' ? cur.mix : 1 - cur.mix; s.group.visible = o > .02; s.dots.opacity = o; s.mats.forEach(x => { x.uniforms.op.value = o; if (!calm) x.uniforms.time.value += dt; });
       s.pins.forEach(p => { v.copy(p.at).project(cam); const front = p.at.dot(cam.position) > 1.08, x = (v.x * .5 + .5) * W, y = (-v.y * .5 + .5) * H; p.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; p.el.style.opacity = String(front && x < W - 70 && x > 0 ? Math.max(0, o * 2 - 1) : 0); }); });
+    lamp.position.copy(U.sun.value).multiplyScalar(4).addScaledVector(cam.position, .45); fly(dt, wide);
     gl.render(scene, cam);
   };
   requestAnimationFrame(frame);

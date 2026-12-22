@@ -1,6 +1,7 @@
 /** Homepage network map: framing for any screen, the opening sequence, and pointer, touch and keyboard interaction. */
 import { gsap } from 'gsap';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
+import { startFleet } from './fleet';
 gsap.registerPlugin(DrawSVGPlugin);
 
 /** Label offsets from each marker in pixels, and which side of that point the text sits. Hand-set so names never collide. */
@@ -20,12 +21,14 @@ export function startNetwork(net: HTMLElement, calm: boolean) {
   // The sharp terrain picture on large screens, a lighter one on phones
   const src = `/assets/map/relief${innerWidth > 900 ? '' : '-small'}.webp`; svg.querySelectorAll('[data-map]').forEach(i => i.setAttribute('href', src));
 
+  const fleet = startFleet(net, calm);
   const frame = () => {
     W = net.clientWidth; const CW = cam.offsetWidth, H = cam.offsetHeight, wide = W > 900; if (!W || !H) return;
     // Scale so the Gulf fills its share of the screen, then place its centre: right of the headline, or below it on narrow screens
     const s = wide ? Math.min(Math.max(W * .52, 600) / 700, H * .78 / 440) : Math.min(W * .9 / 700, H * .46 / 300);
     const vx = 1108 - CW * (wide ? (rtl ? .27 : .73) : .5) / s, vy = 492 - H * (wide ? .54 : W > 600 ? .79 : .76) / s;
     svg.setAttribute('viewBox', `${vx} ${vy} ${CW / s} ${H / s}`); svg.style.setProperty('--k', String(Math.max(1, Math.min(1.35, wide ? 1.15 : .95)) / s)); svg.style.setProperty('--s', String(1 / s));
+    fleet({ s, vx, vy, W });
     items.forEach(li => {
       const id = li.dataset.place!, x = (Number(li.dataset.x) - vx) * s, y = (Number(li.dataset.y) - vy) * s - (id === 'riyadh' ? 24 : 15) * (wide ? 1.15 : 1), [dx, dy, side] = spots[W > 1240 ? 'wide' : wide ? 'mid' : 'small'][id]; pos[id] = [x + cam.offsetLeft, y + cam.offsetTop];
       li.style.transform = `translate(${x}px,${y}px)`; const b = li.querySelector<HTMLElement>('.net-name')!; b.style.translate = `calc(${dx}px + ${side === 'l' ? '-100%' : side === 'c' ? '-50%' : '0%'}) calc(${dy}px - 50%)`;

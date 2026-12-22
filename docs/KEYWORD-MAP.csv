@@ -1,0 +1,31 @@
+Page,Language,Intent,Primary phrase,Secondary phrases,Place,Competition seen in search (Dec 2026),Links to,Volume and current rank
+/logistics/customs-clearance,EN,Hire,customs clearance Saudi Arabia,customs clearance Riyadh; customs broker Riyadh,Saudi Arabia / Riyadh,"High: NAQEL, DHL, MSC, Expeditors, DSV",customs-documentation; sea-freight; air-freight,Not measured
+/ar/logistics/customs-clearance,AR,Hire,التخليص الجمركي في السعودية,مخلص جمركي الرياض; تخليص جمركي الرياض,السعودية / الرياض,"High: Aramex, DHL",customs-documentation; sea-freight; air-freight,Not measured
+/logistics/customs-documentation,EN,Learn,SABER certificate shipment documents,SFDA import documents; customs documents Saudi Arabia,Saudi Arabia,Not checked,customs-clearance,Not measured
+/ar/logistics/customs-documentation,AR,Learn,مستندات الاستيراد سابر,شهادة سابر للشحنات; فسح الغذاء والدواء,السعودية,Not checked,customs-clearance,Not measured
+/logistics/air-freight,EN,Hire,air freight Saudi Arabia,air cargo Riyadh,Saudi Arabia / Riyadh,Not checked,customs-clearance; warehousing,Not measured
+/ar/logistics/air-freight,AR,Hire,الشحن الجوي في السعودية,شحن جوي الرياض,السعودية / الرياض,Not checked,customs-clearance; warehousing,Not measured
+/logistics/sea-freight,EN,Hire,sea freight Saudi Arabia,container shipping Jeddah; shipping from China to Saudi Arabia,Saudi Arabia / Jeddah / Dammam,"China route: Sino Shipping, Aramex",container-destuffing; customs-clearance,Not measured
+/ar/logistics/sea-freight,AR,Hire,الشحن البحري في السعودية,شحن حاويات جدة; الشحن من الصين إلى السعودية,السعودية / جدة / الدمام,Not checked,container-destuffing; customs-clearance,Not measured
+/logistics/gcc-transportation,EN,Hire,GCC road freight,trucking Saudi Arabia to UAE; land freight Riyadh to Kuwait,GCC,Not checked,heavy-transport; customs-clearance,Not measured
+/ar/logistics/gcc-transportation,AR,Hire,النقل البري الخليجي,شحن بري من السعودية إلى الإمارات,الخليج,"High: Aramex, DHL",heavy-transport; customs-clearance,Not measured
+/logistics/heavy-transport,EN,Hire,heavy equipment transport Saudi Arabia,low bed trailer Riyadh,Saudi Arabia / Riyadh,Not checked,gcc-transportation,Not measured
+/ar/logistics/heavy-transport,AR,Hire,نقل المعدات الثقيلة,سطحة لوبد الرياض,السعودية / الرياض,Not checked,gcc-transportation,Not measured
+/logistics/dayana-local-delivery,EN,Hire,local delivery truck Riyadh,small truck delivery; Dayana,Riyadh,Not checked,warehousing,Not measured
+/ar/logistics/dayana-local-delivery,AR,Hire,دينا توصيل الرياض,نقل بضائع داخل الرياض,الرياض,Not checked,warehousing,Not measured
+/logistics/warehousing,EN,Hire,warehousing Riyadh,storage Dammam; warehouse Jeddah; warehouse Jubail,Four storage cities,Not checked,container-destuffing; dayana-local-delivery,Not measured
+/ar/logistics/warehousing,AR,Hire,مستودعات تخزين الرياض,تخزين الدمام; مستودعات جدة,أربع مدن,Not checked,container-destuffing; dayana-local-delivery,Not measured
+/logistics/container-destuffing,EN,Hire,container destuffing Saudi Arabia,container unloading Riyadh,Saudi Arabia,Not checked,warehousing; sea-freight,Not measured
+/ar/logistics/container-destuffing,AR,Hire,تفريغ الحاويات,تفريغ حاويات الرياض,السعودية,Not checked,warehousing; sea-freight,Not measured
+/travel,EN,Hire,travel agency Riyadh,travel agency Al Malaz,Riyadh,"High: directories, Regency Holidays",All travel services,Not measured
+/ar/travel,AR,Hire,مكتب سفريات الرياض,مكتب سياحة الملز,الرياض,"High: Bayut list, directories",All travel services,Not measured
+/travel/holiday-packages,EN,Compare,holiday packages from Saudi Arabia,honeymoon packages Riyadh; Maldives package,Saudi Arabia,Not checked,flights; visa-assistance,Not measured
+/ar/travel/holiday-packages,AR,Compare,باقات سياحية من السعودية,باقات شهر العسل; رحلات المالديف,السعودية,Not checked,flights; visa-assistance,Not measured
+/travel/flights,EN,Hire,flight and hotel booking Riyadh,book flights through agent,Riyadh,Not checked,holiday-packages; corporate-travel,Not measured
+/ar/travel/flights,AR,Hire,حجز طيران وفنادق الرياض,مكتب حجز طيران,الرياض,Not checked,holiday-packages; corporate-travel,Not measured
+/travel/corporate-travel,EN,Hire,corporate travel management Saudi Arabia,business travel agency Riyadh,Saudi Arabia / Riyadh,Not checked,flights,Not measured
+/ar/travel/corporate-travel,AR,Hire,إدارة سفر الشركات,سفر رجال الأعمال الرياض,السعودية / الرياض,Not checked,flights,Not measured
+/travel/umrah,EN,Learn / hire,Umrah travel arrangements,Umrah group transport,Saudi Arabia,Not checked; needs authority confirmed,flights,Not measured
+/ar/travel/umrah,AR,Learn / hire,برامج العمرة,عمرة للعائلات,السعودية,Not checked; needs authority confirmed,flights,Not measured
+/travel/visa-assistance,EN,Learn,visa requirements from Saudi Arabia,visa help Riyadh,Saudi Arabia,Not checked; needs authority confirmed,holiday-packages,Not measured
+/ar/travel/visa-assistance,AR,Learn,متطلبات التأشيرات من السعودية,تأشيرات سفر الرياض,السعودية,Not checked; needs authority confirmed,holiday-packages,Not measured

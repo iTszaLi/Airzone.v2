@@ -17,12 +17,15 @@ const stats: [string, string][] = [['2', T('companies in one group', 'شركتا
       <div class="globe" data-tex="/assets/globe/" aria-hidden="true"></div>
       <div class="pins" dir="ltr" aria-hidden="true"></div>
       <NetworkMap lang={lang} />
+      <ul class="net-key"><li class="store">{T('Storage city in Saudi Arabia', 'مدينة تخزين في السعودية')}</li><li>{T('Road delivery destination', 'وجهة توصيل بري')}</li></ul>
       <div class="hero-copy wrap">
+        <p class="over"><span>{T('Airzone Logistics · Shipping · Freight forwarding', 'إيرزون اللوجستية · الشحن · خدمات الشحن الدولي')}</span></p>
         <h1><span class="sr">{T('Airzone Group. ', 'مجموعة إيرزون. ')}</span><button type="button" data-mode="log" aria-pressed="true">{T('We move cargo.', 'ننقل بضائعك.')}</button> <button type="button" data-mode="trv" aria-pressed="false">{T('We plan journeys.', 'ونخطط رحلاتك.')}</button></h1>
         <div class="says">
           <div data-say="log" class="on"><p>{T('Customs clearance, freight, road transport and storage, from Riyadh across the GCC.', 'تخليص جمركي وشحن ونقل بري وتخزين، من الرياض إلى دول الخليج.')}</p><a class="btn btn-log" href={L('/logistics')}>{T('Airzone Logistics', 'إيرزون اللوجستية')}</a><a class="btn btn-glass" href={L('/logistics#note')}>{T('Get a quote', 'اطلب عرض سعر')}</a></div>
           <div data-say="trv"><p>{T('Holidays, flights, hotels, Umrah and business trips, arranged from our office in Riyadh.', 'عطلات وطيران وفنادق وعمرة ورحلات عمل، نرتبها من مكتبنا في الرياض.')}</p><a class="btn btn-trv" href={L('/travel')}>{T('Airzone Travel', 'إيرزون للسفر')}</a><a class="btn btn-glass" href={L('/travel#pass')}>{T('Plan a trip', 'خطط لرحلة')}</a></div>
         </div>
+        <p class="under"><span>{T('Sea freight · Air freight · Road transport · Customs clearance', 'الشحن البحري · الشحن الجوي · النقل البري · التخليص الجمركي')}</span></p>
       </div>
     </div>
   </section>

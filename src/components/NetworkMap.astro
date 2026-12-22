@@ -12,6 +12,8 @@ const leave: Record<string, number> = { kuwait: 74, jubail: 56, dammam: 39, bahr
 const curve = (id: string, [x, y]: [number, number]) => { const n = Math.hypot(x - hx, y - hy), line = Math.atan2(hy - y, x - hx), out = leave[id] * D, turn = Math.atan2(Math.sin(line - out), Math.cos(line - out)), into = line + turn, p = (v: number) => Math.round(v * 10) / 10;
   return `M${hx} ${hy}C${p(hx + Math.cos(out) * n * .36)} ${p(hy - Math.sin(out) * n * .36)} ${p(x - Math.cos(into) * n * .36)} ${p(y + Math.sin(into) * n * .36)} ${x} ${y}`; };
 const routes = places.filter(p => p.id !== 'riyadh').map(p => ({ id: p.id, d: curve(p.id, at[p.id]), to: at[p.id] }));
+/** Sea lane up the middle of the Red Sea to Jeddah, and the Jeddah to Riyadh road drawn the way the trailer drives it */
+const lane = 'M930 717C904 690 868 656 803 594', road = (() => { const n = curve('jeddah', at.jeddah).match(/-?[\d.]+/g)!; return `M${n[6]} ${n[7]}C${n[4]} ${n[5]} ${n[2]} ${n[3]} ${n[0]} ${n[1]}`; })(), glow = [[17, 'tail'], [8, 'mid']] as const;
 /** When each comet sets off, in seconds, so they never leave together */
 const wait: Record<string, number> = { jeddah: 0, bahrain: 1.1, oman: 2.2, kuwait: 3.3, qatar: 4.4, jubail: 5.5, uae: 6.6, dammam: 7.7 };
 ---
@@ -37,15 +39,17 @@ const wait: Record<string, number> = { jeddah: 0, bahrain: 1.1, oman: 2.2, kuwai
         <g transform={`translate(0 ${-lift})`}><g clip-path="url(#net-gulf)"><image data-map x="100" y="60" width="1700" height="960" preserveAspectRatio="none" /><rect x="700" y="250" width="800" height="520" fill="url(#net-top)" /><ellipse cx={hx} cy={hy + lift} rx="230" ry="120" fill="url(#net-pool)" /></g>
           {Object.entries(gulf).map(([k, d]) => <path class="net-land" data-gulf={k} d={d} />)}</g>
       </g>
+      <g class="net-ways"><path class="net-lane" data-way="ship" d={lane} /><path data-way="truck" d={road} />{glow.map(([l, c]) => <path class={`net-lit sea ${c}`} data-lit="ship" data-long={l} d={lane} pathLength="100" />)}</g>
       <g class="net-cases">{routes.map(r => <path d={r.d} data-to={r.id} />)}</g>
       <g class="net-routes">{routes.map(r => <path class="net-route" d={r.d} data-to={r.id} stroke={`url(#net-line-${r.id})`} />)}</g>
-      <g class="net-lights">{routes.map(r => <g style={`--d:${wait[r.id]}s`} data-to={r.id}><ellipse class="net-land-ring" cx={r.to[0]} cy={r.to[1]} rx="13" ry="8" />{[[24, 'tail'], [13, 'mid'], [5, 'near'], [.6, 'core']].map(([l, c]) => <path class={`net-light ${c}`} d={r.d} pathLength="100" style={`--l:${l}`} />)}</g>)}</g>
+      <g class="net-ways">{glow.map(([l, c]) => <path class={`net-lit ${c}`} data-lit="truck" data-long={l} d={road} pathLength="100" />)}</g>
+      <g class="net-lights">{routes.filter(r => r.id !== 'jeddah').map(r => <g style={`--d:${wait[r.id]}s`} data-to={r.id}><ellipse class="net-land-ring" cx={r.to[0]} cy={r.to[1]} rx="13" ry="8" />{[[24, 'tail'], [13, 'mid'], [5, 'near'], [.6, 'core']].map(([l, c]) => <path class={`net-light ${c}`} d={r.d} pathLength="100" style={`--l:${l}`} />)}</g>)}</g>
       <g class="net-marks">{places.map(p => <g class:list={['net-mark', p.kind, { hub: p.id === 'riyadh' }]} data-place={p.id} transform={`translate(${at[p.id].join(' ')})`}><g class="net-pop">{p.id === 'riyadh' && <ellipse class="net-wave" rx="15" ry="9.500" />}<ellipse class="net-ring" rx={p.id === 'riyadh' ? 9 : 5} ry={p.id === 'riyadh' ? 5.6 : 3.1} /><path class="net-stem" d={p.id === 'riyadh' ? 'M0 0V-22' : 'M0 0V-13'} /><circle cy={p.id === 'riyadh' ? -24 : -15} r={p.id === 'riyadh' ? 5.6 : 3.3} /></g></g>)}</g>
     </svg>
+    <div class="net-fleet" aria-hidden="true"><i class="stack" data-stack data-x="868" data-y="566"></i><i class="truck" data-ride="truck"></i><i class="ship" data-ride="ship"></i></div>
     <svg class="net-leads" aria-hidden="true">{places.map(p => <line data-place={p.id} />)}</svg>
     <ul class="net-labels" dir="ltr" aria-label={T('Locations Airzone Logistics works from and delivers to', 'المواقع التي تعمل منها إيرزون اللوجستية وتوصل إليها')}>{places.map(p => <li dir="auto" data-place={p.id} data-x={at[p.id][0]} data-y={at[p.id][1]}><button type="button" class="net-hit" tabindex="-1" aria-hidden="true"></button><button type="button" class:list={['net-name', { hub: p.id === 'riyadh' }]} aria-expanded="false" aria-controls="net-card" data-role={p.role} data-link={p.link} data-href={L(p.href)} data-gulf={p.gulf}>{p.name}</button></li>)}</ul>
   </div>
-  <ul class="net-key"><li class="store">{T('Storage city in Saudi Arabia', 'مدينة تخزين في السعودية')}</li><li>{T('Road delivery destination', 'وجهة توصيل بري')}</li></ul>
   <div class="net-tip" aria-hidden="true"><b></b><span></span></div>
   <div class="net-card" id="net-card" role="group" aria-label={T('Location details', 'تفاصيل الموقع')} hidden><button type="button" class="net-close" aria-label={T('Close details', 'إغلاق التفاصيل')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button><h2></h2><p></p><a class="link" href={L('/logistics')}></a><a class="link" href={L('/logistics#note')}>{T('Get a quote', 'اطلب عرض سعر')}</a></div>
 </div>
