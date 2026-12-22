@@ -18,7 +18,7 @@
 | 15 | Progress bar | Top of every page |
 | 16 | Scroll storytelling | Logistics, "From enquiry to delivery" |
 | 17 | Magnetic buttons | All buttons, with a mouse |
-| 18 | Custom cursor | Ring that follows the mouse |
+| 18 | Custom cursor | Removed at the owner's request (22 Dec 2026). Do not add it back |
 | 19 | Image zoom | Tiles, destinations, trips |
 | 20 | Drawn underline | Menu and footer links |
 | 21 | 3D tilt | Service tiles, contact and company cards |
