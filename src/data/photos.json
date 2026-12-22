@@ -309,7 +309,7 @@
   "credit": "Supplied by Airzone Group",
   "license": "Licence to be confirmed before launch"
  },
- "ship-at-berth": {
+ "berth-ship": {
   "w": 2200,
   "h": 1465,
   "wide": 2200,
@@ -317,6 +317,6 @@
   "altAr": "سفينة حاويات محمّلة على الرصيف تحت رافعات زرقاء",
   "credit": "Supplied by Airzone Group",
   "license": "Licence to be confirmed before launch",
-  "xl": 3200
+  "xl": 2600
  }
 }
