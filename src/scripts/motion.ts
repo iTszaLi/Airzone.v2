@@ -8,8 +8,16 @@ import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
 gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin, MorphSVGPlugin, MotionPathPlugin);
 const root = document.documentElement, $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)], $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, mouse = matchMedia('(hover: hover) and (pointer: fine)').matches, wide = matchMedia('(min-width: 901px)').matches;
+const T = (en: string, a: string) => (root.lang === 'ar' ? a : en);
 gsap.defaults({ ease: 'power4.out' });
 
+// Opening screen: parts after the logo reveal, or as soon as the visitor scrolls, taps or presses a key
+if (root.classList.contains('booting')) {
+  const evs = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const; let done = false;
+  const enter = () => { if (done) return; done = true; evs.forEach(e => removeEventListener(e, enter)); root.classList.add('boot-open'); document.dispatchEvent(new Event('airzone:enter')); setTimeout(() => root.classList.remove('booting', 'boot-open'), 1300); };
+  evs.forEach(e => addEventListener(e, enter, { passive: true })); setTimeout(enter, Math.max(0, 2500 - performance.now()));
+  if (!calm) gsap.from('.hero h1 button, .hero .says', { y: 60, autoAlpha: 0, duration: 1.2, stagger: .12, delay: Math.max(0, 2.75 - performance.now() / 1000), clearProps: 'transform,opacity,visibility' });
+}
 // Header turns solid, progress line, back to top
 const top = $('.top')!, run = $('.top-run')!, bar = $('.progress')!;
 const onScroll = () => { const y = scrollY, m = Math.max(1, root.scrollHeight - innerHeight), p = Math.min(1, y / m); bar.style.transform = `scaleX(${p})`; run.style.strokeDashoffset = String(1 - p); top.classList.toggle('on', y > innerHeight); $('.head')!.classList.toggle('solid', y > 40); };
@@ -30,7 +38,7 @@ const deck = $('[data-deck]');
 if (deck) {
   const cards = $$('article', deck), hold = $<HTMLButtonElement>('[data-d="0"]', deck)!; let i = 0, on = !calm, over = false;
   const go = (n: number) => { i = (n + cards.length) % cards.length; cards.forEach((c, k) => { c.classList.toggle('on', k === i); c.setAttribute('aria-hidden', String(k !== i)); }); };
-  const paint = () => { hold.setAttribute('aria-label', on ? 'Pause' : 'Play'); $('path', hold)!.setAttribute('d', on ? 'M8 5v14M16 5v14' : 'M8 5l11 7-11 7Z'); }; paint();
+  const paint = () => { hold.setAttribute('aria-label', on ? T('Pause', 'إيقاف') : T('Play', 'تشغيل')); $('path', hold)!.setAttribute('d', on ? 'M8 5v14M16 5v14' : 'M8 5l11 7-11 7Z'); }; paint();
   deck.addEventListener('click', e => { const b = (e.target as Element).closest<HTMLElement>('[data-d]'); if (!b) return; const d = Number(b.dataset.d); if (d) { go(i + d); on = false; } else on = !on; paint(); });
   deck.addEventListener('pointerenter', () => { over = true; }); deck.addEventListener('pointerleave', () => { over = false; }); setInterval(() => { if (on && !over && !deck.contains(document.activeElement) && !document.hidden) go(i + 1); }, 4500);
 }
@@ -39,11 +47,11 @@ const story = $('.story');
 if (story) { const li = $$('li', story), im = $$('.story-view > div', story); li.forEach((l, n) => ScrollTrigger.create({ trigger: l, start: 'top 62%', end: 'bottom 62%', onToggle: s => { if (s.isActive) { li.forEach((x, k) => x.classList.toggle('on', k === n)); im.forEach((x, k) => x.classList.toggle('on', k === n)); } } })); }
 // Background video only plays while it is on screen
 const vid = $<HTMLVideoElement>('[data-video]');
-if (vid) { let stop = calm, vis = false; const b = $('.pause')!, sync = () => { vis && !stop ? vid.play().catch(() => {}) : vid.pause(); b.setAttribute('aria-label', stop ? 'Play video' : 'Pause video'); $('path', b)!.setAttribute('d', stop ? 'M8 5l11 7-11 7Z' : 'M8 5v14M16 5v14'); }; new IntersectionObserver(e => { vis = e[0].isIntersecting; sync(); }).observe(vid); b.addEventListener('click', () => { stop = !stop; sync(); }); }
+if (vid) { let stop = calm, vis = false; const b = $('.pause')!, sync = () => { vis && !stop ? vid.play().catch(() => {}) : vid.pause(); b.setAttribute('aria-label', stop ? T('Play video', 'شغّل الفيديو') : T('Pause video', 'أوقف الفيديو')); $('path', b)!.setAttribute('d', stop ? 'M8 5l11 7-11 7Z' : 'M8 5v14M16 5v14'); }; new IntersectionObserver(e => { vis = e[0].isIntersecting; sync(); }).observe(vid); b.addEventListener('click', () => { stop = !stop; sync(); }); }
 
 const start = () => {
   // Headings rise word by word out of a mask; intro text comes into focus
-  $$('.h2, .h1, .abt h1, .lhero h1, .cabin h1, .world h2').forEach(h => { const s = SplitText.create(h, { type: 'words', mask: 'words', wordsClass: 'w' }); gsap.from(s.words, { yPercent: 115, rotate: 5, duration: 1.1, stagger: .06, scrollTrigger: { trigger: h, start: 'top 88%', once: true } }); });
+  $$('.h2, .h1, .abt h1, .lhero h1, .cabin h1, .world h2, .strip-head h2').forEach(h => { const s = SplitText.create(h, { type: 'words', mask: 'words', wordsClass: 'w' }); gsap.from(s.words, { yPercent: 115, rotate: 5, duration: 1.1, stagger: .06, scrollTrigger: { trigger: h, start: 'top 88%', once: true } }); });
   $$('.world p, .lhero-copy > p, .cabin-head p, .abt p, .lede, .route-copy p').forEach(p => gsap.from(p, { filter: 'blur(14px)', opacity: 0, y: 14, duration: 1.1, clearProps: 'filter', scrollTrigger: { trigger: p, start: 'top 90%', once: true } }));
   // Groups arrive one after another
   ([['.bento', '.tile'], ['.docs', '.doc'], ['.tsvc dl', 'div'], ['.kinds-in', 'button'], ['.stats', 'div'], ['.abt-two', 'article'], ['.faq > div', 'details'], ['.stage-pick', 'button']] as const).forEach(([w, c]) => $$(w).forEach(g => gsap.from($$(`:scope > ${c}`, g), { y: 70, opacity: 0, scale: .95, duration: 1, stagger: .075, clearProps: 'transform,opacity', scrollTrigger: { trigger: g, start: 'top 84%', once: true } })));
@@ -64,10 +72,16 @@ const start = () => {
   // Moving type: rows react to scroll speed and smear sideways with it
   const blurX = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); blurX.setAttribute('width', '0'); blurX.setAttribute('height', '0'); blurX.style.position = 'absolute'; blurX.innerHTML = '<filter id="mblur" x="-10%" width="120%"><feGaussianBlur stdDeviation="0 0"/></filter>'; document.body.append(blurX); const fe = $('feGaussianBlur', blurX)!;
   const rows = $$('.mq-track').map((t, i) => gsap.fromTo(t, { xPercent: i % 2 ? -50 : 0 }, { xPercent: i % 2 ? 0 : -50, duration: 60, ease: 'none', repeat: -1 })), smear = $$('.mq-track, .kinetic p'); let sp = 0, was = '';
-  $$('[data-kin]').forEach(k => gsap.fromTo(k, { xPercent: Number(k.dataset.kin) < 0 ? 4 : -46 }, { xPercent: Number(k.dataset.kin) < 0 ? -46 : 4, ease: 'none', scrollTrigger: { trigger: '.kinetic', start: 'top bottom', end: 'bottom top', scrub: .4 } }));
-  if (rows.length) { let ly = scrollY; gsap.ticker.add(() => { const d = scrollY - ly; ly = scrollY; sp += (gsap.utils.clamp(-60, 60, d) - sp) * .12; const a = Math.abs(sp); rows.forEach(r => r.timeScale(1 + a * .16)); const b = (a > 1.5 ? Math.min(10, a * .32) : 0).toFixed(1); if (b !== was) { was = b; fe.setAttribute('stdDeviation', `${b} 0`); smear.forEach(s => { s.style.filter = b === '0.0' ? '' : 'url(#mblur)'; }); } $$('.kinetic p').forEach(k => gsap.set(k, { skewX: sp * -.16 })); }); }
-  // One shape becomes the next: truck, ship, plane
-  const m = $('#morph'); if (m) { const base = m.getAttribute('d')!; gsap.timeline({ repeat: -1, repeatDelay: 1.1, defaults: { duration: 1, ease: 'power3.inOut', delay: 1.1 } }).to(m, { morphSVG: 'M8 48h104l-14 20H24ZM30 30h16v14H30ZM50 18h16v26H50ZM70 30h16v14H70Z' }).to(m, { morphSVG: 'M110 40c0-4-4-6-9-6H76L52 8h-9l12 26H32l-8-9h-7l5 15-5 15h7l8-9h23L43 72h9l24-26h25c5 0 9-2 9-6Z' }).to(m, { morphSVG: base }); }
+  // City names: the band holds the screen while every name passes and the truck becomes a ship, then a plane
+  const kin = $('.kinetic');
+  if (kin) {
+    const span = { trigger: kin, start: 'top 70%', end: 'bottom 30%', scrub: .5, invalidateOnRefresh: true };
+    $$('[data-kin]', kin).forEach(k => { const far = () => innerWidth * .9 - k.scrollWidth, near = () => innerWidth * .1, go = Number(k.dataset.kin) < 0; gsap.fromTo(k, { x: go ? near : far }, { x: go ? far : near, ease: 'none', scrollTrigger: { ...span } }); });
+    const shape = $('#morph', kin)!, caps = $$('.morph b', kin), ship = 'M8 48h104l-14 20H24ZM30 30h16v14H30ZM50 18h16v26H50ZM70 30h16v14H70Z', plane = 'M110 40c0-4-4-6-9-6H76L52 8h-9l12 26H32l-8-9h-7l5 15-5 15h7l8-9h23L43 72h9l24-26h25c5 0 9-2 9-6Z';
+    gsap.timeline({ defaults: { ease: 'power2.inOut', duration: .5 }, scrollTrigger: { trigger: kin, start: 'top top', end: 'bottom bottom', scrub: .4, onUpdate: s => { const n = s.progress < .36 ? 0 : s.progress < .7 ? 1 : 2; caps.forEach((c, i) => c.classList.toggle('on', i === n)); } } })
+      .fromTo('.morph', { scale: .82 }, { scale: 1, duration: .6 }, 0).to(shape, { morphSVG: ship }, .85).to(shape, { morphSVG: plane }, 1.95).to('.morph', { scale: 1.12, duration: .8 }, 2.4).to('.kin-ring', { rotate: 300, duration: 3.2, ease: 'none' }, 0);
+  }
+  if (rows.length) { let ly = scrollY; gsap.ticker.add(() => { const d = scrollY - ly; ly = scrollY; sp += (gsap.utils.clamp(-60, 60, d) - sp) * .12; const a = Math.abs(sp); rows.forEach(r => r.timeScale(1 + a * .16)); const b = (a > 1.5 ? Math.min(10, a * .32) : 0).toFixed(1); if (b !== was) { was = b; fe.setAttribute('stdDeviation', `${b} 0`); smear.forEach(s => { s.style.filter = b === '0.0' ? '' : 'url(#mblur)'; }); } $$('.kinetic p').forEach(k => gsap.set(k, { skewX: sp * -.12 })); }); }
   const bl = $('#blob'); if (bl) gsap.timeline({ repeat: -1, yoyo: true, defaults: { duration: 5, ease: 'sine.inOut' } }).to(bl, { morphSVG: 'M348 190c14 60-24 126-82 146s-136-6-176-56-30-112 6-160 96-74 152-62 86 72 100 132Z' }).to(bl, { morphSVG: 'M318 252c-34 48-88 92-146 82S84 270 60 214s-4-116 46-140 114-32 164-4 82 134 48 182Z' });
   // Destinations travel sideways while the page scrolls down
   const rail = $('.rail'), rw = $('.railwrap');
@@ -86,6 +100,12 @@ const start = () => {
   ScrollTrigger.refresh();
 };
 if (!calm) document.fonts.ready.then(start);
+
+// A link to the page you are already on goes to its top instead of reloading
+document.addEventListener('click', e => {
+  const a = (e.target as Element).closest?.<HTMLAnchorElement>('a[href]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || a.target || a.hash || a.origin !== location.origin || a.pathname !== location.pathname) return;
+  e.preventDefault(); scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+});
 
 // Page wipe
 if (!calm) document.addEventListener('click', e => {

@@ -1,20 +1,4 @@
 ---
-import Base from '../layouts/Base.astro';
-import Photo from '../components/Photo.astro';
+import View from '../views/About.astro';
 ---
-<Base title="About Airzone Group" description="Airzone Group is the parent company of Airzone Logistics and Airzone Travel & Tourism in Saudi Arabia.">
-  <section class="abt wrap">
-    <h1>One group.<br />Many possibilities.</h1>
-    <p>Airzone Group is a Saudi business group with two companies. One moves cargo for businesses. The other plans journeys for families, travellers and companies.</p>
-  </section>
-  <div class="abt-photo"><Photo name="riyadh-skyline" eager /></div>
-  <section class="abt-two wrap">
-    <article><img src="/assets/brand/airzone-logistics-logo-640.webp" width="640" height="164" alt="Airzone Logistics Services Est" /><h2>For things that have to arrive</h2><p>Airzone Logistics coordinates customs clearance, freight, road transport and temperature-controlled storage, with warehousing in Riyadh, Dammam, Jeddah and Jubail and road delivery across the GCC.</p><a class="link" href="/logistics">See logistics services</a></article>
-    <article><img src="/assets/brand/airzone-travel-logo-320.webp" width="320" height="268" alt="Airzone Travel and Tourism" /><h2>For people who want to go</h2><p>Airzone Travel & Tourism arranges flights, hotels, holiday packages, Umrah travel and business trips from its office in Al Malaz, Riyadh.</p><a class="link" href="/travel">See travel services</a></article>
-  </section>
-  <section class="vow"><div class="wrap"><h2 class="h2">What you can expect from both</h2>
-    <div class="deck" role="group" aria-roledescription="carousel" aria-label="Our commitments" data-deck>
-      {[['Written commitments', 'Scope, price and responsibilities are confirmed in the quotation or proposal before work begins.'], ['Realistic timelines', 'Schedules are agreed with you, and we tell you promptly when something changes.'], ['Honest limits', 'Customs and visa decisions belong to the authorities. We say so, and help you prepare.']].map(([a, b], i) => <article class:list={[{ on: i === 0 }]} aria-hidden={i ? 'true' : 'false'}><h3>{a}</h3><p>{b}</p></article>)}
-      <div class="deck-nav"><button type="button" data-d="-1" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" /></svg></button><button type="button" data-d="0" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg></button><button type="button" data-d="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" /></svg></button></div>
-    </div></div></section>
-</Base>
+<View lang="en" />

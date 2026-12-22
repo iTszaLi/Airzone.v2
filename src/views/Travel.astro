@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Faq from '../components/Faq.astro';
+import { pair, type Lang } from '../i18n';
+import { getTravel } from '../data/travel';
+interface Props { lang: Lang }
+const { lang } = Astro.props, T = pair(lang), { windows, packages, styles, services, purposes, faqs } = getTravel(lang), home = T('Saudi Arabia', 'السعودية'), any = T('Everywhere', 'كل مكان');
+---
+<Base lang={lang} world="travel" title={T('Airzone Travel & Tourism | Holidays and business trips from Saudi Arabia', 'إيرزون للسفر والسياحة | العطلات ورحلات العمل من السعودية')} description={T('Flights, hotels, holiday packages, Umrah travel and corporate trips arranged from our office in Al Malaz, Riyadh. Send your trip request on WhatsApp or by email.', 'طيران وفنادق وباقات عطلات وسفر عمرة ورحلات شركات نرتبها من مكتبنا في حي الملز بالرياض. أرسل طلب رحلتك عبر واتساب أو البريد.')}>
+  <section class="cabin" aria-labelledby="cabin-t">
+    <div class="wrap cabin-head"><h1 id="cabin-t">{T('Pick a window.', 'اختر نافذتك.')}</h1><p>{T('Six places to start. Choose a view, then tell us when you want to go.', 'ست وجهات للبداية. اختر المنظر ثم أخبرنا متى تود السفر.')}</p></div>
+    <div class="cabin-row" data-cabin>{windows.map((w, i) => <button type="button" class="win" aria-pressed={i === 0 ? 'true' : 'false'} data-place={w.id} data-region={w.region} data-text={w.text} style={`--i:${i}`}><span class="win-glass"><Photo name={w.photo} eager sizes="(max-width:800px) 70vw, 40vw" alt="" /><i class="shade"></i></span><span class="win-name">{w.id}</span></button>)}</div>
+    <div class="wrap cabin-foot"><div aria-live="polite"><h2 data-c="place">{windows[0].id}<small>{windows[0].region}</small></h2><p data-c="text">{windows[0].text}</p></div><button type="button" class="btn btn-trv" data-choose>{T('Plan a trip to', 'خطط لرحلة إلى')} <span data-c="btn">{windows[0].id}</span></button></div>
+  </section>
+
+  <section class="passwrap" id="pass"><Photo name="airliner-wing" class="pass-sky" alt="" /><div class="wrap">
+    <h2 class="h2">{T('Write your own boarding pass', 'اكتب بطاقة صعودك بنفسك')}</h2>
+    <form class="pass" data-doc="travel" data-any={any} novalidate>
+      <div class="pass-main">
+        <div class="pass-top"><img src="/assets/brand/airzone-travel-logo-320.webp" width="320" height="268" alt="Airzone Travel and Tourism" /><b>{T('Trip request', 'طلب رحلة')}</b></div>
+        <div class="pass-route"><label>{T('From', 'من')}<input name="from" value={home} autocomplete="off" required /></label><svg class="flip" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M61 32c0-3-3-5-7-5H40L25 6h-6l8 21H14l-6-7H4l3 12-3 12h4l6-7h13l-8 21h6l15-21h14c4 0 7-2 7-5Z" /></svg><label>{T('To', 'إلى')}<input name="to" placeholder={any} autocomplete="off" required /></label></div>
+        <div class="pass-grid">
+          <label class="w2">{T('Traveller name', 'اسم المسافر')}<input name="name" autocomplete="name" /></label>
+          <label>{T('Leaving', 'المغادرة')}<input name="date" type="date" /></label>
+          <label>{T('Returning', 'العودة')}<input name="back" type="date" /></label>
+          <label>{T('Travellers', 'المسافرون')}<input name="people" type="number" min="1" max="99" value="2" inputmode="numeric" /></label>
+          <label>{T('Trip type', 'نوع الرحلة')}<select name="purpose"><option value="">{T('Choose', 'اختر')}</option>{purposes.map(p => <option>{p}</option>)}</select></label>
+          <label class="w2">{T('Budget or wishes', 'الميزانية أو الرغبات')}<input name="notes" placeholder={T('Beach villa, halal food', 'فيلا على الشاطئ')} autocomplete="off" /></label>
+        </div>
+        <p class="doc-err" role="alert" hidden></p>
+        <div class="doc-send"><button class="btn btn-wa" name="via" value="wa">{T('Send on WhatsApp', 'أرسل عبر واتساب')}</button><button class="btn btn-line" name="via" value="mail">{T('Send by email', 'أرسل بالبريد')}</button></div>
+      </div>
+      <div class="pass-stub" aria-hidden="true"><div><small>{T('From', 'من')}</small><b data-m="from">{home}</b></div><div><small>{T('To', 'إلى')}</small><b data-m="to">{any}</b></div><div><small>{T('Travellers', 'المسافرون')}</small><b data-m="people">2</b></div><div class="bars"></div></div>
+    </form>
+    <p class="doc-hint">{T('Opens your own app with the request filled in. This website stores nothing. Nothing is booked until you approve a written proposal.', 'يفتح تطبيقك مع الطلب معبأ. هذا الموقع لا يحفظ أي بيانات، ولا يُحجز شيء قبل موافقتك على عرض مكتوب.')}</p>
+  </div></section>
+
+  <section class="ideas wrap" id="ideas"><h2 class="h2">{T('Trips to start from', 'رحلات تبدأ منها')}</h2>
+    <ul>{packages.map(p => <li><Photo name={p.photo} sizes="(max-width:800px) 92vw, 46vw" /><div class="idea-t"><h3>{p.place}</h3><span>{p.length}</span></div><p>{p.text}</p><button type="button" class="link" data-place={p.place}>{T('Plan this trip', 'خطط لهذه الرحلة')}</button></li>)}</ul>
+    <p class="fine">{T('Suggested itineraries, priced in SAR once your dates and availability are confirmed.', 'مسارات مقترحة تُسعَّر بالريال السعودي بعد تأكيد تواريخك والتوفر.')}</p>
+  </section>
+
+  <section class="kinds" aria-label={T('Kinds of trip', 'أنواع الرحلات')}><div class="wrap kinds-in">{styles.map(s => <button type="button" data-purpose={s.purpose}><span><Photo name={s.photo} sizes="(max-width:800px) 45vw, 22vw" alt="" /></span><b>{s.name}</b><small>{s.text}</small></button>)}</div></section>
+  <section class="tsvc wrap" id="services"><h2 class="h2">{T('What we arrange', 'ما نرتبه لك')}</h2><dl>{services.map(s => <div><dt>{s.name}</dt><dd>{s.text}</dd></div>)}</dl></section>
+  <Faq title={T('Before you ask', 'قبل أن تسأل')} items={faqs} />
+</Base>

@@ -4,7 +4,7 @@ type Mode = 'log' | 'trv';
 type City = [name: string, lat: number, lng: number, side?: string];
 const RUH: City = ['Riyadh', 24.7, 46.7];
 const routes: Record<Mode, City[]> = {
-  log: [['Jeddah', 21.5, 39.2], ['Jubail', 27, 49.66, 'up'], ['Kuwait', 29.37, 47.98], ['Bahrain', 26.1, 50.55, 'mid'], ['Qatar', 25.2, 51.45, 'down'], ['UAE', 24.4, 54.6], ['Oman', 23.5, 58.3]],
+  log: [],
   trv: [['Maldives', 3.2, 73.2], ['Istanbul', 41, 28.97, 'up'], ['Santorini', 36.4, 25.4], ['Paris', 48.85, 2.35], ['Bali', -8.4, 115.2], ['Tokyo', 35.7, 139.7]],
 };
 const views: Record<Mode, { lat: number; lng: number; fov: number; dist: number }> = {
@@ -18,6 +18,7 @@ const vec = (lat: number, lng: number, r = 1) => {
 };
 
 export function startGlobe(host: HTMLElement, labels: HTMLElement, calm: boolean) {
+  const rtl = document.documentElement.dir === 'rtl', side = rtl ? -1 : 1, word = (s: string) => rtl ? ({ Riyadh: 'الرياض', Maldives: 'المالديف', Istanbul: 'إسطنبول', Santorini: 'سانتوريني', Paris: 'باريس', Bali: 'بالي', Tokyo: 'طوكيو' } as Record<string, string>)[s] ?? s : s;
   const gl = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   gl.setPixelRatio(Math.min(devicePixelRatio, 2)); host.append(gl.domElement);
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .1, 60);
@@ -95,7 +96,8 @@ export function startGlobe(host: HTMLElement, labels: HTMLElement, calm: boolean
   (['log', 'trv'] as Mode[]).forEach(m => {
     const group = new T.Group(), mats: T.ShaderMaterial[] = [], pins: { el: HTMLElement; at: T.Vector3 }[] = [], small = m === 'log';
     const dots = new T.SpriteMaterial({ map: dot, color: tint[m], transparent: true, depthWrite: false });
-    const pin = (c: City) => { const at = vec(c[1], c[2], 1.004), s = new T.Sprite(dots); s.position.copy(at); s.scale.setScalar(small ? .035 : .06); group.add(s); const el = document.createElement('span'); el.textContent = c[0]; el.className = `pin ${m}${c === RUH ? ' home' : ''} ${c[3] ?? ''}`; labels.append(el); pins.push({ el, at }); return at; };
+    const pin = (c: City) => { const at = vec(c[1], c[2], 1.004), s = new T.Sprite(dots); s.position.copy(at); s.scale.setScalar(small ? .035 : .06); group.add(s); const el = document.createElement('span'); el.textContent = word(c[0]); el.className = `pin ${m}${c === RUH ? ' home' : ''} ${c[3] ?? ''}`; labels.append(el); pins.push({ el, at }); return at; };
+    if (m === 'log') { sets[m] = { group, mats, pins, dots }; return; }
     const from = pin(RUH);
     routes[m].forEach((c, i) => {
       const to = pin(c), len = from.distanceTo(to), up = 1 + len * (small ? .3 : .34);
@@ -116,7 +118,7 @@ export function startGlobe(host: HTMLElement, labels: HTMLElement, calm: boolean
   const v = new T.Vector3(); let t0 = performance.now(), last = t0, seen = true;
   new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(host);
   const frame = (now: number) => {
-    requestAnimationFrame(frame); if (!seen || document.hidden) { last = now; return; }
+    requestAnimationFrame(frame); if (!seen || document.hidden || (mode === 'log' && cur.mix < .02 && !dirty)) { last = now; return; }
     const dt = Math.min(.05, (now - last) / 1000), age = (now - t0) / 1000; last = now;
     const to = views[mode], k = calm ? 1 : 1 - Math.exp(-dt * 2.6);
     const moving = Math.abs(cur.fov - to.fov) > .01; if (calm && !dirty && !moving) return; dirty = false;
@@ -126,12 +128,12 @@ export function startGlobe(host: HTMLElement, labels: HTMLElement, calm: boolean
     cam.position.copy(vec(cur.lat + ptr.y * 6, cur.lng + drift + ptr.x * -8, cur.dist)); cam.up.set(0, 1, 0); cam.lookAt(0, 0, 0);
     cam.fov = cur.fov * (wide ? 1 : Math.min(1.5, Math.max(1, .95 / cam.aspect)));
     // Wide screens hold the Earth on the right; narrow ones in the lower half
-    cam.setViewOffset(W, H, wide ? -W * .22 : 0, wide ? -H * .06 * (1 - cur.mix) : -H * (.2 + .15 * (1 - cur.mix)), W, H);
+    cam.setViewOffset(W, H, wide ? -W * .22 * side : 0, wide ? -H * .06 * (1 - cur.mix) : -H * (.2 + .15 * (1 - cur.mix)), W, H);
     cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     U.eye.value.copy(cam.position); U.haze.value = .42 + .5 * cur.mix; if (!calm) U.spin.value = age * .00035;
     fades.forEach(f => { f.u.value += (1 - f.u.value) * (calm ? 1 : 1 - Math.exp(-dt * 2.2)); });
     // Sun to the right on wide screens, below on narrow ones, so the headline always sits over the night side
-    if (wide) v.set(1, .3 + .1 * cur.mix, .72 - .32 * cur.mix); else v.set(.55, -.75, .62); U.sun.value.copy(v.applyQuaternion(cam.quaternion));
+    if (wide) v.set(side, .3 + .1 * cur.mix, .72 - .32 * cur.mix); else v.set(.55, -.75, .62); U.sun.value.copy(v.applyQuaternion(cam.quaternion));
     orbit.quaternion.copy(cam.quaternion); orbit.rotateZ(.34); orbit.rotateX(.3);
     ribbons.forEach(r => { r.uniforms.time.value = age; if (!calm) { const p = Math.min(1, Math.max(0, (age - r.userData.delay) / 1.8)); r.uniforms.grow.value = 1 - Math.pow(1 - p, 4); } r.uniforms.op.value = .12 + .88 * cur.mix; });
     (['log', 'trv'] as Mode[]).forEach(m => { const s = sets[m], o = m === 'trv' ? cur.mix : 1 - cur.mix; s.group.visible = o > .02; s.dots.opacity = o; s.mats.forEach(x => { x.uniforms.op.value = o; if (!calm) x.uniforms.time.value += dt; });

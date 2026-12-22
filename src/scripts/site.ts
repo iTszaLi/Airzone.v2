@@ -1,6 +1,7 @@
 import { logistics, travel } from '../data/contacts';
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
+const ar = document.documentElement.lang === 'ar', T = (en: string, a: string) => (ar ? a : en);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Menu
@@ -36,7 +37,7 @@ const field = (n: string) => form?.elements.namedItem(n) as HTMLInputElement | H
 const sync = () => {
   if (!form) return; const d = new FormData(form);
   bars($('.bars', form), [...d.values()].join('|'));
-  $$('[data-m]', form).forEach(m => { m.textContent = String(d.get(m.dataset.m!) || '') || (m.dataset.m === 'to' ? 'Anywhere' : '-'); });
+  $$('[data-m]', form).forEach(m => { m.textContent = String(d.get(m.dataset.m!) || '') || (m.dataset.m === 'to' ? form.dataset.any! : '-'); });
 };
 if (form) {
   const err = $('.doc-err', form)!, isLog = form.dataset.doc === 'logistics';
@@ -47,12 +48,12 @@ if (form) {
     const missing = $$<HTMLInputElement>('[required]', form).filter(i => { const m = !i.value.trim(); m ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); return m; });
     if (missing.length) {
       const names = missing.map(i => i.closest('label')!.firstChild!.textContent!.trim().toLowerCase());
-      err.textContent = `Fill in ${names.join(names.length > 2 ? ', ' : ' and ')} so we can help you.`; err.hidden = false; missing[0].focus(); return;
+      err.textContent = T(`Fill in ${names.join(names.length > 2 ? ', ' : ' and ')} so we can help you.`, `يرجى تعبئة: ${names.join('، ')}`); err.hidden = false; missing[0].focus(); return;
     }
     const lines = $$<HTMLInputElement>('input[name],select[name]', form).filter(i => i.value.trim()).map(i => `${i.closest('label')!.firstChild!.textContent!.trim()}: ${i.value.trim()}`);
     const via = ((e as SubmitEvent).submitter as HTMLButtonElement | null)?.value ?? 'wa';
-    if (isLog) send(via, logistics, `Quote request: ${field('from')!.value} to ${field('to')!.value}`, `Hello Airzone Logistics, please quote for this cargo.\n\n${lines.join('\n')}`);
-    else send(via, travel, `Trip request: ${field('to')!.value}`, `Hello Airzone Travel, please help me plan this trip.\n\n${lines.join('\n')}`);
+    if (isLog) send(via, logistics, T(`Quote request: ${field('from')!.value} to ${field('to')!.value}`, `طلب عرض سعر: من ${field('from')!.value} إلى ${field('to')!.value}`), `${T('Hello Airzone Logistics, please quote for this cargo.', 'مرحباً إيرزون للخدمات اللوجستية، أرجو تسعير هذه الشحنة.')}\n\n${lines.join('\n')}`);
+    else send(via, travel, `${T('Trip request', 'طلب رحلة')}: ${field('to')!.value}`, `${T('Hello Airzone Travel, please help me plan this trip.', 'مرحباً إيرزون للسفر، أرجو مساعدتي في التخطيط لهذه الرحلة.')}\n\n${lines.join('\n')}`);
   });
 }
 const toForm = (name: string, value: string) => { const f = field(name); if (!f || !form) return; f.value = value; f.removeAttribute('aria-invalid'); sync(); form.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); f.focus({ preventScroll: true }); };
@@ -69,7 +70,7 @@ if (garage) {
 }
 $$('[data-purpose]').forEach(b => b.addEventListener('click', () => toForm('purpose', b.dataset.purpose!)));
 $$('.link[data-place]').forEach(b => b.addEventListener('click', () => toForm('to', b.dataset.place!)));
-$<HTMLFormElement>('[data-lookup]')?.addEventListener('submit', e => { e.preventDefault(); send('wa', logistics, '', `Hello Airzone Logistics, please send me an update on shipment ${$<HTMLInputElement>('#ref')!.value.trim()}.`); });
+$<HTMLFormElement>('[data-lookup]')?.addEventListener('submit', e => { e.preventDefault(); send('wa', logistics, '', `${T('Hello Airzone Logistics, please send me an update on shipment', 'مرحباً إيرزون للخدمات اللوجستية، أرجو تزويدي بتحديث عن الشحنة')} ${$<HTMLInputElement>('#ref')!.value.trim()}`); });
 
 // Cabin windows
 const cabin = $('[data-cabin]');
@@ -83,3 +84,12 @@ if (cabin) {
   }));
   $('[data-choose]')?.addEventListener('click', () => toForm('to', cur.dataset.place!));
 }
+
+// Service menus: open on hover with a mouse, or with the arrow button by touch and keyboard
+$$('.has-mega').forEach(li => { const b = $<HTMLButtonElement>('.mega-btn', li)!; let wait = 0;
+  const set = (o: boolean) => { if (o) $$('.has-mega.open').forEach(x => { if (x !== li) { x.classList.remove('open'); $('.mega-btn', x)!.setAttribute('aria-expanded', 'false'); } }); li.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o)); };
+  li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { clearTimeout(wait); wait = window.setTimeout(() => set(true), $('.has-mega.open') ? 0 : 90); } });
+  li.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { clearTimeout(wait); wait = window.setTimeout(() => set(false), 180); } });
+  b.addEventListener('click', e => { clearTimeout(wait); set((e as PointerEvent).pointerType === 'mouse' ? true : !li.classList.contains('open')); });
+  li.addEventListener('focusout', e => { if (!li.contains(e.relatedTarget as Node)) set(false); }); li.addEventListener('keydown', e => { if (e.key === 'Escape' && li.classList.contains('open')) { set(false); b.focus(); } });
+  document.addEventListener('click', e => { if (!li.contains(e.target as Node)) set(false); }); $$('.mega a', li).forEach(a => a.addEventListener('click', () => set(false))); });

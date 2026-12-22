@@ -1,38 +1,45 @@
 ---
 import '@fontsource-variable/mona-sans/wdth.css';
+import '@fontsource-variable/alexandria/wght.css';
 import '../styles/global.css';
 import font from '@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url';
+import arabic from '@fontsource-variable/alexandria/files/alexandria-arabic-wght-normal.woff2?url';
+import { pair, twin, type Lang } from '../i18n';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Dock from '../components/Dock.astro';
-interface Props { title: string; description: string; world?: 'logistics' | 'travel' }
-const { title, description, world } = Astro.props;
+interface Props { title: string; description: string; world?: 'logistics' | 'travel'; lang: Lang }
+const { title, description, world, lang } = Astro.props, T = pair(lang), other = twin(Astro.url.pathname, lang), self = twin(other, lang === 'ar' ? 'en' : 'ar');
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
   <head>
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title><meta name="description" content={description} />
     {/* Design proposal: kept out of search so it does not compete with the current site. Remove before launch. */}
     <meta name="theme-color" content="#040a18" /><meta name="color-scheme" content="dark" />
     <meta name="robots" content="noindex" />
+    <link rel="alternate" hreflang={lang} href={new URL(self, Astro.site)} /><link rel="alternate" hreflang={lang === 'ar' ? 'en' : 'ar'} href={new URL(other, Astro.site)} />
     <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:image" content="/assets/brand/social-share-v2.png" />
     <script is:inline>
       // Branded opening once per visit, page wipe between pages. Both clear themselves if scripts fail.
-      (function (d) { var s = {}; try { s = sessionStorage } catch (e) {} if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; if (s.azWipe) { d.classList.add('wipe-in'); try { s.removeItem('azWipe') } catch (e) {} } else if (!s.azSeen) d.classList.add('boot'); try { s.setItem('azSeen', '1') } catch (e) {} })(document.documentElement);
+      (function (d) { var s = {}; try { s = sessionStorage } catch (e) {} if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; if (s.azWipe) { d.classList.add('wipe-in'); try { s.removeItem('azWipe') } catch (e) {} } else { var n = (performance.getEntriesByType('navigation')[0] || {}).type; if (n !== 'back_forward') d.classList.add('boot', 'booting') } })(document.documentElement);
     </script>
     <link rel="icon" type="image/png" href="/assets/brand/favicon-v2-96.png" /><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon-v2.png" />
-    <link rel="preload" as="font" type="font/woff2" href={font} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={lang === 'ar' ? arabic : font} crossorigin />
   </head>
   <body class={world ?? 'group'}>
-    <div class="boot-screen" aria-hidden="true"><div><img src="/assets/brand/airzone-group-logo-transparent-480.png" width="480" height="237" alt="" /><i></i></div></div>
+    <div class="boot-screen" aria-hidden="true"><div class="boot-stage">
+      <svg class="boot-orbit" viewBox="0 0 600 600"><g fill="none" stroke-linecap="round"><ellipse class="o1" cx="300" cy="300" rx="288" ry="150" pathLength="100" /><ellipse class="o2" cx="300" cy="300" rx="272" ry="134" pathLength="100" /><ellipse class="o3" cx="300" cy="300" rx="296" ry="166" pathLength="100" /></g></svg>
+      <div class="boot-disc"><img src="/assets/brand/airzone-group-logo-transparent-480.png" width="480" height="237" alt="" /></div>
+      <p>{T('One group. Many possibilities.', 'مجموعة واحدة. إمكانات متعددة.')}</p></div></div>
     <div class="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="progress" aria-hidden="true"></div>
-    <Header />
+    <Header lang={lang} />
     <main id="main"><slot /></main>
-    <Footer />
-    <button type="button" class="top" aria-label="Back to top"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" /><circle class="top-run" cx="30" cy="30" r="27" pathLength="1" /><path d="M30 40V21M22 29l8-8 8 8" /></svg></button>
-    <Dock world={world} />
+    <Footer lang={lang} />
+    <button type="button" class="top" aria-label={T('Back to top', 'العودة إلى الأعلى')}><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" /><circle class="top-run" cx="30" cy="30" r="27" pathLength="1" /><path d="M30 40V21M22 29l8-8 8 8" /></svg></button>
+    <Dock world={world} lang={lang} />
     <script>import '../scripts/site.ts'; import '../scripts/motion.ts';</script>
   </body>
 </html>

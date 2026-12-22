@@ -1,35 +1,38 @@
-export const windows = [
-  { id: 'Maldives', photo: 'maldives-atolls', region: 'Indian Ocean', text: 'Atolls, lagoons and island resorts. Best for honeymoons and rest.' },
-  { id: 'Santorini', photo: 'santorini-oia', region: 'Greece', text: 'Cliffside villages above the Aegean. Best for couples and photography.' },
-  { id: 'Dubai', photo: 'dubai-skyline', region: 'United Arab Emirates', text: 'Skyline, shopping and family attractions. Best for short breaks.' },
-  { id: 'Paris', photo: 'paris-seine', region: 'France', text: 'Museums, boulevards and the Seine. Best for culture and cuisine.' },
-  { id: 'Bali', photo: 'bali-terraces', region: 'Indonesia', text: 'Terraces, temples and tropical coast. Best for nature and wellness.' },
-  { id: 'Tokyo', photo: 'tokyo-night', region: 'Japan', text: 'Neighbourhoods, food and city lights. Best for first visits to Japan.' },
-];
-export const packages = [
-  { place: 'Maldives', length: '4 to 7 nights', text: 'Island resorts, lagoon villas and slow days on the water, matched to the season and the occasion.', photo: 'maldives-island-villas' },
-  { place: 'Türkiye', length: '4 to 11 nights', text: 'Istanbul, Cappadocia and the coast, combined into one route that fits your days and pace.', photo: 'cappadocia' },
-  { place: 'Bali', length: '8 or 10 days', text: 'Rice terraces, beaches and villas, with transfers and stays arranged between each part of the island.', photo: 'bali-terraces' },
-  { place: 'Abu Dhabi', length: '3 or 5 days', text: 'Culture, family attractions and the waterfront. A short trip that is easy to plan from Saudi Arabia.', photo: 'abu-dhabi-mosque' },
-];
-export const styles = [
-  { name: 'Family trips', purpose: 'Family trip', photo: 'family-beach', text: 'Practical stays, a relaxed schedule and options for every child’s age.' },
-  { name: 'Honeymoons', purpose: 'Honeymoon', photo: 'luxury-pool', text: 'Resorts, experiences and privacy, chosen for the season and your budget.' },
-  { name: 'Sports events', purpose: 'Sports event', photo: 'sports-stadium', text: 'Travel, stays and transfers coordinated around the match date.' },
-  { name: 'Adventure', purpose: 'Adventure', photo: 'adventure-ridge', text: 'Outdoor trips planned around the season and safety requirements.' },
-];
-export const services = [
-  { name: 'Flights and hotels', text: 'Options compared for your dates and budget, then booked once you approve them.' },
-  { name: 'Holiday packages', text: 'Flights, stays, transfers and tours brought into one plan.' },
-  { name: 'Corporate travel', text: 'Staff trips, meetings and changes kept in one place, with your approvals.' },
-  { name: 'Umrah travel', text: 'Travel arrangements for individuals, families and groups.' },
-  { name: 'Visa guidance', text: 'Requirements explained and applications organised. The issuing authority decides.' },
-  { name: 'Transfers and insurance', text: 'Airport pick-ups, and travel insurance on request.' },
-];
-export const purposes = ['Family trip', 'Honeymoon', 'Business travel', 'Umrah', 'Sports event', 'Adventure', 'Luxury travel', 'Medical travel', 'Other'];
-export const faqs: [string, string][] = [
-  ['Is my trip booked when I send a request?', 'No. Prices and availability are confirmed in a written proposal. Bookings are made only after you approve it and its change and cancellation terms.'],
-  ['Can a trip be planned to my budget?', 'Yes. Share a budget range and your priorities, and we suggest options that balance experience, quality and cost.'],
-  ['Do you help with visas?', 'We explain the requirements for your destination and help you organise the application. The issuing authority decides, so approval and processing times cannot be guaranteed.'],
-  ['Which destinations can you arrange?', 'Most international destinations and trips within Saudi Arabia, subject to season and availability. Popular requests include the Maldives, Türkiye, Georgia, Bali, Italy, Japan, Switzerland and the UAE.'],
-];
+import { pair, type Lang } from '../i18n';
+export const getTravel = (lang: Lang) => { const T = pair(lang); return {
+  windows: [
+    { id: T('Maldives', 'المالديف'), photo: 'maldives-atolls', region: T('Indian Ocean', 'المحيط الهندي'), text: T('Atolls, lagoons and island resorts. Best for honeymoons and rest.', 'جزر مرجانية وبحيرات ومنتجعات. مثالية لشهر العسل والاسترخاء.') },
+    { id: T('Santorini', 'سانتوريني'), photo: 'santorini-oia', region: T('Greece', 'اليونان'), text: T('Cliffside villages above the Aegean. Best for couples and photography.', 'قرى على المنحدرات فوق بحر إيجه. مثالية للأزواج والتصوير.') },
+    { id: T('Dubai', 'دبي'), photo: 'dubai-skyline', region: T('United Arab Emirates', 'الإمارات العربية المتحدة'), text: T('Skyline, shopping and family attractions. Best for short breaks.', 'ناطحات سحاب وتسوق ومعالم للعائلة. مثالية للعطلات القصيرة.') },
+    { id: T('Paris', 'باريس'), photo: 'paris-seine', region: T('France', 'فرنسا'), text: T('Museums, boulevards and the Seine. Best for culture and cuisine.', 'متاحف وجادات ونهر السين. مثالية للثقافة والمطبخ.') },
+    { id: T('Bali', 'بالي'), photo: 'bali-terraces', region: T('Indonesia', 'إندونيسيا'), text: T('Terraces, temples and tropical coast. Best for nature and wellness.', 'مدرجات ومعابد وساحل استوائي. مثالية للطبيعة والاستجمام.') },
+    { id: T('Tokyo', 'طوكيو'), photo: 'tokyo-night', region: T('Japan', 'اليابان'), text: T('Neighbourhoods, food and city lights. Best for first visits to Japan.', 'أحياء ومأكولات وأضواء المدينة. مثالية للزيارة الأولى لليابان.') },
+  ],
+  packages: [
+    { place: T('Maldives', 'المالديف'), length: T('4 to 7 nights', '4 إلى 7 ليالٍ'), photo: 'maldives-island-villas', text: T('Island resorts, lagoon villas and slow days on the water, matched to the season and the occasion.', 'منتجعات الجزر وفلل البحيرات وأيام هادئة على الماء، بما يناسب الموسم والمناسبة.') },
+    { place: T('Türkiye', 'تركيا'), length: T('4 to 11 nights', '4 إلى 11 ليلة'), photo: 'cappadocia', text: T('Istanbul, Cappadocia and the coast, combined into one route that fits your days and pace.', 'إسطنبول وكابادوكيا والساحل في مسار واحد يناسب أيامك وإيقاعك.') },
+    { place: T('Bali', 'بالي'), length: T('8 or 10 days', '8 أو 10 أيام'), photo: 'bali-terraces', text: T('Rice terraces, beaches and villas, with transfers and stays arranged between each part of the island.', 'مدرجات الأرز والشواطئ والفلل، مع ترتيب التنقلات والإقامة بين أنحاء الجزيرة.') },
+    { place: T('Abu Dhabi', 'أبوظبي'), length: T('3 or 5 days', '3 أو 5 أيام'), photo: 'abu-dhabi-mosque', text: T('Culture, family attractions and the waterfront. A short trip that is easy to plan from Saudi Arabia.', 'الثقافة ومعالم العائلة والواجهة البحرية. رحلة قصيرة يسهل التخطيط لها من المملكة.') },
+  ],
+  styles: [
+    { name: T('Family trips', 'رحلات العائلة'), purpose: T('Family trip', 'رحلة عائلية'), photo: 'family-beach', text: T('Practical stays, a relaxed schedule and options for every child’s age.', 'إقامة عملية وجدول مريح وخيارات تناسب أعمار الأطفال.') },
+    { name: T('Honeymoons', 'شهر العسل'), purpose: T('Honeymoon', 'شهر عسل'), photo: 'luxury-pool', text: T('Resorts, experiences and privacy, chosen for the season and your budget.', 'منتجعات وتجارب وخصوصية، تُختار وفق الموسم وميزانيتك.') },
+    { name: T('Sports events', 'الفعاليات الرياضية'), purpose: T('Sports event', 'فعالية رياضية'), photo: 'sports-stadium', text: T('Travel, stays and transfers coordinated around the match date.', 'السفر والإقامة والتنقلات منسقة حول موعد المباراة.') },
+    { name: T('Adventure', 'المغامرات'), purpose: T('Adventure', 'مغامرة'), photo: 'adventure-ridge', text: T('Outdoor trips planned around the season and safety requirements.', 'رحلات في الطبيعة مخططة وفق الموسم ومتطلبات السلامة.') },
+  ],
+  services: [
+    { name: T('Flights and hotels', 'الطيران والفنادق'), text: T('Options compared for your dates and budget, then booked once you approve them.', 'نقارن الخيارات وفق تواريخك وميزانيتك، ثم نحجز بعد موافقتك.') },
+    { name: T('Holiday packages', 'باقات العطلات'), text: T('Flights, stays, transfers and tours brought into one plan.', 'الطيران والإقامة والتنقلات والجولات في خطة واحدة.') },
+    { name: T('Corporate travel', 'سفر الشركات'), text: T('Staff trips, meetings and changes kept in one place, with your approvals.', 'رحلات الموظفين والاجتماعات والتعديلات في مكان واحد وبموافقاتكم.') },
+    { name: T('Umrah travel', 'سفر العمرة'), text: T('Travel arrangements for individuals, families and groups.', 'ترتيبات السفر للأفراد والعائلات والمجموعات.') },
+    { name: T('Visa guidance', 'إرشادات التأشيرات'), text: T('Requirements explained and applications organised. The issuing authority decides.', 'نوضح المتطلبات وننظم الطلب، والقرار للجهة المصدرة.') },
+    { name: T('Transfers and insurance', 'التنقلات والتأمين'), text: T('Airport pick-ups, and travel insurance on request.', 'الاستقبال من المطار، وتأمين السفر عند الطلب.') },
+  ],
+  purposes: [T('Family trip', 'رحلة عائلية'), T('Honeymoon', 'شهر عسل'), T('Business travel', 'سفر أعمال'), T('Umrah', 'عمرة'), T('Sports event', 'فعالية رياضية'), T('Adventure', 'مغامرة'), T('Luxury travel', 'سفر فاخر'), T('Medical travel', 'سفر علاجي'), T('Other', 'أخرى')],
+  faqs: [
+    [T('Is my trip booked when I send a request?', 'هل تُحجز رحلتي فور إرسال الطلب؟'), T('No. Prices and availability are confirmed in a written proposal. Bookings are made only after you approve it and its change and cancellation terms.', 'لا. نؤكد السعر والتوفر في عرض مكتوب، ولا يتم الحجز إلا بعد موافقتك عليه وعلى شروط التعديل والإلغاء.')],
+    [T('Can a trip be planned to my budget?', 'هل يمكن تخطيط الرحلة وفق ميزانيتي؟'), T('Yes. Share a budget range and your priorities, and we suggest options that balance experience, quality and cost.', 'نعم. شاركنا نطاق ميزانيتك وأولوياتك، ونقترح خيارات توازن بين التجربة والجودة والتكلفة.')],
+    [T('Do you help with visas?', 'هل تساعدون في التأشيرات؟'), T('We explain the requirements for your destination and help you organise the application. The issuing authority decides, so approval and processing times cannot be guaranteed.', 'نوضح متطلبات وجهتك ونساعدك على تنظيم الطلب. القرار للجهة المصدرة، لذلك لا يمكن ضمان الموافقة أو مدة المعالجة.')],
+    [T('Which destinations can you arrange?', 'ما الوجهات التي يمكنكم ترتيبها؟'), T('Most international destinations and trips within Saudi Arabia, subject to season and availability. Popular requests include the Maldives, Türkiye, Georgia, Bali, Italy, Japan, Switzerland and the UAE.', 'معظم الوجهات الدولية والرحلات داخل المملكة، وفق الموسم والتوفر. ومن الطلبات الشائعة المالديف وتركيا وجورجيا وبالي وإيطاليا واليابان وسويسرا والإمارات.')],
+  ] as [string, string][],
+}; };

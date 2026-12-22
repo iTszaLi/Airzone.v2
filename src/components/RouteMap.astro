@@ -1,5 +1,8 @@
 ---
 // A schematic, not to scale. Warehouse cities are squares; road destinations are rings.
+import { pair, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props, T = pair(lang), ar: Record<string, string> = { Jeddah: 'جدة', Riyadh: 'الرياض', Dammam: 'الدمام', Jubail: 'الجبيل', Kuwait: 'الكويت', Bahrain: 'البحرين', Qatar: 'قطر', UAE: 'الإمارات', Oman: 'عُمان' };
 const stops = [
   { n: 'Jeddah', x: 120, y: 400, wh: 1, a: 'start', dy: 52 }, { n: 'Riyadh', x: 480, y: 280, wh: 1, a: 'end', dx: -28, dy: -8 },
   { n: 'Dammam', x: 700, y: 180, wh: 1, a: 'start', dx: 4, dy: 50 }, { n: 'Jubail', x: 700, y: 90, wh: 1, a: 'end', dx: -30, dy: 9 },
@@ -8,16 +11,16 @@ const stops = [
 ];
 ---
 <section class="route" id="coverage"><div class="wrap">
-  <div class="route-copy"><h2 class="h2"><span>Four Saudi warehouse cities.</span> <span>Six countries by road.</span></h2>
-    <p>Store in Riyadh, Dammam, Jeddah or Jubail, and deliver across Saudi Arabia or on to the UAE, Kuwait, Qatar, Bahrain and Oman.</p></div>
-  <svg class="route-map" viewBox="60 20 1080 540" role="img" aria-label="Schematic route map linking Jeddah, Riyadh, Dammam and Jubail with Kuwait, Bahrain, Qatar, the UAE and Oman">
+  <div class="route-copy"><h2 class="h2"><span>{T('Four Saudi warehouse cities.', 'أربع مدن سعودية للتخزين.')}</span> <span>{T('Six countries by road.', 'ست دول براً.')}</span></h2>
+    <p>{T('Store in Riyadh, Dammam, Jeddah or Jubail, and deliver across Saudi Arabia or on to the UAE, Kuwait, Qatar, Bahrain and Oman.', 'خزّن في الرياض أو الدمام أو جدة أو الجبيل، ووصّل داخل المملكة أو إلى الإمارات والكويت وقطر والبحرين وعُمان.')}</p></div>
+  <svg class="route-map" viewBox="60 20 1080 540" role="img" direction="ltr" aria-label={T('Schematic route map linking Jeddah, Riyadh, Dammam and Jubail with Kuwait, Bahrain, Qatar, the UAE and Oman', 'خريطة مسارات تخطيطية تربط جدة والرياض والدمام والجبيل بالكويت والبحرين وقطر والإمارات وعُمان')}>
     <g fill="none" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
       <path class="gcc" d="M480 280V60M700 180H860M480 280H860M740 280L860 400H980V510" />
       <path class="ksa" d="M120 400H360L480 280H600L700 180V90" />
     </g>
     <g class="mover"><circle r="17" /><path d="M-7 -4h8v8h-8zM2 -1h4l3 3v2h-7z" /></g>
-    {stops.map(s => <g class="stop">{s.wh ? <rect x={s.x - 15} y={s.y - 15} width="30" height="30" class="wh" /> : <circle cx={s.x} cy={s.y} r="13" class="ring" />}<text x={s.x + (s.dx ?? -15)} y={s.y + s.dy} text-anchor={s.a}>{s.n}</text></g>)}
+    {stops.map(s => <g class="stop">{s.wh ? <rect x={s.x - 15} y={s.y - 15} width="30" height="30" class="wh" /> : <circle cx={s.x} cy={s.y} r="13" class="ring" />}<text x={s.x + (s.dx ?? -15)} y={s.y + s.dy} text-anchor={s.a}>{T(s.n, ar[s.n])}</text></g>)}
   </svg>
-  <ul class="route-key"><li><i class="wh"></i>Warehousing and road transport</li><li><i class="ring"></i>Cross-border road delivery</li></ul>
-  <p class="fine">Schematic, not to scale. Each route is confirmed before work begins.</p>
+  <ul class="route-key"><li><i class="wh"></i>{T('Warehousing and road transport', 'تخزين ونقل بري')}</li><li><i class="ring"></i>{T('Cross-border road delivery', 'توصيل بري عابر للحدود')}</li></ul>
+  <p class="fine">{T('Schematic, not to scale. Each route is confirmed before work begins.', 'رسم تخطيطي وليس بمقياس حقيقي. يُؤكَّد كل مسار قبل بدء العمل.')}</p>
 </div></section>

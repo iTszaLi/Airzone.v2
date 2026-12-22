@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Faq from '../components/Faq.astro';
+import RouteMap from '../components/RouteMap.astro';
+import { pair, type Lang } from '../i18n';
+import { getLogistics } from '../data/logistics';
+import { ask } from '../data/contacts';
+interface Props { lang: Lang }
+const { lang } = Astro.props, T = pair(lang), { groups, vehicles, faqs } = getLogistics(lang), all = groups.flatMap(g => g.services);
+const about = (name: string) => T(`Hello Airzone Logistics, I would like to ask about ${name.toLowerCase().replace('gcc', 'GCC').replace('ata carnet', 'ATA Carnet').replace('dayana', 'Dayana')}.`, `مرحباً إيرزون للخدمات اللوجستية، أود الاستفسار عن ${name}.`);
+const steps = [[T('You send the details', 'ترسل التفاصيل'), T('Cargo, route, dates and any special handling.', 'البضاعة والمسار والتواريخ وأي مناولة خاصة.')], [T('We plan and quote', 'نخطط ونسعّر'), T('Vehicle, storage and customs steps are matched, then confirmed in writing.', 'نحدد المركبة والتخزين وخطوات الجمارك ونؤكدها كتابياً.')], [T('We coordinate the move', 'ننسق النقل'), T('One team handles loading, border documents, storage and delivery with you.', 'فريق واحد يتابع معك التحميل ومستندات الحدود والتخزين والتسليم.')], [T('We keep you informed', 'نبقيك على اطلاع'), T('You get updates at the agreed stages until the cargo arrives.', 'تصلك التحديثات في المراحل المتفق عليها حتى وصول الشحنة.')]];
+---
+<Base lang={lang} world="logistics" title={T('Airzone Logistics | Customs, freight, transport and storage', 'إيرزون للخدمات اللوجستية | الجمارك والشحن والنقل والتخزين')} description={T('Customs clearance coordination, air and sea freight, GCC road transport and warehousing in Riyadh, Dammam, Jeddah and Jubail. Request a quote on WhatsApp or by email.', 'تنسيق التخليص الجمركي والشحن الجوي والبحري والنقل البري الخليجي والتخزين في الرياض والدمام وجدة والجبيل. اطلب عرض سعر عبر واتساب أو البريد.')}>
+  <section class="lhero"><Photo name="port-cranes" eager class="lhero-img" alt="" />
+    <div class="lhero-in wrap">
+      <div class="lhero-copy">
+        <h1>{T('Tell us what’s moving.', 'أخبرنا بما ستنقله.')}</h1>
+        <p>{T('Fill in the cargo note and send it to our team on WhatsApp or by email. We reply with a written quotation that sets out the scope, price and responsibilities.', 'املأ بطاقة الشحنة وأرسلها إلى فريقنا عبر واتساب أو البريد، ونرد بعرض سعر مكتوب يوضح نطاق العمل والسعر والمسؤوليات.')}</p>
+        <form class="lookup" data-lookup><label for="ref">{T('Already shipping with us?', 'لديك شحنة معنا؟')}</label><div><input id="ref" name="ref" placeholder={T('Shipment number', 'رقم الشحنة')} autocomplete="off" required /><button>{T('Ask for an update', 'اطلب تحديثاً')}</button></div></form>
+      </div>
+      <form class="note" id="note" data-doc="logistics" novalidate>
+        <div class="note-top"><img src="/assets/brand/airzone-logistics-logo-640.webp" width="640" height="164" alt="Airzone Logistics Services Est" /><b>{T('Cargo note', 'بطاقة الشحنة')}</b></div>
+        <div class="note-route"><label>{T('From', 'من')}<input name="from" placeholder={T('Jeddah', 'جدة')} autocomplete="off" required /></label><svg class="flip" viewBox="0 0 60 24" aria-hidden="true"><path d="M2 12h50M44 4l9 8-9 8" fill="none" stroke="currentColor" stroke-width="3" /></svg><label>{T('To', 'إلى')}<input name="to" placeholder={T('Riyadh', 'الرياض')} autocomplete="off" required /></label></div>
+        <div class="note-grid">
+          <label class="w2">{T('Service', 'الخدمة')}<select name="service"><option value="">{T('Not sure yet', 'لم أحدد بعد')}</option>{all.map(s => <option>{s.name}</option>)}</select></label>
+          <label class="w2">{T('Cargo', 'البضاعة')}<input name="cargo" placeholder={T('12 pallets of tiles', '12 منصة بلاط')} autocomplete="off" required /></label>
+          <label>{T('Weight or size', 'الوزن أو الحجم')}<input name="weight" placeholder={T('9 tonnes', '9 أطنان')} autocomplete="off" /></label>
+          <label>{T('Ready on', 'جاهزة في')}<input name="date" type="date" /></label>
+          <label class="w2">{T('Vehicle', 'المركبة')}<select name="vehicle"><option value="">{T('Recommend one', 'اقترحوا لي')}</option>{vehicles.map(v => <option>{v.name}</option>)}</select></label>
+          <label class="w2">{T('Your name and company', 'اسمك وشركتك')}<input name="name" autocomplete="name" /></label>
+        </div>
+        <p class="doc-err" role="alert" hidden></p>
+        <div class="doc-send"><button class="btn btn-wa" name="via" value="wa">{T('Send on WhatsApp', 'أرسل عبر واتساب')}</button><button class="btn btn-line" name="via" value="mail">{T('Send by email', 'أرسل بالبريد')}</button></div>
+        <p class="doc-hint">{T('Opens your own app with the note filled in. This website stores nothing.', 'يفتح تطبيقك مع البطاقة معبأة. هذا الموقع لا يحفظ أي بيانات.')}</p>
+        <div class="bars" aria-hidden="true"></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="garage" id="vehicles" aria-labelledby="yard-t"><div class="wrap">
+    <h2 class="h2" id="yard-t">{T('Pick the vehicle that fits', 'اختر المركبة المناسبة')}</h2>
+    <div class="stage" data-garage>
+      <div class="stage-view">{vehicles.map((v, i) => <img class:list={[{ on: i === 0 }]} src={`/assets/fleet/${v.id}-1024.webp`} width="1024" height="572" alt={i === 0 ? v.name : ''} loading={i ? 'lazy' : 'eager'} />)}</div>
+      <div class="stage-info" aria-live="polite"><h3 data-g="name">{vehicles[0].name}</h3><p data-g="body">{vehicles[0].body}</p><p><b>{T('Best for', 'الأنسب لـ')}</b> <span data-g="best">{vehicles[0].best}</span></p><button type="button" class="btn btn-log" data-vehicle={vehicles[0].name}>{T('Add to cargo note', 'أضفها إلى البطاقة')}</button></div>
+      <div class="stage-pick" role="group" aria-label={T('Vehicles', 'المركبات')}>{vehicles.map((v, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-name={v.name} data-body={v.body} data-best={v.best}><img src={`/assets/fleet/${v.id}-640.webp`} width="640" height="358" alt="" loading="lazy" /><span>{v.name}</span></button>)}</div>
+    </div>
+    <p class="fine">{T('We confirm vehicle availability for each booking. Some equipment is operated by partners.', 'نؤكد توفر المركبة لكل حجز. بعض المعدات يشغّلها شركاؤنا.')}</p>
+  </div></section>
+
+  <section class="svc wrap" id="services">
+    <h2 class="h2">{T('Everything between origin and delivery', 'كل ما بين الانطلاق والتسليم')}</h2>
+    {groups.map(g => <div class="svc-group" id={g.id}><div class="svc-name"><h3>{g.name}</h3><p>{g.intro}</p></div>
+      <div class="svc-list">{g.services.map(s => <details id={s.id} name="svc" data-peek={s.photo}><summary>{s.name}</summary><div class="svc-body"><Photo name={s.photo} sizes="(max-width:800px) 90vw, 380px" /><div><p>{s.text}</p><a class="link" target="_blank" rel="noopener" href={ask('logistics', about(s.name))}>{T('Ask about this on WhatsApp', 'اسأل عنها عبر واتساب')}</a></div></div></details>)}</div></div>)}
+  </section>
+
+  <RouteMap lang={lang} />
+
+  <section class="story" aria-labelledby="story-t"><div class="wrap story-in">
+    <div class="story-view" aria-hidden="true">{['customs-clearance-cover', 'container-yard', 'semi-truck-open-road', 'warehousing-cover'].map((p, i) => <div class:list={[{ on: i === 0 }]}><Photo name={p} sizes="(max-width:900px) 100vw, 50vw" alt="" /></div>)}</div>
+    <div class="story-copy"><h2 class="h2" id="story-t">{T('From enquiry to delivery', 'من الاستفسار إلى التسليم')}</h2>
+      <ol>{steps.map(([h, p], i) => <li class:list={[{ on: i === 0 }]}><h3>{h}</h3><p>{p}</p></li>)}<i class="grow" aria-hidden="true"></i></ol>
+      <p class="fine">{T('Customs release, duties and inspection times are decided by the authorities.', 'الفسح الجمركي والرسوم وأوقات المعاينة تحددها الجهات المختصة.')}</p></div>
+  </div></section>
+
+  <div class="peek" aria-hidden="true">{all.map(s => <div data-for={s.photo}><Photo name={s.photo} sizes="300px" alt="" /></div>)}</div>
+  <Faq title={T('Common questions', 'أسئلة شائعة')} items={faqs} />
+</Base>

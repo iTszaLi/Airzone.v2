@@ -1,36 +1,35 @@
+import { pair, type Lang } from '../i18n';
 /** Copy restates facts already published on the current site. Nothing here is a new claim. */
-export type Service = { id: string; name: string; text: string; photo: string };
-export const groups: { id: string; name: string; intro: string; services: Service[] }[] = [
-  { id: 'customs', name: 'Customs and freight', intro: 'Paperwork, clearance and international legs, planned together.', services: [
-    { id: 'customs-clearance', name: 'Customs clearance', photo: 'customs-clearance-cover', text: 'Import, export and temporary-admission clearance. We prepare and check the documents and coordinate with licensed customs brokers where required.' },
-    { id: 'customs-documents', name: 'Customs documents and compliance', photo: 'container-yard', text: 'SABER, SASO, IECEE, SFDA and other requirements, checked against your product before the cargo moves.' },
-    { id: 'freight', name: 'Air and sea freight', photo: 'container-ship', text: 'Air cargo, full and shared containers and project cargo, arranged through airlines, shipping lines and forwarding partners, with collection and delivery at each end.' },
-    { id: 'exhibition', name: 'Exhibition cargo and ATA Carnet', photo: 'exhibition-stand', text: 'Temporary admission of stands, samples and equipment, delivery to the venue, and re-export after the event.' },
-  ] },
-  { id: 'road', name: 'Road transport', intro: 'From one carton across town to heavy equipment across a border.', services: [
-    { id: 'gcc', name: 'GCC transportation', photo: 'semi-truck-open-road', text: 'Full-truckload and cross-border road freight within Saudi Arabia and to the UAE, Kuwait, Qatar, Bahrain and Oman.' },
-    { id: 'heavy', name: 'Heavy transport and trailers', photo: 'multi-axle-flatbed-trailer', text: 'Flatbed and curtain-side trailers, heavy-duty trucks and oversized cargo, subject to available equipment and permits.' },
-    { id: 'dayana', name: 'Dayana local delivery', photo: 'box-van-local-delivery', text: '5-metre and 7-metre delivery trucks and vans for local distribution and last-mile runs.' },
-  ] },
-  { id: 'storage', name: 'Storage', intro: 'Space for cargo between one journey and the next.', services: [
-    { id: 'warehousing', name: 'Temperature-controlled warehousing', photo: 'warehousing-cover', text: 'Storage in Riyadh, Dammam, Jeddah and Jubail. Temperature ranges and space differ by site, so we confirm them for your product in writing.' },
-    { id: 'destuffing', name: 'Container destuffing and handling', photo: 'port-cranes', text: 'Unloading, counting, palletising and storage after import, and container stuffing for export.' },
-  ] },
-];
-export const vehicles = [
-  { id: 'curtainside', name: 'Curtain-side trailer', best: 'Palletised and boxed general cargo', body: 'Covered body with sliding curtain sides, so pallets load from the side.' },
-  { id: 'flatbed', name: 'Flatbed trailer', best: 'Steel, machinery and building materials', body: 'Open flat deck, loaded by crane or forklift from the side or above.' },
-  { id: 'lowbed', name: 'Low-bed trailer', best: 'Heavy equipment and machinery', body: 'Low deck with rear ramps for heavy and tall equipment.' },
-  { id: 'car-carrier', name: 'Car carrier', best: 'Cars and light vehicles', body: 'Two adjustable decks for moving vehicles between cities.' },
-  { id: 'dayana-reefer', name: 'Refrigerated truck', best: 'Chilled and temperature-sensitive goods', body: 'Insulated box with a refrigeration unit. Temperature confirmed for each booking.' },
-  { id: 'dayana-box', name: 'Closed-box truck', best: 'Cartons, pallets and store deliveries', body: 'Enclosed box that keeps consignments covered on city and regional runs.' },
-  { id: 'dayana-open', name: 'Open-box truck', best: 'Bulky goods, materials and site deliveries', body: 'Open cargo body with a high frame for awkward loads.' },
-  { id: 'cargo-van', name: 'Cargo van', best: 'Parcels, cartons and multi-drop routes', body: 'High-roof panel van for frequent smaller drops.' },
-  { id: 'suzuki-carry', name: 'Suzuki Carry pickup', best: 'Small consignments and quick city runs', body: 'Compact pickup with a covered bed for narrow streets.' },
-];
-export const faqs: [string, string][] = [
-  ['Does Airzone lodge the customs declaration?', 'We coordinate it. We prepare and check the documents and coordinate the steps. The declaration itself is lodged on ZATCA’s Fasah platform by the importer or a licensed customs broker, and the authorities decide on release, duties and timing.'],
-  ['Which GCC countries can you deliver to by road?', 'Road freight can be arranged between Saudi Arabia and the UAE, Kuwait, Qatar, Bahrain and Oman. Vehicle availability, border procedures and the cargo itself are confirmed for each route before work begins.'],
-  ['Do you own the aircraft and ships?', 'No. Air and sea freight is coordinated through airlines, shipping lines and forwarding partners, together with documents, customs and road delivery.'],
-  ['What do you need from me to prepare a quotation?', 'The service, origin and destination, cargo type, weight and dimensions, and your target date. Mention any temperature or handling needs too. Send what you know and the team will ask for anything missing.'],
-];
+export const getLogistics = (lang: Lang) => { const T = pair(lang); return {
+  groups: [
+    { id: 'customs', name: T('Customs and freight', 'الجمارك والشحن'), intro: T('Paperwork, clearance and international legs, planned together.', 'المستندات والتخليص ومراحل الشحن الدولي في خطة واحدة.'), services: [
+      { id: 'customs-clearance', name: T('Customs clearance', 'التخليص الجمركي'), photo: 'customs-clearance-cover', text: T('Import, export and temporary-admission clearance. We prepare and check the documents and coordinate with licensed customs brokers where required.', 'تخليص الواردات والصادرات والإدخال المؤقت. نجهّز المستندات ونراجعها وننسّق مع مخلصين جمركيين مرخّصين عند الحاجة.') },
+      { id: 'customs-documents', name: T('Customs documents and compliance', 'المستندات الجمركية والامتثال'), photo: 'container-yard', text: T('SABER, SASO, IECEE, SFDA and other requirements, checked against your product before the cargo moves.', 'متطلبات سابر والهيئة السعودية للمواصفات وIECEE والهيئة العامة للغذاء والدواء وغيرها، نراجعها وفق منتجك قبل تحرك الشحنة.') },
+      { id: 'freight', name: T('Air and sea freight', 'الشحن الجوي والبحري'), photo: 'container-ship', text: T('Air cargo, full and shared containers and project cargo, arranged through airlines, shipping lines and forwarding partners, with collection and delivery at each end.', 'شحن جوي وحاويات كاملة ومشتركة وشحنات مشاريع، نرتبها عبر شركات الطيران والخطوط الملاحية وشركاء الشحن، مع الاستلام والتسليم في الطرفين.') },
+      { id: 'exhibition', name: T('Exhibition cargo and ATA Carnet', 'شحنات المعارض ودفاتر ATA'), photo: 'exhibition-stand', text: T('Temporary admission of stands, samples and equipment, delivery to the venue, and re-export after the event.', 'الإدخال المؤقت للأجنحة والعينات والمعدات، والتسليم في موقع الفعالية، ثم إعادة التصدير بعد انتهائها.') } ] },
+    { id: 'road', name: T('Road transport', 'النقل البري'), intro: T('From one carton across town to heavy equipment across a border.', 'من كرتون واحد داخل المدينة إلى معدات ثقيلة عبر الحدود.'), services: [
+      { id: 'gcc', name: T('GCC transportation', 'النقل البري الخليجي'), photo: 'semi-truck-open-road', text: T('Full-truckload and cross-border road freight within Saudi Arabia and to the UAE, Kuwait, Qatar, Bahrain and Oman.', 'نقل بالشاحنات الكاملة وشحن بري عابر للحدود داخل المملكة وإلى الإمارات والكويت وقطر والبحرين وعُمان.') },
+      { id: 'heavy', name: T('Heavy transport and trailers', 'النقل الثقيل والمقطورات'), photo: 'multi-axle-flatbed-trailer', text: T('Flatbed and curtain-side trailers, heavy-duty trucks and oversized cargo, subject to available equipment and permits.', 'مقطورات مسطحة وجانبية الستائر وشاحنات ثقيلة وحمولات كبيرة الحجم، وفق توفر المعدات والتصاريح.') },
+      { id: 'dayana', name: T('Dayana local delivery', 'Dayana للتوصيل المحلي'), photo: 'box-van-local-delivery', text: T('5-metre and 7-metre delivery trucks and vans for local distribution and last-mile runs.', 'شاحنات توصيل بطول 5 و7 أمتار وعربات فان للتوزيع المحلي والتوصيل للميل الأخير.') } ] },
+    { id: 'storage', name: T('Storage', 'التخزين'), intro: T('Space for cargo between one journey and the next.', 'مساحة لبضاعتك بين رحلة وأخرى.'), services: [
+      { id: 'warehousing', name: T('Temperature-controlled warehousing', 'التخزين المتحكم بحرارته'), photo: 'warehousing-cover', text: T('Storage in Riyadh, Dammam, Jeddah and Jubail. Temperature ranges and space differ by site, so we confirm them for your product in writing.', 'تخزين في الرياض والدمام وجدة والجبيل. تختلف درجات الحرارة والمساحات من موقع إلى آخر، لذلك نؤكدها لمنتجك كتابياً.') },
+      { id: 'destuffing', name: T('Container destuffing and handling', 'تفريغ الحاويات والمناولة'), photo: 'port-cranes', text: T('Unloading, counting, palletising and storage after import, and container stuffing for export.', 'التفريغ والعدّ والتحميل على منصات والتخزين بعد الاستيراد، وتعبئة الحاويات للتصدير.') } ] },
+  ],
+  vehicles: ([
+    ['curtainside', 'Curtain-side trailer', 'مقطورة جانبية الستائر', 'palletised and boxed general cargo', 'البضائع العامة على المنصات وفي الصناديق', 'Covered body with sliding curtain sides, so pallets load from the side.', 'هيكل مغطى بستائر جانبية منزلقة لتحميل المنصات من الجانب.'],
+    ['flatbed', 'Flatbed trailer', 'مقطورة مسطحة', 'steel, machinery and building materials', 'الحديد والآلات ومواد البناء', 'Open flat deck, loaded by crane or forklift from the side or above.', 'سطح مكشوف يُحمَّل بالرافعة أو الرافعة الشوكية من الجانب أو الأعلى.'],
+    ['lowbed', 'Low-bed trailer', 'مقطورة منخفضة', 'heavy equipment and machinery', 'المعدات والآلات الثقيلة', 'Low deck with rear ramps for heavy and tall equipment.', 'سطح منخفض بمنحدرات خلفية للمعدات الثقيلة والمرتفعة.'],
+    ['car-carrier', 'Car carrier', 'ناقلة سيارات', 'cars and light vehicles', 'السيارات والمركبات الخفيفة', 'Two adjustable decks for moving vehicles between cities.', 'طابقان قابلان للضبط لنقل المركبات بين المدن.'],
+    ['dayana-reefer', 'Refrigerated truck', 'شاحنة مبردة', 'chilled and temperature-sensitive goods', 'البضائع المبردة والحساسة للحرارة', 'Insulated box with a refrigeration unit. Temperature confirmed for each booking.', 'صندوق معزول بوحدة تبريد، وتُؤكَّد درجة الحرارة لكل حجز.'],
+    ['dayana-box', 'Closed-box truck', 'شاحنة بصندوق مغلق', 'cartons, pallets and store deliveries', 'الكراتين والمنصات والتوصيل للمتاجر', 'Enclosed box that keeps consignments covered on city and regional runs.', 'صندوق مغلق يحفظ الشحنات مغطاة داخل المدن وما حولها.'],
+    ['dayana-open', 'Open-box truck', 'شاحنة بصندوق مفتوح', 'bulky goods, materials and site deliveries', 'البضائع الكبيرة والمواد والتوصيل إلى المواقع', 'Open cargo body with a high frame for awkward loads.', 'صندوق مفتوح بإطار مرتفع للحمولات غير المنتظمة.'],
+    ['cargo-van', 'Cargo van', 'عربة فان للبضائع', 'parcels, cartons and multi-drop routes', 'الطرود والكراتين والمسارات متعددة النقاط', 'High-roof panel van for frequent smaller drops.', 'فان بسقف مرتفع للتوصيلات الصغيرة المتكررة.'],
+    ['suzuki-carry', 'Suzuki Carry pickup', 'بيك أب سوزوكي كاري', 'small consignments and quick city runs', 'الشحنات الصغيرة والمشاوير السريعة', 'Compact pickup with a covered bed for narrow streets.', 'بيك أب صغير بصندوق مغطى للشوارع الضيقة.'],
+  ] as const).map(([id, n, na, b, ba, d, da]) => ({ id, name: T(n, na), best: T(b, ba), body: T(d, da) })),
+  faqs: [
+    [T('Does Airzone lodge the customs declaration?', 'هل تقدّم إيرزون البيان الجمركي؟'), T('We coordinate it. We prepare and check the documents and coordinate the steps. The declaration itself is lodged on ZATCA’s Fasah platform by the importer or a licensed customs broker, and the authorities decide on release, duties and timing.', 'ننسّق العملية. نجهّز المستندات ونراجعها وننسّق الخطوات، أما البيان نفسه فيقدّمه المستورد أو مخلص جمركي مرخّص عبر منصة فسح التابعة لهيئة الزكاة والضريبة والجمارك، والقرار في الفسح والرسوم والتوقيت للجهات المختصة.')],
+    [T('Which GCC countries can you deliver to by road?', 'إلى أي دول الخليج توصلون براً؟'), T('Road freight can be arranged between Saudi Arabia and the UAE, Kuwait, Qatar, Bahrain and Oman. Vehicle availability, border procedures and the cargo itself are confirmed for each route before work begins.', 'يمكن ترتيب الشحن البري بين المملكة والإمارات والكويت وقطر والبحرين وعُمان. ونؤكد لكل مسار توفر المركبة وإجراءات الحدود وطبيعة الشحنة قبل بدء العمل.')],
+    [T('Do you own the aircraft and ships?', 'هل تملكون الطائرات والسفن؟'), T('No. Air and sea freight is coordinated through airlines, shipping lines and forwarding partners, together with documents, customs and road delivery.', 'لا. ننسّق الشحن الجوي والبحري عبر شركات الطيران والخطوط الملاحية وشركاء الشحن، مع المستندات والجمارك والتوصيل البري.')],
+    [T('What do you need from me to prepare a quotation?', 'ما الذي تحتاجونه لإعداد عرض السعر؟'), T('The service, origin and destination, cargo type, weight and dimensions, and your target date. Mention any temperature or handling needs too. Send what you know and the team will ask for anything missing.', 'الخدمة المطلوبة ونقطة الانطلاق والوجهة ونوع البضاعة ووزنها وأبعادها والتاريخ المستهدف، وأي متطلبات للحرارة أو المناولة. أرسل ما لديك وسيسألك الفريق عن الباقي.')],
+  ] as [string, string][],
+}; };
