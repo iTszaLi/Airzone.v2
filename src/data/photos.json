@@ -292,7 +292,7 @@
   "credit": "Supplied by Airzone Group",
   "license": "Licence to be confirmed before launch"
  },
- "kuala-lumpur-towers": {
+ "petronas-skyline": {
   "w": 1400,
   "h": 1575,
   "alt": "The Petronas Towers and the Kuala Lumpur skyline",
@@ -309,13 +309,14 @@
   "credit": "Supplied by Airzone Group",
   "license": "Licence to be confirmed before launch"
  },
- "container-port": {
+ "port-terminal": {
   "w": 2200,
   "h": 1760,
   "wide": 2200,
   "alt": "Container ship being loaded by red cranes at a port",
   "altAr": "سفينة حاويات تُحمَّل برافعات حمراء في ميناء",
   "credit": "Supplied by Airzone Group",
-  "license": "Licence to be confirmed before launch"
+  "license": "Licence to be confirmed before launch",
+  "xl": 3200
  }
 }

@@ -63,7 +63,9 @@ const start = () => {
   $$('.ideas li').forEach((l, i) => gsap.fromTo(l, { clipPath: i % 2 ? 'polygon(0% 0%, 0% 0%, -45% 100%, 0% 100%)' : 'circle(8% at 50% 60%)' }, { clipPath: i % 2 ? 'polygon(0% 0%, 145% 0%, 100% 100%, 0% 100%)' : 'circle(100% at 50% 60%)', ease: 'none', clearProps: '', scrollTrigger: { trigger: l, start: 'top 96%', end: 'top 34%', scrub: .6 } }));
   $$('.abt-photo').forEach(p => gsap.from(p, { clipPath: 'ellipse(24% 14% at 50% 60%)', ease: 'none', scrollTrigger: { trigger: p, start: 'top 95%', end: 'top 15%', scrub: .6 } }));
   // Depth
-  $$('.ideas img, .abt-photo img, .lhero-img, .pass-sky').forEach(i => gsap.fromTo(i, { yPercent: -7, scale: 1.16 }, { yPercent: 7, scale: 1.16, ease: 'none', scrollTrigger: { trigger: i.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+  // Moves less and zooms less than the others, so the port photo stays sharp
+  $$('.lhero-img').forEach(i => gsap.fromTo(i, { yPercent: 0, scale: 1.04, transformOrigin: '50% 0%' }, { yPercent: 5, scale: 1.04, ease: 'none', scrollTrigger: { trigger: i.parentElement, start: 'top top', end: 'bottom top', scrub: true } }));
+  $$('.ideas img, .abt-photo img, .pass-sky').forEach(i => gsap.fromTo(i, { yPercent: -7, scale: 1.16 }, { yPercent: 7, scale: 1.16, ease: 'none', scrollTrigger: { trigger: i.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
   $$('.note').forEach(n => gsap.from(n, { rotateY: -18, x: 90, opacity: 0, transformPerspective: 1300, duration: 1.4, delay: .15, clearProps: 'transform,opacity' }));
   $$('.stage, .pass').forEach(n => gsap.from(n, { rotateX: 24, y: 90, transformPerspective: 1300, transformOrigin: '50% 0%', ease: 'none', scrollTrigger: { trigger: n, start: 'top 100%', end: 'top 45%', scrub: .5 } }));
   // Route map draws itself, then the truck drives it
