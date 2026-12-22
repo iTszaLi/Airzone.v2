@@ -17,7 +17,7 @@ const at = () => { const r = hero.getBoundingClientRect(); return Math.max(0, -r
 addEventListener('scroll', () => setMode(at() > .42 ? 'trv' : 'log'), { passive: true }); setMode(at() > .42 ? 'trv' : 'log');
 lines.forEach(l => l.addEventListener('click', () => { const run = hero.offsetHeight - innerHeight; scrollTo({ top: hero.offsetTop + run * (l.dataset.mode === 'trv' ? .75 : 0), behavior: calm ? 'auto' : 'smooth' }); setMode(l.dataset.mode as 'log'); }));
 // The 3D Earth is only needed once the visitor scrolls on, so it loads after the map has opened or at the first scroll
-let asked = false; const earth = () => { if (asked) return; asked = true; removeEventListener('scroll', earth); import('./globe').then(g => { globe = g.startGlobe(hero.querySelector('.globe')!, hero.querySelector('.pins')!, calm); globe.set(mode); }).catch(() => hero.classList.add('flat')); };
+let asked = false; const earth = () => { if (asked) return; asked = true; removeEventListener('scroll', earth); let gl = false; try { gl = !!document.createElement('canvas').getContext('webgl2'); } catch {} if (!gl) return hero.classList.add('flat'); void import('./globe').then(g => { globe = g.startGlobe(hero.querySelector('.globe')!, hero.querySelector('.pins')!, calm); globe.set(mode); }).catch(() => hero.classList.add('flat')); };
 addEventListener('scroll', earth, { passive: true }); setTimeout(earth, 6500); if (scrollY > 40) earth();
 
 if (!calm) {

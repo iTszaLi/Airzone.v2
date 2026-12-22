@@ -1,0 +1,2617 @@
+[
+ {
+  "slug": "customs-clearance",
+  "photo": "customs-clearance-cover",
+  "service": "customs-clearance",
+  "related": [
+   "customs-documentation",
+   "sea-freight",
+   "air-freight",
+   "warehousing"
+  ],
+  "en": {
+   "name": "Customs clearance",
+   "title": "Customs clearance services in Saudi Arabia",
+   "lead": "Airzone Logistics coordinates the documents and customs procedures for commercial imports and exports, regulated products, and food and pharmaceutical shipments, then connects clearance with transport and storage across Saudi Arabia and the GCC.",
+   "notice": {
+    "title": "How customs filings are made",
+    "text": "Airzone Logistics prepares and coordinates the documentation and procedures for your shipment. Customs declarations are submitted on ZATCA’s Fasah platform by the importer or by a licensed customs broker; where a licensed broker is required, Airzone works with one for you. Product certificates, registrations and permits are issued only by the competent authorities, such as SABER/SASO, SFDA or GACA. Airzone does not issue government approvals and cannot guarantee clearance outcomes or timings."
+   },
+   "sections": [
+    {
+     "id": "clearance-services",
+     "title": "Import, export and temporary admission",
+     "text": "The three customs routes most businesses need, coordinated from document checks to release.",
+     "type": "cards",
+     "items": [
+      {
+       "title": "Import customs clearance",
+       "points": [
+        "Commercial invoice and packing-list checks",
+        "Certificate of origin coordination where required",
+        "Declaration preparation for lodging on Fasah",
+        "Product approvals and conformity documents",
+        "Duty, VAT and fee coordination",
+        "Release and onward delivery coordination"
+       ]
+      },
+      {
+       "title": "Export customs clearance",
+       "points": [
+        "Export documentation and declarations",
+        "Invoice and packing documentation",
+        "Certificate of origin coordination",
+        "Export permits and approvals where required",
+        "Handover and dispatch coordination",
+        "Compliance checks for the destination"
+       ]
+      },
+      {
+       "title": "Temporary admission & re-export",
+       "points": [
+        "Samples and professional equipment",
+        "Re-export planning within the permitted period",
+        "Returned goods and warranty replacements"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "process",
+     "title": "The customs clearance process, step by step",
+     "text": "The exact steps and documents depend on the cargo and current Saudi regulations; this is the typical sequence.",
+     "type": "steps",
+     "items": [
+      {
+       "title": "Shipment assessment",
+       "text": "Goods, origin, destination, mode and timing are reviewed to identify the procedure."
+      },
+      {
+       "title": "Document collection and review",
+       "text": "Invoices, packing lists and transport documents are checked for consistency."
+      },
+      {
+       "title": "Classification and requirements",
+       "text": "The HS classification and any product-specific requirements are identified."
+      },
+      {
+       "title": "Declaration on Fasah",
+       "text": "The declaration is prepared and lodged through the authorised channel, ideally before arrival."
+      },
+      {
+       "title": "Inspections, duties and approvals",
+       "text": "Inspections, product approvals, duties and taxes are coordinated as required."
+      },
+      {
+       "title": "Release",
+       "text": "Release is followed up with the relevant parties once requirements are met."
+      },
+      {
+       "title": "Transport and delivery",
+       "text": "Where contracted, the cargo moves straight to storage or delivery."
+      }
+     ]
+    },
+    {
+     "id": "coverage",
+     "title": "Customs clearance in Riyadh and across Saudi Arabia",
+     "text": "Riyadh businesses often clear goods through Riyadh Dry Port and King Khalid International Airport, or receive cargo cleared at the coast or a land border and trucked inland. We plan clearance around where your cargo enters and where it needs to go.",
+     "note": "Entry points are listed to help planning. Service at each point is confirmed in the quotation; Airzone does not claim an office at these locations.",
+     "type": "cards",
+     "items": [
+      {
+       "title": "Ports, airports and dry port",
+       "points": [
+        "Riyadh Dry Port and King Khalid International Airport",
+        "Jeddah Islamic Port and King Abdulaziz International Airport",
+        "King Abdulaziz Port, Dammam, and King Fahd International Airport",
+        "Jubail Commercial Port for Eastern Province industry"
+       ]
+      },
+      {
+       "title": "GCC land borders",
+       "points": [
+        "United Arab Emirates: Al Batha",
+        "Bahrain: King Fahd Causeway",
+        "Qatar: Salwa",
+        "Kuwait: Al Khafji and Al Raqi",
+        "Oman: Empty Quarter crossing"
+       ]
+      }
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "What documents are required for customs clearance in Saudi Arabia?",
+     "ZATCA lists a commercial invoice, a bill of lading (or air waybill or road document) and a certificate of origin as core import documents, the certificate of origin being unnecessary where the origin is clearly established. Many products also need conformity certificates through SABER, SFDA registrations or other approvals."
+    ],
+    [
+     "How does import customs clearance work?",
+     "The shipment is assessed, documents are collected and checked, the goods are classified, and any product approvals are arranged. The declaration is then lodged on Fasah, ZATCA advises submitting it at least 48 hours before arrival, after which inspections, duties and taxes are handled and the goods are released."
+    ],
+    [
+     "What affects customs clearance time?",
+     "Complete and consistent documents, correct classification, product certificates being ready before arrival, inspections or laboratory tests, payment of duties and the entry point’s workload. Timings are not guaranteed; preparing documents before dispatch is the most effective way to avoid delays."
+    ],
+    [
+     "Can customs clearance be coordinated with road transportation and storage?",
+     "Yes. Airzone can plan clearance together with collection, road transportation within Saudi Arabia and across the GCC, temperature-controlled warehousing and onward delivery, so the shipment moves under one plan."
+    ],
+    [
+     "Is Airzone a licensed customs broker?",
+     "Airzone coordinates documentation and procedures. Declarations are lodged by the importer or by a licensed customs broker, and Airzone works with licensed brokers where one is required. Ask the team which arrangement applies to your shipment."
+    ],
+    [
+     "Does every product need a SABER certificate?",
+     "No. SABER certificates apply to products covered by Saudi technical regulations. Other goods may need different approvals, such as SFDA registration, or none beyond standard customs documents. Classification determines what applies."
+    ],
+    [
+     "Which entry points can you cover?",
+     "Enquiries are welcome for shipments through Saudi seaports, airports, Riyadh Dry Port and land borders with GCC states. Coverage, partners and arrangements for each entry point are confirmed in the quotation."
+    ],
+    [
+     "How do I request a customs clearance quotation?",
+     "Use the cargo note on the logistics page with the goods, origin, destination, transport mode and documents you have. The team reviews it and replies with the requirements and a written quotation."
+    ]
+   ],
+   "seo": {
+    "title": "Customs Clearance in Riyadh & Saudi Arabia | Airzone",
+    "description": "Import and export customs clearance coordination in Saudi Arabia: shipment documents, SABER and SFDA compliance support and ZATCA procedures. Request a quote."
+   }
+  },
+  "ar": {
+   "name": "التخليص الجمركي",
+   "title": "خدمات التخليص الجمركي في المملكة العربية السعودية",
+   "lead": "تنسّق إيرزون للخدمات اللوجستية المستندات والإجراءات الجمركية للواردات والصادرات التجارية والمنتجات الخاضعة للتنظيم وشحنات الأغذية والأدوية، ثم تربط التخليص بالنقل والتخزين في المملكة ودول الخليج.",
+   "notice": {
+    "title": "كيف تُقدَّم البيانات الجمركية",
+    "text": "تتولى إيرزون للخدمات اللوجستية تجهيز المستندات وتنسيق الإجراءات الخاصة بشحنتك. تُقدَّم البيانات الجمركية عبر منصة فسح التابعة لهيئة الزكاة والضريبة والجمارك من قِبل المستورد أو مخلص جمركي مرخّص، وعندما يلزم مخلص مرخّص تتعاون إيرزون معه نيابة عنك. تصدر شهادات المنتجات وتسجيلاتها والتصاريح عن الجهات المختصة وحدها، مثل سابر/الهيئة السعودية للمواصفات والهيئة العامة للغذاء والدواء والهيئة العامة للطيران المدني. لا تصدر إيرزون موافقات حكومية ولا تضمن نتائج التخليص أو مدده."
+   },
+   "sections": [
+    {
+     "id": "clearance-services",
+     "title": "الاستيراد والتصدير والإدخال المؤقت",
+     "text": "المسارات الجمركية الثلاثة التي تحتاجها معظم الشركات، منسقة من مراجعة المستندات حتى الفسح.",
+     "type": "cards",
+     "items": [
+      {
+       "title": "التخليص الجمركي للواردات",
+       "points": [
+        "مراجعة الفاتورة التجارية وقائمة التعبئة",
+        "تنسيق شهادة المنشأ عند الحاجة",
+        "تجهيز البيان لتقديمه عبر فسح",
+        "موافقات المنتج ومستندات المطابقة",
+        "تنسيق الرسوم وضريبة القيمة المضافة",
+        "تنسيق الفسح والتوصيل"
+       ]
+      },
+      {
+       "title": "التخليص الجمركي للصادرات",
+       "points": [
+        "مستندات وبيانات التصدير",
+        "الفاتورة ومستندات التعبئة",
+        "تنسيق شهادة المنشأ",
+        "تصاريح وموافقات التصدير عند الحاجة",
+        "تنسيق التسليم والإرسال",
+        "مراجعة متطلبات بلد الوجهة"
+       ]
+      },
+      {
+       "title": "الإدخال المؤقت وإعادة التصدير",
+       "points": [
+        "العينات والمعدات المهنية",
+        "تخطيط إعادة التصدير خلال المدة المسموح بها",
+        "البضائع المرتجعة وبدائل الضمان"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "process",
+     "title": "خطوات التخليص الجمركي",
+     "text": "تعتمد الخطوات والمستندات الدقيقة على البضاعة والأنظمة السعودية الحالية، وهذا هو التسلسل المعتاد.",
+     "type": "steps",
+     "items": [
+      {
+       "title": "تقييم الشحنة",
+       "text": "تُراجع البضائع والمنشأ والوجهة ووسيلة النقل والتوقيت لتحديد الإجراء."
+      },
+      {
+       "title": "جمع المستندات ومراجعتها",
+       "text": "تُراجع الفواتير وقوائم التعبئة ومستندات النقل للتأكد من تطابقها."
+      },
+      {
+       "title": "التصنيف والمتطلبات",
+       "text": "يُحدَّد التصنيف الجمركي وأي متطلبات خاصة بالمنتج."
+      },
+      {
+       "title": "البيان عبر فسح",
+       "text": "يُجهَّز البيان ويُقدَّم عبر القناة المعتمدة، ويُفضَّل قبل الوصول."
+      },
+      {
+       "title": "الفحوصات والرسوم والموافقات",
+       "text": "تُنسَّق الفحوصات وموافقات المنتج والرسوم والضرائب حسب الحاجة."
+      },
+      {
+       "title": "الفسح",
+       "text": "يُتابَع الفسح مع الجهات المعنية بعد استيفاء المتطلبات."
+      },
+      {
+       "title": "النقل والتوصيل",
+       "text": "عند التعاقد، تنتقل البضاعة مباشرة إلى التخزين أو التوصيل."
+      }
+     ]
+    },
+    {
+     "id": "coverage",
+     "title": "التخليص الجمركي في الرياض وجميع أنحاء المملكة",
+     "text": "تستلم شركات الرياض بضائعها غالباً عبر ميناء الرياض الجاف ومطار الملك خالد الدولي، أو تُخلَّص الشحنة في الموانئ الساحلية أو المنافذ البرية ثم تُنقل براً إلى الداخل. نخطط التخليص وفق منفذ دخول الشحنة ووجهتها النهائية.",
+     "note": "المنافذ مدرجة للمساعدة في التخطيط، وتُؤكَّد الخدمة في كل منفذ في عرض السعر، ولا تدّعي إيرزون وجود مكتب في هذه المواقع.",
+     "type": "cards",
+     "items": [
+      {
+       "title": "الموانئ والمطارات والميناء الجاف",
+       "points": [
+        "ميناء الرياض الجاف ومطار الملك خالد الدولي",
+        "ميناء جدة الإسلامي ومطار الملك عبدالعزيز الدولي",
+        "ميناء الملك عبدالعزيز بالدمام ومطار الملك فهد الدولي",
+        "ميناء الجبيل التجاري لصناعات المنطقة الشرقية"
+       ]
+      },
+      {
+       "title": "المنافذ البرية مع دول الخليج",
+       "points": [
+        "الإمارات: منفذ البطحاء",
+        "البحرين: جسر الملك فهد",
+        "قطر: منفذ سلوى",
+        "الكويت: منفذا الخفجي والرقعي",
+        "عُمان: منفذ الربع الخالي"
+       ]
+      }
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "ما المستندات المطلوبة للتخليص الجمركي في السعودية؟",
+     "تذكر هيئة الزكاة والضريبة والجمارك الفاتورة التجارية وبوليصة الشحن (أو بوليصة الشحن الجوي أو المستند البري) وشهادة المنشأ مستنداتٍ أساسية للاستيراد، ولا تلزم شهادة المنشأ إذا كان المنشأ واضحاً. وتحتاج منتجات كثيرة أيضاً إلى شهادات مطابقة عبر سابر أو تسجيل لدى الهيئة العامة للغذاء والدواء أو موافقات أخرى، ونوضح لك ما ينطبق على بضائعك."
+    ],
+    [
+     "كيف يتم التخليص الجمركي للواردات؟",
+     "تُقيَّم الشحنة وتُجمع المستندات وتُراجع، وتُصنَّف البضائع وتُرتَّب موافقات المنتج اللازمة، ثم يُقدَّم البيان عبر فسح، وتوصي الهيئة بتقديمه قبل وصول الشحنة بـ48 ساعة على الأقل، ثم تُستكمل الفحوصات والرسوم والضرائب وتُفسح البضائع."
+    ],
+    [
+     "ما الذي يؤثر على مدة التخليص الجمركي؟",
+     "اكتمال المستندات وتطابقها، وصحة التصنيف، وجاهزية شهادات المنتج قبل الوصول، والفحوصات أو التحاليل المخبرية، وسداد الرسوم، وضغط العمل في المنفذ. لا تُضمن المدد، ويُعد تجهيز المستندات قبل الشحن أنجع وسيلة لتفادي التأخير."
+    ],
+    [
+     "هل يمكن تنسيق التخليص الجمركي مع النقل البري والتخزين؟",
+     "نعم. يمكن لإيرزون تخطيط التخليص مع الاستلام والنقل البري داخل المملكة وعبر دول الخليج والتخزين المتحكم بحرارته والتوصيل النهائي، لتسير الشحنة ضمن خطة واحدة."
+    ],
+    [
+     "هل إيرزون مخلص جمركي مرخّص؟",
+     "تنسّق إيرزون المستندات والإجراءات، وتُقدَّم البيانات من قِبل المستورد أو مخلص جمركي مرخّص، وتتعاون إيرزون مع مخلصين مرخّصين عند الحاجة. اسأل الفريق عن الترتيب المطبق على شحنتك."
+    ],
+    [
+     "هل يحتاج كل منتج إلى شهادة سابر؟",
+     "لا. تنطبق شهادات سابر على المنتجات المشمولة باللوائح الفنية السعودية، وقد تحتاج بضائع أخرى إلى موافقات مختلفة مثل تسجيل الهيئة العامة للغذاء والدواء، أو لا تحتاج إلى أكثر من المستندات الجمركية المعتادة. والتصنيف هو ما يحدد ذلك."
+    ],
+    [
+     "ما المنافذ التي يمكنكم تغطيتها؟",
+     "نرحب بالاستفسارات للشحنات عبر الموانئ البحرية والمطارات السعودية وميناء الرياض الجاف والمنافذ البرية مع دول الخليج، وتُؤكَّد التغطية والشركاء والترتيبات لكل منفذ في عرض السعر."
+    ],
+    [
+     "كيف أطلب عرض سعر للتخليص الجمركي؟",
+     "استخدم بطاقة الشحنة في صفحة اللوجستية مع وصف البضائع والمنشأ والوجهة ووسيلة النقل والمستندات المتوفرة لديك، وسيراجعها الفريق ويرد بالمتطلبات وعرض سعر مكتوب."
+    ]
+   ],
+   "seo": {
+    "title": "التخليص الجمركي في الرياض والسعودية | إيرزون للخدمات اللوجستية",
+    "description": "تنسيق التخليص الجمركي للاستيراد والتصدير في المملكة: مستندات الشحنة، ودعم الامتثال لسابر والغذاء والدواء، وإجراءات هيئة الزكاة والضريبة والجمارك."
+   }
+  }
+ },
+ {
+  "slug": "customs-documentation",
+  "photo": "container-yard",
+  "service": "customs-documents",
+  "related": [
+   "customs-clearance",
+   "sea-freight",
+   "air-freight"
+  ],
+  "en": {
+   "name": "Customs documents and compliance",
+   "title": "Customs documentation, certificates & regulatory compliance",
+   "lead": "Which documents does your shipment need, and which authority issues them? This guide explains the main Saudi platforms and regulators, and what we can coordinate for you.",
+   "notice": {
+    "title": "Guidance, not an official determination",
+    "text": "Requirements depend on the product, its classification, origin, destination and current regulations. This page is general information. Final requirements are confirmed against official sources for each shipment, and certificates are issued only by the competent authorities."
+   },
+   "sections": [
+    {
+     "id": "documents",
+     "title": "Customs documentation assistance",
+     "text": "An indicative directory: no shipment needs every document listed. We help you work out which apply and coordinate them with the relevant parties.",
+     "type": "cards",
+     "items": [
+      {
+       "title": "Core shipping documents",
+       "points": [
+        "Commercial invoice",
+        "Packing list",
+        "Bill of lading, air waybill or road consignment note",
+        "Certificate of origin, where required",
+        "Importer and exporter details",
+        "Product descriptions and HS classification",
+        "Insurance documents, where applicable"
+       ]
+      },
+      {
+       "title": "Product compliance documents",
+       "points": [
+        "SABER product and shipment certificates",
+        "SASO conformity documents",
+        "IECEE recognition and CB documents",
+        "SFDA registrations and shipment documents",
+        "Aviation records for GACA-related cargo",
+        "Other approvals depending on the product"
+       ]
+      },
+      {
+       "title": "Special shipment documents",
+       "points": [
+        "Sample and demonstration-equipment records",
+        "Health, halal and other food certificates",
+        "Dangerous-goods declarations",
+        "Re-export supporting documents"
+       ]
+      },
+      {
+       "title": "Business and authorisation documents",
+       "points": [
+        "Importer commercial registration and importer number",
+        "Importer or exporter authorisations",
+        "Customs broker authorisation where applicable",
+        "Regulatory registrations and permits for the goods",
+        "Anything else the competent authority requests"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "authorities",
+     "title": "Who regulates what",
+     "text": "Open each authority to see what it covers and how Airzone can help prepare and coordinate the paperwork.",
+     "type": "cards",
+     "items": [
+      {
+       "title": "SABER: product registration and conformity",
+       "text": "SABER is the electronic platform, supervised by SASO, where product conformity certificates are registered and shipment certificates are issued for products covered by Saudi technical regulations.",
+       "points": [
+        "Checking whether a product falls under a technical regulation",
+        "Product registration and product certificate of conformity",
+        "Shipment certificate for each consignment",
+        "Importer self-declaration where the regulation allows",
+        "Technical files, models, HS codes and labels reviewed with conformity bodies",
+        "Arranged before dispatch so customs can reference them"
+       ]
+      },
+      {
+       "title": "SASO: Saudi standards and technical regulations",
+       "text": "SASO sets the technical regulations and standards that many imported products must meet. Requirements differ by product: electrical, mechanical, building and consumer products each follow their own regulations.",
+       "points": [
+        "Identifying the applicable technical regulation and standards",
+        "Coordinating testing or conformity assessment",
+        "Supporting documents for regulated goods",
+        "Linking conformity documents with the customs file"
+       ]
+      },
+      {
+       "title": "IEC / IECEE: electrical product certificates",
+       "text": "For listed electrical and electronic products, such as mobile phones, power banks, televisions, lighting and household appliances, SASO requires an IECEE national recognition certificate, issued by a Saudi national certification body on the basis of a CB test report and CB test certificate. An IEC standard, a CB certificate and the Saudi recognition certificate are different things.",
+       "points": [
+        "CB test report and certificate from approved laboratories and bodies",
+        "Saudi national recognition certificate for listed products",
+        "Arabic and English manuals, labels and product photos",
+        "Plug compliance and energy-efficiency certification where applicable"
+       ]
+      },
+      {
+       "title": "SFDA: food, medicines, medical devices and cosmetics",
+       "text": "SFDA regulates food, medicines, medical devices, cosmetics, feed and veterinary products. Importer eligibility, product registration and shipment clearance rules depend on the product type and its classification.",
+       "points": [
+        "Food: importer and product registration, health and halal certificates, labelling, inspection and sampling",
+        "Medicines: licensed importers, product registration and import permits where required",
+        "Medical devices: marketing authorisation, establishment requirements and shipment clearance rules",
+        "Cosmetics: product notification and labelling requirements",
+        "Veterinary products and feed, depending on classification",
+        "Storage and transport conditions documented for the shipment"
+       ]
+      },
+      {
+       "title": "GACA: aviation-related cargo",
+       "text": "Aircraft parts, maintenance and ground-support equipment and other aviation-sector cargo can involve aviation approvals and technical records, such as airworthiness release certificates, as well as dangerous-goods rules. GACA approval is not a general import certificate, and requirements depend on the goods and their end use.",
+       "points": [
+        "Aircraft parts and components with technical records",
+        "Maintenance tools and ground-support equipment",
+        "Dangerous-goods restrictions for aviation items",
+        "Coordination with the operator or maintenance organisation"
+       ]
+      },
+      {
+       "title": "ZATCA & FASAH: customs procedures and declarations",
+       "text": "ZATCA (Zakat, Tax and Customs Authority) administers Saudi customs procedures, duties and the release of goods. Import and export declarations are submitted electronically on its FASAH platform by the importer or a licensed customs broker. Airzone prepares and checks the shipment documents and coordinates with the importer or broker; inspection and release decisions are made by ZATCA.",
+       "points": [
+        "Import and export declarations on FASAH",
+        "HS classification, duties and VAT",
+        "Inspection and release decisions",
+        "Advance cargo information for sea imports"
+       ]
+      },
+      {
+       "title": "Other competent authorities",
+       "text": "Depending on the goods, other authorities may be involved. They are listed so you know who may set requirements, not because every shipment needs them.",
+       "points": [
+        "Ministry of Environment, Water and Agriculture: plants, animals and agricultural products",
+        "Ministry of Industry and Mineral Resources: certain industrial goods and inputs",
+        "Communications, Space and Technology Commission: radio and telecom equipment",
+        "Ministry of Transport and Logistic Services: road transport rules and permits"
+       ]
+      }
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "Can Airzone issue a SABER, SASO or SFDA certificate?",
+     "No. Certificates, registrations and permits are issued by the competent authorities or by bodies they approve. Airzone helps you understand the requirements, prepare the files and coordinate the applications and the customs steps around them."
+    ],
+    [
+     "When should conformity certificates be arranged?",
+     "Before the goods are shipped. SABER shipment certificates and similar approvals should be ready so the customs declaration can reference them; arranging them after arrival risks delays and storage charges."
+    ],
+    [
+     "What if I do not know the HS code?",
+     "Send a clear description, photos and technical specifications. Classification is reviewed as part of the assessment, because it determines duties and which product requirements apply."
+    ]
+   ],
+   "seo": {
+    "title": "Customs Documentation, SABER & SFDA Compliance | Airzone",
+    "description": "Guide to Saudi customs documents and product compliance: SABER, SASO and IECEE, SFDA, GACA and other authorities. Ask us what your goods need."
+   }
+  },
+  "ar": {
+   "name": "المستندات الجمركية والامتثال",
+   "title": "المستندات الجمركية والشهادات والامتثال التنظيمي",
+   "lead": "ما المستندات التي تحتاجها شحنتك، وما الجهة التي تصدرها؟ يشرح هذا الدليل أبرز المنصات والجهات التنظيمية في المملكة وما يمكننا تنسيقه لك.",
+   "notice": {
+    "title": "إرشاد وليس قراراً رسمياً",
+    "text": "تعتمد المتطلبات على المنتج وتصنيفه ومنشئه ووجهته والأنظمة الحالية. هذه الصفحة معلومات عامة، وتُؤكَّد المتطلبات النهائية من المصادر الرسمية لكل شحنة، ولا تصدر الشهادات إلا عن الجهات المختصة."
+   },
+   "sections": [
+    {
+     "id": "documents",
+     "title": "المساعدة في المستندات الجمركية",
+     "text": "دليل استرشادي، فلا تحتاج أي شحنة إلى كل المستندات المدرجة. نساعدك على تحديد ما ينطبق وتنسيقه مع الجهات المعنية.",
+     "type": "cards",
+     "items": [
+      {
+       "title": "مستندات الشحن الأساسية",
+       "points": [
+        "الفاتورة التجارية",
+        "قائمة التعبئة",
+        "بوليصة الشحن البحري أو الجوي أو مستند الشحن البري",
+        "شهادة المنشأ عند الحاجة",
+        "بيانات المستورد والمصدّر",
+        "أوصاف المنتجات والتصنيف الجمركي",
+        "مستندات التأمين عند الانطباق"
+       ]
+      },
+      {
+       "title": "مستندات امتثال المنتج",
+       "points": [
+        "شهادات المنتج والإرسالية عبر سابر",
+        "مستندات المطابقة لدى الهيئة السعودية للمواصفات",
+        "مستندات الاعتراف IECEE وشهادات CB",
+        "تسجيلات ومستندات الشحنات لدى الهيئة العامة للغذاء والدواء",
+        "السجلات الفنية لشحنات الطيران",
+        "موافقات أخرى بحسب المنتج"
+       ]
+      },
+      {
+       "title": "مستندات الشحنات الخاصة",
+       "points": [
+        "سجلات العينات ومعدات العرض",
+        "الشهادات الصحية وشهادات الحلال وغيرها للأغذية",
+        "إقرارات البضائع الخطرة",
+        "المستندات الداعمة لإعادة التصدير"
+       ]
+      },
+      {
+       "title": "مستندات المنشأة والتفويض",
+       "points": [
+        "السجل التجاري للمستورد ورقم المستورد",
+        "تفويضات المستورد أو المصدّر",
+        "تفويض المخلص الجمركي عند الانطباق",
+        "التسجيلات والتصاريح التنظيمية للبضائع",
+        "أي مستندات أخرى تطلبها الجهة المختصة"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "authorities",
+     "title": "من ينظم ماذا",
+     "text": "افتح كل جهة لترى ما تشمله وكيف تساعد إيرزون في تجهيز المستندات وتنسيقها.",
+     "type": "cards",
+     "items": [
+      {
+       "title": "سابر: تسجيل المنتجات ومطابقتها",
+       "text": "سابر منصة إلكترونية تشرف عليها الهيئة السعودية للمواصفات والمقاييس والجودة، تُسجَّل فيها شهادات مطابقة المنتجات وتُصدر شهادات الإرساليات للمنتجات المشمولة باللوائح الفنية السعودية.",
+       "points": [
+        "التحقق من خضوع المنتج للائحة فنية",
+        "تسجيل المنتج وشهادة مطابقة المنتج",
+        "شهادة الإرسالية لكل شحنة",
+        "إقرار المستورد الذاتي عندما تسمح اللائحة",
+        "مراجعة الملفات الفنية والطرازات والرموز الجمركية والملصقات مع جهات تقويم المطابقة",
+        "تُرتَّب قبل الشحن ليُشار إليها في البيان الجمركي"
+       ]
+      },
+      {
+       "title": "الهيئة السعودية للمواصفات والمقاييس والجودة",
+       "text": "تضع الهيئة السعودية للمواصفات اللوائح الفنية والمواصفات التي يجب أن تستوفيها منتجات مستوردة كثيرة، وتختلف المتطلبات بحسب المنتج؛ فلكل من المنتجات الكهربائية والميكانيكية ومواد البناء والمنتجات الاستهلاكية لوائحها.",
+       "points": [
+        "تحديد اللائحة الفنية والمواصفات المطبقة",
+        "تنسيق الاختبار أو تقويم المطابقة",
+        "المستندات الداعمة للبضائع الخاضعة للتنظيم",
+        "ربط مستندات المطابقة بالملف الجمركي"
+       ]
+      },
+      {
+       "title": "IEC / IECEE: شهادات المنتجات الكهربائية",
+       "text": "تتطلب الهيئة السعودية للمواصفات لمنتجات كهربائية وإلكترونية مدرجة، مثل الهواتف المحمولة وبنوك الطاقة والتلفزيونات والإنارة والأجهزة المنزلية، شهادة الاعتراف الوطني IECEE التي تصدرها جهة تصديق وطنية بناءً على تقرير اختبار CB وشهادة CB. والمواصفة IEC وشهادة CB وشهادة الاعتراف السعودية أمور مختلفة.",
+       "points": [
+        "تقرير وشهادة اختبار CB من مختبرات وجهات معتمدة",
+        "شهادة الاعتراف الوطني للمنتجات المدرجة",
+        "أدلة استخدام عربية وإنجليزية وملصقات وصور المنتج",
+        "مطابقة القابس وشهادة كفاءة الطاقة عند الانطباق"
+       ]
+      },
+      {
+       "title": "الهيئة العامة للغذاء والدواء",
+       "text": "تنظم الهيئة العامة للغذاء والدواء الأغذية والأدوية والأجهزة الطبية ومستحضرات التجميل والأعلاف والمنتجات البيطرية، وتعتمد أهلية المستورد وتسجيل المنتج وقواعد فسح الشحنات على نوع المنتج وتصنيفه.",
+       "points": [
+        "الأغذية: تسجيل المستورد والمنتج والشهادات الصحية وشهادات الحلال وبطاقات البيانات والفحص وسحب العينات",
+        "الأدوية: مستوردون مرخّصون وتسجيل المنتج وتصاريح الاستيراد عند الحاجة",
+        "الأجهزة الطبية: إذن التسويق ومتطلبات المنشأة وقواعد فسح الشحنات",
+        "مستحضرات التجميل: إشعار المنتج ومتطلبات بطاقة البيانات",
+        "المنتجات البيطرية والأعلاف بحسب التصنيف",
+        "توثيق ظروف التخزين والنقل للشحنة"
+       ]
+      },
+      {
+       "title": "الهيئة العامة للطيران المدني",
+       "text": "قد تتطلب قطع الطائرات ومعدات الصيانة والدعم الأرضي وغيرها من شحنات قطاع الطيران موافقات وسجلات فنية للطيران، مثل شهادات صلاحية الإطلاق، إضافة إلى قواعد البضائع الخطرة. وموافقة الهيئة ليست شهادة استيراد عامة، وتعتمد المتطلبات على البضائع واستخدامها النهائي.",
+       "points": [
+        "قطع ومكونات الطائرات مع سجلاتها الفنية",
+        "أدوات الصيانة ومعدات الدعم الأرضي",
+        "قيود البضائع الخطرة على مواد الطيران",
+        "التنسيق مع المشغل أو منظمة الصيانة"
+       ]
+      },
+      {
+       "title": "هيئة الزكاة والضريبة والجمارك ومنصة فسح",
+       "text": "تتولى هيئة الزكاة والضريبة والجمارك الإجراءات الجمركية والرسوم وفسح البضائع في المملكة، وتُقدَّم بيانات الاستيراد والتصدير إلكترونياً عبر منصة فسح من المستورد أو مخلّص جمركي مرخّص. تجهز إيرزون مستندات الشحنة وتراجعها وتنسق مع المستورد أو المخلّص، بينما تعود قرارات المعاينة والفسح إلى الهيئة.",
+       "points": [
+        "بيانات الاستيراد والتصدير عبر منصة فسح",
+        "التصنيف الجمركي والرسوم وضريبة القيمة المضافة",
+        "قرارات المعاينة والفسح",
+        "البيانات المسبقة للشحنات البحرية الواردة"
+       ]
+      },
+      {
+       "title": "جهات مختصة أخرى",
+       "text": "قد تكون جهات أخرى معنية بحسب البضائع، وهي مدرجة لتعرف من قد يضع المتطلبات، وليس لأن كل شحنة تحتاجها.",
+       "points": [
+        "وزارة البيئة والمياه والزراعة: النباتات والحيوانات والمنتجات الزراعية",
+        "وزارة الصناعة والثروة المعدنية: بعض السلع والمدخلات الصناعية",
+        "هيئة الاتصالات والفضاء والتقنية: أجهزة الاتصالات واللاسلكي",
+        "وزارة النقل والخدمات اللوجستية: أنظمة النقل البري وتصاريحه"
+       ]
+      }
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "هل تستطيع إيرزون إصدار شهادة سابر أو من الهيئة السعودية للمواصفات أو الهيئة العامة للغذاء والدواء؟",
+     "لا. تصدر الشهادات والتسجيلات والتصاريح عن الجهات المختصة أو عن جهات معتمدة لديها، وتساعدك إيرزون على فهم المتطلبات وتجهيز الملفات وتنسيق الطلبات والخطوات الجمركية المرتبطة بها."
+    ],
+    [
+     "متى ينبغي ترتيب شهادات المطابقة؟",
+     "قبل شحن البضائع. ينبغي أن تكون شهادات الإرساليات عبر سابر والموافقات المماثلة جاهزة ليُشار إليها في البيان الجمركي، فترتيبها بعد الوصول قد يسبب تأخيراً ورسوم تخزين."
+    ],
+    [
+     "ماذا لو لم أكن أعرف الرمز الجمركي؟",
+     "أرسل وصفاً واضحاً وصوراً ومواصفات فنية، ويُراجع التصنيف ضمن التقييم لأنه يحدد الرسوم ومتطلبات المنتج المطبقة."
+    ]
+   ],
+   "seo": {
+    "title": "المستندات الجمركية والامتثال لسابر والغذاء والدواء | إيرزون",
+    "description": "دليل المستندات الجمركية وامتثال المنتجات في المملكة: سابر والمواصفات السعودية وIECEE والغذاء والدواء والطيران المدني. اسألنا عما تحتاجه بضاعتك."
+   }
+  }
+ },
+ {
+  "slug": "air-freight",
+  "photo": "air-cargo-loader",
+  "service": "freight",
+  "related": [
+   "sea-freight",
+   "customs-clearance",
+   "warehousing"
+  ],
+  "en": {
+   "name": "Air freight",
+   "title": "Air freight services in Saudi Arabia",
+   "lead": "Import and export air cargo coordinated from end to end: collection at origin, air waybill and shipping documents, customs clearance, collection from the airport and delivery to your warehouse, site or customer.",
+   "notice": {
+    "title": "Who flies your cargo",
+    "text": "Airzone coordinates air freight through airlines and forwarding partners; it does not operate aircraft. Flight space, routing and acceptance of special cargo are confirmed by the carrier for each booking. Customs declarations are lodged by the importer or a licensed customs broker, with Airzone preparing and coordinating the documents."
+   },
+   "sections": [
+    {
+     "id": "directions",
+     "title": "Air cargo into and out of Saudi Arabia",
+     "text": "Most air shipments move in one of two directions, and each needs a different set of documents and checks.",
+     "type": "cards",
+     "items": [
+      {
+       "title": "Inbound air freight to Saudi Arabia",
+       "text": "For goods bought from overseas suppliers and needed quickly in the Kingdom.",
+       "points": [
+        "Collection from your supplier and booking with the airline",
+        "Air waybill, invoice and packing list checked before departure",
+        "Conformity certificates or permits prepared for regulated goods",
+        "Import clearance, airport collection and delivery"
+       ]
+      },
+      {
+       "title": "Outbound air freight from Saudi Arabia",
+       "text": "For exports, returns, repairs and samples sent from the Kingdom to international destinations.",
+       "points": [
+        "Collection from your premises in Saudi Arabia",
+        "Export documents and air waybill prepared",
+        "Export clearance and handover to the airline",
+        "Destination clearance and delivery arranged with partners where required"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "air-or-sea",
+     "title": "Air freight or sea freight?",
+     "text": "Air suits urgent or high-value goods. Sea suits heavy, bulky or planned stock. Many importers use both.",
+     "type": "table",
+     "head": [
+      "",
+      "Air freight",
+      "Sea freight"
+     ],
+     "rows": [
+      [
+       "Best for",
+       "Urgent, light or high-value goods",
+       "Heavy, bulky or planned stock"
+      ],
+      [
+       "Speed",
+       "Faster",
+       "Slower, so order earlier"
+      ],
+      [
+       "Cost",
+       "Higher for each kilogram",
+       "Lower for large volumes"
+      ],
+      [
+       "How space is sold",
+       "By chargeable weight",
+       "By container (FCL) or shared space (LCL)"
+      ],
+      [
+       "Main document",
+       "Air waybill",
+       "Bill of lading"
+      ]
+     ]
+    },
+    {
+     "id": "services",
+     "title": "Documents, clearance and delivery in one plan",
+     "type": "cards",
+     "items": [
+      {
+       "title": "International air cargo coordination",
+       "text": "Routing, direct or consolidated service and timings are planned together, with one point of contact from origin to delivery."
+      },
+      {
+       "title": "Air freight import customs clearance",
+       "text": "Documents are prepared before the flight lands so the declaration can be lodged promptly and release is not held up by missing paperwork."
+      },
+      {
+       "title": "Air freight export customs clearance",
+       "text": "Export declarations and supporting documents are coordinated so the cargo can be handed to the airline on time."
+      },
+      {
+       "title": "Air waybill and shipping documents",
+       "text": "Air waybill, commercial invoice, packing list and certificate of origin are checked against each other, because one mismatch can stop a shipment."
+      },
+      {
+       "title": "Conformity and regulatory documents",
+       "text": "SABER certificates, SFDA approvals or other permits are identified early. They are issued by the authorities, not by Airzone."
+      },
+      {
+       "title": "Airport collection and onward delivery",
+       "text": "After release, cargo is collected from the airport cargo terminal and delivered by road to your warehouse, site or customer, or moved into storage."
+      }
+     ]
+    },
+    {
+     "id": "process",
+     "title": "From origin collection to final delivery",
+     "type": "steps",
+     "items": [
+      {
+       "title": "Cargo details",
+       "text": "Pieces, dimensions, gross weight, commodity and dates."
+      },
+      {
+       "title": "Quotation and booking",
+       "text": "Routing, scope and charges confirmed in writing."
+      },
+      {
+       "title": "Collection and documents",
+       "text": "Cargo collected; air waybill and documents prepared."
+      },
+      {
+       "title": "Air transport",
+       "text": "Carried by the airline on the booked routing."
+      },
+      {
+       "title": "Customs procedures",
+       "text": "Declaration lodged; inspection if selected."
+      },
+      {
+       "title": "Cargo release",
+       "text": "Duties and charges settled; release issued."
+      },
+      {
+       "title": "Final delivery",
+       "text": "Delivered to your door or moved into storage."
+      }
+     ]
+    },
+    {
+     "id": "airports",
+     "title": "Main airports for air cargo in Saudi Arabia",
+     "text": "Listed to help with planning. The arrival airport depends on the airline’s routing and is confirmed for each booking.",
+     "note": "Airzone does not claim an office or handling operation at these airports; service is confirmed in your quotation.",
+     "type": "cards",
+     "items": [
+      {
+       "title": "King Khalid International Airport, Riyadh",
+       "text": "Serves Riyadh and the central region, close to the capital’s distribution and warehousing hubs."
+      },
+      {
+       "title": "King Abdulaziz International Airport, Jeddah",
+       "text": "Serves Jeddah, Makkah and the western region."
+      },
+      {
+       "title": "King Fahd International Airport, Dammam",
+       "text": "Serves the Eastern Province, including Dammam, Al Khobar and Jubail."
+      }
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "Does Airzone operate its own aircraft?",
+     "No. Airzone coordinates air freight through airlines and forwarding partners and handles the documents, customs coordination and road delivery around the flight."
+    ],
+    [
+     "How is the air freight charge calculated?",
+     "Airlines charge on the greater of the actual gross weight and the volumetric weight worked out from the dimensions; a common conversion is 6,000 cubic centimetres per kilogram, but the carrier sets the factor. Exact dimensions give the most accurate quote."
+    ],
+    [
+     "Can you clear air cargo arriving in Riyadh, Jeddah or Dammam?",
+     "Airzone coordinates import clearance for air cargo, including document preparation and delivery after release. The declaration is lodged by the importer or a licensed customs broker. The arrival airport depends on the airline’s routing."
+    ],
+    [
+     "How long does air freight take?",
+     "It depends on the route, flight space, connections, document readiness and customs procedures. We give an estimate in the quotation but do not promise fixed transit or clearance times."
+    ],
+    [
+     "Which documents do I need for an air import?",
+     "Usually the air waybill, commercial invoice, packing list and, where required, a certificate of origin. Regulated goods may also need SABER certificates, SFDA approvals or other permits before release."
+    ],
+    [
+     "Can you send batteries or dangerous goods by air?",
+     "Only when the airline accepts them and they are declared, packed and labelled under its dangerous-goods rules. Some items are not permitted by air; we will suggest sea or road transport where that applies."
+    ]
+   ],
+   "seo": {
+    "title": "Air Freight & Air Cargo in Saudi Arabia | Airzone",
+    "description": "Air freight to and from Saudi Arabia: air waybill and document coordination, import and export customs clearance, and airport collection and delivery."
+   }
+  },
+  "ar": {
+   "name": "الشحن الجوي",
+   "title": "خدمات الشحن الجوي في المملكة العربية السعودية",
+   "lead": "شحن جوي للاستيراد والتصدير بتنسيق متكامل: الاستلام من المنشأ، وبوليصة الشحن الجوي ومستندات الشحن، والتخليص الجمركي، والاستلام من المطار، والتوصيل إلى مستودعك أو موقعك أو عميلك.",
+   "notice": {
+    "title": "من ينقل شحنتك جواً",
+    "text": "تنسق إيرزون الشحن الجوي عبر شركات الطيران وشركاء الشحن، ولا تشغّل طائرات. تؤكد شركة الطيران المساحة المتاحة على الرحلة ومسارها وقبول الشحنات الخاصة لكل حجز. ويقدم المستورد أو مخلّص جمركي مرخّص البيانات الجمركية، بينما تجهز إيرزون المستندات وتنسقها."
+   },
+   "sections": [
+    {
+     "id": "directions",
+     "title": "الشحن الجوي من المملكة وإليها",
+     "text": "تتحرك معظم الشحنات الجوية في أحد اتجاهين، ولكل منهما مستندات وإجراءات مختلفة.",
+     "type": "cards",
+     "items": [
+      {
+       "title": "الشحن الجوي الوارد إلى المملكة",
+       "text": "للبضائع المشتراة من موردين في الخارج والمطلوبة بسرعة داخل المملكة.",
+       "points": [
+        "الاستلام من المورد والحجز لدى شركة الطيران",
+        "مراجعة بوليصة الشحن الجوي والفاتورة وقائمة التعبئة قبل المغادرة",
+        "تجهيز شهادات المطابقة أو التصاريح للبضائع الخاضعة للتنظيم",
+        "تخليص الاستيراد والاستلام من المطار والتوصيل"
+       ]
+      },
+      {
+       "title": "الشحن الجوي الصادر من المملكة",
+       "text": "للصادرات والمرتجعات والقطع المرسلة للإصلاح والعينات المرسلة من المملكة إلى وجهات دولية.",
+       "points": [
+        "الاستلام من مقرك داخل المملكة",
+        "تجهيز مستندات التصدير وبوليصة الشحن الجوي",
+        "تخليص التصدير والتسليم لشركة الطيران",
+        "ترتيب التخليص والتوصيل في بلد الوجهة مع الشركاء عند الحاجة"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "air-or-sea",
+     "title": "الشحن الجوي أم البحري؟",
+     "text": "الجوي مناسب للبضائع العاجلة أو عالية القيمة، والبحري للبضائع الثقيلة أو الكبيرة أو المخطط لها. ويستخدم كثير من المستوردين الاثنين معاً.",
+     "type": "table",
+     "head": [
+      "",
+      "الشحن الجوي",
+      "الشحن البحري"
+     ],
+     "rows": [
+      [
+       "الأنسب لـ",
+       "البضائع العاجلة أو الخفيفة أو عالية القيمة",
+       "البضائع الثقيلة أو الكبيرة أو المخطط لها"
+      ],
+      [
+       "السرعة",
+       "أسرع",
+       "أبطأ، لذا اطلب مبكراً"
+      ],
+      [
+       "التكلفة",
+       "أعلى لكل كيلوغرام",
+       "أقل للكميات الكبيرة"
+      ],
+      [
+       "طريقة حساب المساحة",
+       "بالوزن المحاسب عليه",
+       "بالحاوية الكاملة FCL أو المشتركة LCL"
+      ],
+      [
+       "المستند الرئيسي",
+       "بوليصة الشحن الجوي",
+       "بوليصة الشحن البحري"
+      ]
+     ]
+    },
+    {
+     "id": "services",
+     "title": "المستندات والتخليص والتوصيل ضمن خطة واحدة",
+     "type": "cards",
+     "items": [
+      {
+       "title": "تنسيق الشحن الجوي الدولي",
+       "text": "نخطط للمسار ونوع الخدمة، مباشرة أو مجمّعة، والمواعيد معاً، مع جهة تواصل واحدة من المنشأ حتى التسليم."
+      },
+      {
+       "title": "التخليص الجمركي لواردات الشحن الجوي",
+       "text": "تُجهَّز المستندات قبل هبوط الرحلة حتى يُقدَّم البيان الجمركي دون تأخير ولا يتعطل الفسح بسبب نقص الأوراق."
+      },
+      {
+       "title": "التخليص الجمركي لصادرات الشحن الجوي",
+       "text": "ننسق بيانات التصدير والمستندات الداعمة حتى تُسلَّم الشحنة لشركة الطيران في موعدها."
+      },
+      {
+       "title": "بوليصة الشحن الجوي ومستندات الشحن",
+       "text": "نطابق بوليصة الشحن الجوي والفاتورة التجارية وقائمة التعبئة وشهادة المنشأ، لأن اختلافاً واحداً قد يوقف الشحنة."
+      },
+      {
+       "title": "مستندات المطابقة والمتطلبات التنظيمية",
+       "text": "نحدد مبكراً شهادات سابر أو موافقات الهيئة العامة للغذاء والدواء أو غيرها من التصاريح. وتصدرها الجهات المختصة لا إيرزون."
+      },
+      {
+       "title": "الاستلام من المطار والتوصيل",
+       "text": "بعد الفسح تُستلم الشحنة من مبنى الشحن في المطار وتُنقل براً إلى مستودعك أو موقعك أو عميلك، أو تُنقل إلى التخزين."
+      }
+     ]
+    },
+    {
+     "id": "process",
+     "title": "من الاستلام في المنشأ حتى التسليم النهائي",
+     "type": "steps",
+     "items": [
+      {
+       "title": "تفاصيل الشحنة",
+       "text": "عدد القطع والأبعاد والوزن الإجمالي ونوع البضاعة والمواعيد."
+      },
+      {
+       "title": "عرض السعر والحجز",
+       "text": "تأكيد المسار والنطاق والرسوم كتابياً."
+      },
+      {
+       "title": "الاستلام والمستندات",
+       "text": "استلام الشحنة وتجهيز بوليصة الشحن والمستندات."
+      },
+      {
+       "title": "النقل الجوي",
+       "text": "تنقلها شركة الطيران على المسار المحجوز."
+      },
+      {
+       "title": "الإجراءات الجمركية",
+       "text": "تقديم البيان والمعاينة عند الاختيار."
+      },
+      {
+       "title": "فسح الشحنة",
+       "text": "سداد الرسوم وصدور الفسح."
+      },
+      {
+       "title": "التسليم النهائي",
+       "text": "التوصيل إلى بابك أو النقل إلى التخزين."
+      }
+     ]
+    },
+    {
+     "id": "airports",
+     "title": "أبرز المطارات للشحن الجوي في المملكة",
+     "text": "مدرجة للمساعدة في التخطيط. ويعتمد مطار الوصول على مسار شركة الطيران ويُؤكَّد لكل حجز.",
+     "note": "لا تدّعي إيرزون وجود مكتب أو عمليات مناولة في هذه المطارات، وتُؤكَّد الخدمة في عرض السعر.",
+     "type": "cards",
+     "items": [
+      {
+       "title": "مطار الملك خالد الدولي، الرياض",
+       "text": "يخدم الرياض والمنطقة الوسطى، بالقرب من مراكز التوزيع والتخزين في العاصمة."
+      },
+      {
+       "title": "مطار الملك عبدالعزيز الدولي، جدة",
+       "text": "يخدم جدة ومكة المكرمة والمنطقة الغربية."
+      },
+      {
+       "title": "مطار الملك فهد الدولي، الدمام",
+       "text": "يخدم المنطقة الشرقية، ومنها الدمام والخبر والجبيل."
+      }
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "هل تشغّل إيرزون طائراتها الخاصة؟",
+     "لا. تنسق إيرزون الشحن الجوي عبر شركات الطيران وشركاء الشحن، وتتولى المستندات وتنسيق الجمارك والتوصيل البري المرتبط بالرحلة."
+    ],
+    [
+     "كيف تُحسب تكلفة الشحن الجوي؟",
+     "تحتسب شركات الطيران التكلفة على الأكبر بين الوزن الإجمالي الفعلي والوزن الحجمي المحسوب من الأبعاد، والمعامل الشائع 6,000 سنتيمتر مكعب لكل كيلوغرام، لكن الناقل هو من يحدده. لذلك تمنحك الأبعاد الدقيقة أدق عرض سعر."
+    ],
+    [
+     "هل يمكنكم تخليص الشحنات الجوية الواصلة إلى الرياض أو جدة أو الدمام؟",
+     "تنسق إيرزون تخليص واردات الشحن الجوي، بما في ذلك تجهيز المستندات والتوصيل بعد الفسح. ويقدم المستورد أو مخلّص جمركي مرخّص البيان الجمركي. ويعتمد مطار الوصول على مسار شركة الطيران."
+    ],
+    [
+     "كم يستغرق الشحن الجوي؟",
+     "يعتمد ذلك على المسار والمساحة المتاحة والرحلات الموصلة وجاهزية المستندات والإجراءات الجمركية. نقدم تقديراً في عرض السعر دون التزام بمدد نقل أو تخليص ثابتة."
+    ],
+    [
+     "ما المستندات المطلوبة لاستيراد شحنة جوية؟",
+     "عادةً بوليصة الشحن الجوي والفاتورة التجارية وقائمة التعبئة، وشهادة المنشأ عند الحاجة. وقد تحتاج البضائع الخاضعة للتنظيم أيضاً إلى شهادات سابر أو موافقات الهيئة العامة للغذاء والدواء أو تصاريح أخرى قبل الفسح."
+    ],
+    [
+     "هل يمكن شحن البطاريات أو البضائع الخطرة جواً؟",
+     "فقط إذا قبلتها شركة الطيران وتم الإقرار بها وتعبئتها ووضع ملصقاتها وفق قواعد البضائع الخطرة لديها. بعض المواد غير مسموح بنقلها جواً، وسنقترح النقل البحري أو البري عندئذٍ."
+    ]
+   ],
+   "seo": {
+    "title": "الشحن الجوي في السعودية | استيراد وتصدير | إيرزون",
+    "description": "شحن جوي من المملكة وإليها: تنسيق بوليصة الشحن الجوي والمستندات، والتخليص الجمركي للاستيراد والتصدير، والاستلام من المطار والتوصيل."
+   }
+  }
+ },
+ {
+  "slug": "sea-freight",
+  "photo": "container-ship",
+  "service": "freight",
+  "related": [
+   "container-destuffing",
+   "customs-clearance",
+   "air-freight",
+   "warehousing"
+  ],
+  "en": {
+   "name": "Sea freight",
+   "title": "Sea freight services in Saudi Arabia: FCL, LCL and project cargo",
+   "lead": "Import and export ocean freight coordinated with customs clearance, port collection and road transport: full containers, shared container space, machinery and project cargo, moved between Saudi seaports and your warehouse or site.",
+   "notice": {
+    "title": "Advance cargo information for sea imports, from 29 October 2025",
+    "text": "ZATCA made advance submission of the manifest and the customs declaration mandatory for goods arriving through Saudi seaports: both must be submitted before the goods reach the port. Importers and shipping agents are responsible, and any prior approvals the goods need must be completed before clearance. Early, accurate documents help avoid penalties for late submission."
+   },
+   "sections": [
+    {
+     "id": "fcl-lcl",
+     "title": "FCL or LCL: which suits your shipment?",
+     "text": "The point at which a full container becomes cheaper than shared space depends on rates at the time, so the team can compare both for your cargo.",
+     "type": "cards",
+     "items": [
+      {
+       "title": "Full container load (FCL)",
+       "text": "A container used only for your goods, sealed at origin.",
+       "points": [
+        "Suits larger volumes that fill much of a container",
+        "Less handling, as goods stay in one container",
+        "Container must be returned within the shipping line’s free time"
+       ]
+      },
+      {
+       "title": "Less than container load (LCL)",
+       "text": "Your goods share a container with other shippers’ cargo; you pay for the space used. Available on selected routes.",
+       "points": [
+        "Suits smaller volumes and trial orders",
+        "Consolidated at origin and separated at destination",
+        "More handling and often a longer overall transit"
+       ]
+      },
+      {
+       "title": "Breakbulk and project cargo",
+       "text": "Cargo too large or heavy for standard containers.",
+       "points": [
+        "Flat-rack or open-top containers, or conventional vessels",
+        "Subject to vessel and port handling arrangements",
+        "Road permits and specialised trailers planned for the inland leg"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "directions",
+     "title": "Ocean freight into and out of the Kingdom",
+     "type": "cards",
+     "items": [
+      {
+       "title": "Inbound sea freight to Saudi Arabia",
+       "text": "Planned from the supplier’s door or port to your warehouse in the Kingdom.",
+       "points": [
+        "Documentation: invoice, packing list and bill of lading checked before the vessel sails",
+        "Shipment planning: FCL or LCL, container type, Incoterms and routing",
+        "Customs: advance declaration, prior approvals and clearance coordinated",
+        "Delivery: port collection, transport to your premises or warehouse, empty return"
+       ]
+      },
+      {
+       "title": "Outbound sea freight from Saudi Arabia",
+       "text": "For exporters shipping containers or project cargo from Saudi ports.",
+       "points": [
+        "Documentation: export invoice, packing list, certificate of origin and bill of lading instructions",
+        "Shipment planning: empty container release, loading date and port cut-offs",
+        "Customs: export declaration coordinated",
+        "Delivery: container stuffing where available and transport to the port"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "process",
+     "title": "How a sea shipment comes together",
+     "type": "steps",
+     "items": [
+      {
+       "title": "Plan",
+       "text": "Cargo, FCL or LCL, Incoterms and dates."
+      },
+      {
+       "title": "Book",
+       "text": "Space booked with a shipping line through partners."
+      },
+      {
+       "title": "Prepare documents",
+       "text": "Invoice, packing list, bill of lading, approvals."
+      },
+      {
+       "title": "Submit in advance",
+       "text": "Manifest and declaration lodged before arrival."
+      },
+      {
+       "title": "Arrive and clear",
+       "text": "Inspection if selected; duties settled; release."
+      },
+      {
+       "title": "Deliver",
+       "text": "Container delivered, unloaded or stored; empty returned."
+      }
+     ]
+    },
+    {
+     "id": "ports",
+     "title": "Seaports to plan around",
+     "text": "Port choice depends on the shipping line’s service and your final destination. Listed for planning; no office or terminal operation is claimed.",
+     "type": "cards",
+     "items": [
+      {
+       "title": "Jeddah Islamic Port",
+       "text": "Red Sea gateway for Jeddah, Makkah and the western region."
+      },
+      {
+       "title": "King Abdulaziz Port, Dammam",
+       "text": "Arabian Gulf gateway for the Eastern Province, with rail links inland to Riyadh."
+      },
+      {
+       "title": "Jubail ports",
+       "text": "Serving the Jubail industrial area on the Gulf coast."
+      },
+      {
+       "title": "Riyadh Dry Port",
+       "text": "Inland port in the capital, connected by rail to Dammam."
+      }
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "Does Airzone own vessels or have contracts with shipping lines?",
+     "No vessels are owned and no direct shipping-line contracts are claimed. Airzone coordinates sea freight through shipping lines and forwarding partners; sailing schedules are set by the carriers and can change."
+    ],
+    [
+     "What changed for sea imports on 29 October 2025?",
+     "ZATCA made it mandatory to submit the manifest and the customs declaration in advance, before goods arrive at the seaport. Importers and shipping agents are responsible, and prior approvals must be completed before clearance."
+    ],
+    [
+     "Should I ship FCL or LCL?",
+     "LCL usually suits smaller volumes; FCL suits larger volumes, fragile goods and shipments that should stay sealed. Because the break-even point depends on current rates, the team can price both."
+    ],
+    [
+     "What are demurrage and detention?",
+     "Demurrage is charged when a container stays in the port beyond the free time; detention is charged when it is kept outside the port too long before the empty is returned. Free time is set by the shipping line, so early documents and planned delivery help limit both."
+    ],
+    [
+     "Can you deliver the container to our warehouse and return the empty?",
+     "Yes, this can be arranged: transport from the port to your premises or a warehouse arranged by Airzone, unloading if needed, and return of the empty container where applicable."
+    ],
+    [
+     "Do I need to know the Incoterms?",
+     "It helps. Incoterms such as FOB, CIF or DAP decide who arranges and pays for each stage. If you are unsure, share your purchase terms and the team will explain what is included."
+    ],
+    [
+     "How can I arrange freight from China to Saudi Arabia?",
+     "Agree the Incoterm with your supplier, confirm which SABER or other approvals the product needs, then send us the pickup city, cargo size and ready date. We arrange sea or air freight through our forwarding partners and coordinate documents, customs and delivery in Saudi Arabia. The Saudi importer or a licensed broker lodges the customs declaration."
+    ]
+   ],
+   "seo": {
+    "title": "Sea Freight & Container Shipping in Saudi Arabia | Airzone",
+    "description": "Sea freight to and from Saudi Arabia: FCL and LCL, machinery and project cargo, advance cargo information, customs coordination, port collection and delivery."
+   }
+  },
+  "ar": {
+   "name": "الشحن البحري",
+   "title": "خدمات الشحن البحري في المملكة: حاويات كاملة وشحنات جزئية وشحنات مشاريع",
+   "lead": "شحن بحري للاستيراد والتصدير بالتنسيق مع التخليص الجمركي والاستلام من الميناء والنقل البري: حاويات كاملة، ومساحات مشتركة في الحاويات، ومعدات وشحنات مشاريع، تُنقل بين موانئ المملكة ومستودعك أو موقعك.",
+   "notice": {
+    "title": "البيانات المسبقة للشحنات البحرية الواردة اعتباراً من 29 أكتوبر 2025",
+    "text": "أصبح تقديم بيان الحمولة (المانيفست) والبيان الجمركي مسبقاً إلزامياً لدى هيئة الزكاة والضريبة والجمارك للبضائع الواردة عبر الموانئ البحرية، إذ يجب تقديمهما قبل وصول البضائع إلى الميناء. ويتحمل المستوردون والوكلاء الملاحيون هذه المسؤولية، ويجب استكمال أي موافقات مسبقة تحتاجها البضائع قبل الفسح. وتساعد المستندات الدقيقة والمبكرة على تجنب غرامات التأخر في التقديم."
+   },
+   "sections": [
+    {
+     "id": "fcl-lcl",
+     "title": "حاوية كاملة أم شحنة جزئية: أيهما يناسب شحنتك؟",
+     "text": "تعتمد النقطة التي تصبح عندها الحاوية الكاملة أوفر من المساحة المشتركة على الأسعار وقت الشحن، لذلك يمكن للفريق مقارنة الخيارين لشحنتك.",
+     "type": "cards",
+     "items": [
+      {
+       "title": "حاوية كاملة (FCL)",
+       "text": "حاوية مخصصة لبضائعك وحدها، تُختم في المنشأ.",
+       "points": [
+        "تناسب الكميات الكبيرة التي تملأ معظم الحاوية",
+        "مناولة أقل لأن البضائع تبقى في حاوية واحدة",
+        "يجب إعادة الحاوية خلال المهلة المجانية لدى الخط الملاحي"
+       ]
+      },
+      {
+       "title": "شحنة أقل من حاوية (LCL)",
+       "text": "تتشارك بضائعك الحاوية مع شحنات أخرى وتدفع مقابل المساحة المستخدمة. متاحة على مسارات مختارة.",
+       "points": [
+        "تناسب الكميات الصغيرة والطلبات التجريبية",
+        "تُجمَّع في المنشأ وتُفصل في الوجهة",
+        "مناولة أكثر ومدة إجمالية أطول غالباً"
+       ]
+      },
+      {
+       "title": "البضائع السائبة وشحنات المشاريع",
+       "text": "شحنات أكبر أو أثقل من أن تتسع لها الحاويات القياسية.",
+       "points": [
+        "حاويات مسطحة أو مفتوحة السقف أو سفن تقليدية",
+        "تخضع لترتيبات السفينة والمناولة في الميناء",
+        "التخطيط للتصاريح والمقطورات المتخصصة للنقل البري"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "directions",
+     "title": "الشحن البحري من المملكة وإليها",
+     "type": "cards",
+     "items": [
+      {
+       "title": "الشحن البحري الوارد إلى المملكة",
+       "text": "نخطط له من باب المورد أو ميناء الشحن حتى مستودعك داخل المملكة.",
+       "points": [
+        "المستندات: مراجعة الفاتورة وقائمة التعبئة وبوليصة الشحن قبل إبحار السفينة",
+        "تخطيط الشحنة: حاوية كاملة أو شحنة جزئية، ونوع الحاوية وشروط التسليم والمسار",
+        "الجمارك: تنسيق البيان المسبق والموافقات المسبقة والتخليص",
+        "التوصيل: الاستلام من الميناء والنقل إلى مقرك أو المستودع وإعادة الحاوية الفارغة"
+       ]
+      },
+      {
+       "title": "الشحن البحري الصادر من المملكة",
+       "text": "للمصدرين الذين يشحنون حاويات أو شحنات مشاريع من الموانئ السعودية.",
+       "points": [
+        "المستندات: فاتورة التصدير وقائمة التعبئة وشهادة المنشأ وتعليمات بوليصة الشحن",
+        "تخطيط الشحنة: الإفراج عن الحاوية الفارغة وموعد التحميل ومواعيد إغلاق الميناء",
+        "الجمارك: تنسيق بيان التصدير",
+        "التوصيل: تحميل الحاوية عند التوفر ونقلها إلى الميناء"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "process",
+     "title": "كيف تكتمل الشحنة البحرية",
+     "type": "steps",
+     "items": [
+      {
+       "title": "التخطيط",
+       "text": "البضاعة ونوع الشحن وشروط التسليم والمواعيد."
+      },
+      {
+       "title": "الحجز",
+       "text": "حجز المساحة لدى خط ملاحي عبر الشركاء."
+      },
+      {
+       "title": "تجهيز المستندات",
+       "text": "الفاتورة وقائمة التعبئة وبوليصة الشحن والموافقات."
+      },
+      {
+       "title": "التقديم المسبق",
+       "text": "تقديم بيان الحمولة والبيان الجمركي قبل الوصول."
+      },
+      {
+       "title": "الوصول والتخليص",
+       "text": "المعاينة عند الاختيار وسداد الرسوم والفسح."
+      },
+      {
+       "title": "التوصيل",
+       "text": "توصيل الحاوية أو تفريغها أو تخزينها وإعادتها فارغة."
+      }
+     ]
+    },
+    {
+     "id": "ports",
+     "title": "موانئ يُخطَّط حولها",
+     "text": "يعتمد اختيار الميناء على خدمة الخط الملاحي ووجهتك النهائية. مدرجة للتخطيط دون ادعاء مكتب أو عمليات في المحطات.",
+     "type": "cards",
+     "items": [
+      {
+       "title": "ميناء جدة الإسلامي",
+       "text": "بوابة البحر الأحمر لجدة ومكة المكرمة والمنطقة الغربية."
+      },
+      {
+       "title": "ميناء الملك عبدالعزيز بالدمام",
+       "text": "بوابة الخليج العربي للمنطقة الشرقية، مع ربط بالسكك الحديدية إلى الرياض."
+      },
+      {
+       "title": "موانئ الجبيل",
+       "text": "تخدم منطقة الجبيل الصناعية على ساحل الخليج."
+      },
+      {
+       "title": "ميناء الرياض الجاف",
+       "text": "ميناء بري في العاصمة مرتبط بالسكك الحديدية بالدمام."
+      }
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "هل تمتلك إيرزون سفناً أو لديها عقود مع خطوط ملاحية؟",
+     "لا نمتلك سفناً ولا ندّعي عقوداً مباشرة مع خطوط ملاحية. تنسق إيرزون الشحن البحري عبر الخطوط الملاحية وشركاء الشحن، وتحدد الخطوط مواعيد الإبحار وقد تتغير."
+    ],
+    [
+     "ما الذي تغيّر في الواردات البحرية في 29 أكتوبر 2025؟",
+     "أصبح تقديم بيان الحمولة والبيان الجمركي مسبقاً، قبل وصول البضائع إلى الميناء، إلزامياً لدى هيئة الزكاة والضريبة والجمارك. ويتحمل المستوردون والوكلاء الملاحيون المسؤولية، ويجب استكمال الموافقات المسبقة قبل الفسح."
+    ],
+    [
+     "هل أشحن بحاوية كاملة أم بشحنة جزئية؟",
+     "تناسب الشحنة الجزئية عادةً الكميات الصغيرة، بينما تناسب الحاوية الكاملة الكميات الكبيرة والبضائع القابلة للكسر والشحنات التي يجب أن تبقى مختومة. ولأن نقطة التعادل تعتمد على الأسعار الحالية، يمكن للفريق تسعير الخيارين."
+    ],
+    [
+     "ما رسوم التأخير في الميناء ورسوم احتجاز الحاوية؟",
+     "تُفرض رسوم التأخير عندما تبقى الحاوية في الميناء بعد انتهاء المهلة المجانية، وتُفرض رسوم الاحتجاز عندما تبقى خارج الميناء مدة طويلة قبل إعادتها فارغة. يحدد الخط الملاحي المهلة المجانية، لذا تساعد المستندات المبكرة والتوصيل المخطط على الحد منهما."
+    ],
+    [
+     "هل يمكنكم توصيل الحاوية إلى مستودعنا وإعادتها فارغة؟",
+     "نعم، يمكن ترتيب ذلك: النقل من الميناء إلى مقرك أو إلى مستودع ترتبه إيرزون، والتفريغ عند الحاجة، وإعادة الحاوية الفارغة عند الاقتضاء."
+    ],
+    [
+     "هل أحتاج إلى معرفة شروط التسليم (Incoterms)؟",
+     "يفيد ذلك. فشروط التسليم مثل FOB أو CIF أو DAP تحدد من يرتب كل مرحلة ومن يدفع تكلفتها. وإن لم تكن متأكداً فشاركنا شروط الشراء وسيوضح الفريق ما تشمله."
+    ],
+    [
+     "كيف أشحن بضاعة من الصين إلى السعودية؟",
+     "اتفق مع المورّد على شرط التسليم (الإنكوترمز)، وتأكد من شهادات سابر أو الموافقات المطلوبة للمنتج، ثم أرسل لنا مدينة الاستلام وحجم البضاعة وتاريخ جاهزيتها. نرتب الشحن البحري أو الجوي عبر شركائنا وننسّق المستندات والجمارك والتوصيل داخل المملكة، ويقدّم البيان الجمركي المستورد السعودي أو مخلص جمركي مرخّص."
+    ]
+   ],
+   "seo": {
+    "title": "الشحن البحري في السعودية | حاويات كاملة وجزئية | إيرزون",
+    "description": "شحن بحري من المملكة وإليها: حاويات كاملة وشحنات جزئية، ومعدات وشحنات مشاريع، وبيانات مسبقة، وتنسيق جمركي، واستلام من الميناء وتوصيل."
+   }
+  }
+ },
+ {
+  "slug": "gcc-transportation",
+  "photo": "semi-truck-open-road",
+  "service": "gcc",
+  "related": [
+   "heavy-transport",
+   "customs-clearance",
+   "warehousing"
+  ],
+  "en": {
+   "name": "GCC transportation",
+   "title": "GCC road transportation and cross-border freight",
+   "lead": "Airzone Group arranges road transportation within Saudi Arabia and across the GCC: full truckloads, commercial cargo and regular distribution runs. Share your route and cargo, and the vehicle, schedule and border requirements are confirmed in your quotation.",
+   "sections": [
+    {
+     "id": "includes",
+     "title": "What is included",
+     "type": "list",
+     "items": [
+      "Full truckload (FTL) transportation between cities in Saudi Arabia",
+      "Cross-border road freight between Saudi Arabia and other GCC states, subject to route confirmation",
+      "Commercial cargo movement and regional distribution runs",
+      "Dedicated transportation arrangements for recurring business volumes",
+      "Coordination of border documentation with the relevant parties",
+      "Status communication at agreed milestones"
+     ]
+    },
+    {
+     "id": "process",
+     "title": "How it works",
+     "type": "steps",
+     "items": [
+      {
+       "title": "Share the route",
+       "text": "Pickup and delivery points, cargo description, weight, dimensions and dates."
+      },
+      {
+       "title": "Vehicle and route plan",
+       "text": "A suitable truck and trailer type is matched to the load and the route is reviewed, including any border steps."
+      },
+      {
+       "title": "Quotation",
+       "text": "Scope, vehicle, charges and responsibilities are confirmed in writing before dispatch."
+      },
+      {
+       "title": "Dispatch and updates",
+       "text": "The movement is coordinated and you receive updates at agreed milestones."
+      }
+     ]
+    },
+    {
+     "id": "documents",
+     "title": "Information to prepare",
+     "text": "Cross-border moves need commercial and customs documents that depend on the goods and the countries involved. The team confirms what applies.",
+     "type": "list",
+     "items": [
+      "Pickup and delivery locations",
+      "Cargo description, gross weight and dimensions",
+      "Number of pallets or packages",
+      "Preferred loading date and delivery window",
+      "Commercial invoice and packing list for cross-border moves",
+      "Any special handling or permit requirements"
+     ]
+    },
+    {
+     "id": "coverage",
+     "title": "Coverage",
+     "text": "Domestic road transportation is available between cities in Saudi Arabia. GCC cross-border transportation (United Arab Emirates, Kuwait, Qatar, Bahrain and Oman) is arranged route by route and is subject to vehicle availability, border procedures and applicable regulations. Coverage for your specific route is confirmed in the quotation.",
+     "type": "list",
+     "items": [
+      "Manufacturers and distributors moving goods between cities",
+      "Importers and exporters needing onward road transport",
+      "Retail and FMCG supply chains with recurring routes",
+      "Businesses moving cargo between Saudi Arabia and neighbouring GCC states"
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "Do you transport cargo across GCC borders?",
+     "Yes, cross-border road freight between Saudi Arabia and other GCC states can be arranged. Each route is confirmed individually, subject to vehicle availability, border procedures and the documents required for the goods."
+    ],
+    [
+     "Which vehicles are available?",
+     "Heavy-duty trucks with box, flatbed, curtain-side and other commercial trailers, matched to the cargo. For smaller local loads, Dayana provides 5-metre and 7-metre trucks and vans."
+    ],
+    [
+     "Are all vehicles owned by Airzone Group?",
+     "Vehicles are allocated according to the shipment and may include partner-operated equipment. The vehicle type and arrangement for your movement are confirmed in the quotation."
+    ],
+    [
+     "Can you guarantee a transit time?",
+     "No. Transit times depend on the route, loading, border procedures and road conditions. A planned schedule is agreed with you and updates are shared if anything changes."
+    ]
+   ],
+   "seo": {
+    "title": "GCC Road Freight from Saudi Arabia | Airzone Logistics",
+    "description": "Full-truckload and cross-border road freight between Saudi Arabia and the UAE, Kuwait, Qatar, Bahrain and Oman, with border documents coordinated. Get a quote."
+   }
+  },
+  "ar": {
+   "name": "النقل البري الخليجي",
+   "title": "النقل البري الخليجي والشحن عبر الحدود",
+   "lead": "ترتّب مجموعة إيرزون النقل البري داخل المملكة العربية السعودية وفي دول مجلس التعاون الخليجي: شحنات الشاحنات الكاملة والبضائع التجارية ورحلات التوزيع المنتظمة. شاركنا المسار والبضاعة، وتُؤكَّد المركبة والجدول ومتطلبات الحدود ضمن عرض السعر.",
+   "sections": [
+    {
+     "id": "includes",
+     "title": "ما تشمله الخدمة",
+     "type": "list",
+     "items": [
+      "نقل الشاحنات الكاملة بين مدن المملكة العربية السعودية",
+      "شحن بري عابر للحدود بين المملكة ودول الخليج الأخرى بعد تأكيد المسار",
+      "نقل البضائع التجارية ورحلات التوزيع الإقليمي",
+      "ترتيبات نقل مخصصة للأحجام التجارية المتكررة",
+      "تنسيق مستندات العبور الحدودي مع الأطراف المعنية",
+      "إفادات بالحالة عند المراحل المتفق عليها"
+     ]
+    },
+    {
+     "id": "process",
+     "title": "كيف تسير الخدمة",
+     "type": "steps",
+     "items": [
+      {
+       "title": "شاركنا المسار",
+       "text": "نقاط التحميل والتسليم ووصف البضاعة والوزن والأبعاد والمواعيد."
+      },
+      {
+       "title": "خطة المركبة والمسار",
+       "text": "نختار نوع الشاحنة والمقطورة المناسب للحمولة ونراجع المسار بما في ذلك خطوات العبور الحدودي."
+      },
+      {
+       "title": "عرض السعر",
+       "text": "يُؤكَّد النطاق والمركبة والرسوم والمسؤوليات كتابياً قبل الانطلاق."
+      },
+      {
+       "title": "الانطلاق والمتابعة",
+       "text": "تُنسَّق الرحلة وتصلك الإفادات عند المراحل المتفق عليها."
+      }
+     ]
+    },
+    {
+     "id": "documents",
+     "title": "المعلومات التي ينبغي تجهيزها",
+     "text": "تتطلب الرحلات العابرة للحدود مستندات تجارية وجمركية تختلف بحسب البضاعة والدول المعنية، ويؤكد الفريق ما ينطبق.",
+     "type": "list",
+     "items": [
+      "مواقع التحميل والتسليم",
+      "وصف البضاعة والوزن الإجمالي والأبعاد",
+      "عدد المنصات أو الطرود",
+      "تاريخ التحميل المفضل ونافذة التسليم",
+      "الفاتورة التجارية وقائمة التعبئة للرحلات العابرة للحدود",
+      "أي متطلبات خاصة للمناولة أو التصاريح"
+     ]
+    },
+    {
+     "id": "coverage",
+     "title": "نطاق الخدمة",
+     "text": "يتوفر النقل البري المحلي بين مدن المملكة العربية السعودية. أما النقل العابر للحدود إلى دول الخليج (الإمارات والكويت وقطر والبحرين وعُمان) فيُرتَّب لكل مسار على حدة، ويخضع لتوفر المركبات وإجراءات الحدود والأنظمة المعمول بها. تُؤكَّد التغطية لمسارك ضمن عرض السعر.",
+     "type": "list",
+     "items": [
+      "المصنّعون والموزعون الذين ينقلون البضائع بين المدن",
+      "المستوردون والمصدّرون الذين يحتاجون إلى نقل بري لاحق",
+      "سلاسل إمداد التجزئة والسلع الاستهلاكية ذات المسارات المتكررة",
+      "الشركات التي تنقل البضائع بين المملكة ودول الخليج المجاورة"
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "هل تنقلون البضائع عبر حدود دول الخليج؟",
+     "نعم، يمكن ترتيب الشحن البري بين المملكة ودول الخليج الأخرى. يُؤكَّد كل مسار على حدة وفق توفر المركبات وإجراءات الحدود والمستندات المطلوبة للبضاعة."
+    ],
+    [
+     "ما المركبات المتاحة؟",
+     "شاحنات ثقيلة مع مقطورات مغلقة ومسطحة وجانبية الستائر ومقطورات تجارية أخرى بحسب البضاعة. وللحمولات المحلية الأصغر توفر Dayana شاحنات بطول 5 و7 أمتار وعربات فان."
+    ],
+    [
+     "هل جميع المركبات مملوكة لمجموعة إيرزون؟",
+     "تُخصَّص المركبات وفق الشحنة، وقد تشمل معدات يشغّلها شركاء. يُؤكَّد نوع المركبة وترتيب النقل لرحلتك ضمن عرض السعر."
+    ],
+    [
+     "هل تضمنون مدة العبور؟",
+     "لا. تعتمد مدة العبور على المسار والتحميل وإجراءات الحدود وظروف الطريق. نتفق معك على جدول مخطط ونبلغك بأي تغيير."
+    ]
+   ],
+   "seo": {
+    "title": "النقل البري الخليجي من السعودية | إيرزون للخدمات اللوجستية",
+    "description": "شحن بري ونقل بضائع بين السعودية والإمارات والكويت وقطر والبحرين وعُمان بالشاحنات الكاملة مع تنسيق مستندات الحدود. اطلب عرض سعر."
+   }
+  }
+ },
+ {
+  "slug": "heavy-transport",
+  "photo": "multi-axle-flatbed-trailer",
+  "service": "heavy",
+  "related": [
+   "gcc-transportation",
+   "sea-freight",
+   "customs-clearance"
+  ],
+  "en": {
+   "name": "Heavy transport and trailers",
+   "title": "Heavy transport and trailer solutions",
+   "lead": "For cargo that needs more than a standard box trailer, Airzone Group arranges heavy-duty trucks with flatbed, curtain-side and other commercial trailers, including heavy and oversized loads where the route, permits and equipment allow.",
+   "sections": [
+    {
+     "id": "includes",
+     "title": "What is included",
+     "type": "list",
+     "items": [
+      "Heavy-duty trucks for full and heavy loads",
+      "Flatbed trailers for machinery, steel, construction materials and palletised goods",
+      "Curtain-side trailers for side-loaded, palletised and weather-protected cargo",
+      "Other commercial trailer types on request",
+      "Heavy and oversized cargo transportation, where available and permitted",
+      "Route and loading planning for out-of-gauge cargo"
+     ]
+    },
+    {
+     "id": "process",
+     "title": "How it works",
+     "type": "steps",
+     "items": [
+      {
+       "title": "Cargo specification",
+       "text": "Dimensions, weight per piece, packaging and how the cargo is lifted or loaded."
+      },
+      {
+       "title": "Equipment match",
+       "text": "The truck and trailer type is selected for the load: flatbed, curtain-side or another suitable trailer."
+      },
+      {
+       "title": "Route and permits",
+       "text": "The route is reviewed and any permit, escort or timing requirements are identified for confirmation."
+      },
+      {
+       "title": "Loading and movement",
+       "text": "Loading is coordinated with the site and the movement is followed through to delivery."
+      }
+     ]
+    },
+    {
+     "id": "documents",
+     "title": "Information to prepare",
+     "text": "Oversized and heavy movements can require permits, escorts or specific routing. Requirements are confirmed for each movement.",
+     "type": "list",
+     "items": [
+      "Length, width and height of each piece",
+      "Weight per piece and total weight",
+      "Lifting points or loading method",
+      "Access conditions at the pickup site",
+      "Access and unloading equipment at the delivery site",
+      "Required loading and delivery dates"
+     ]
+    },
+    {
+     "id": "coverage",
+     "title": "Coverage",
+     "text": "Available within Saudi Arabia and, subject to route confirmation and applicable regulations, across the GCC. Heavy and oversized transportation depends on equipment availability and the permits required for the route, and is confirmed for each movement.",
+     "type": "list",
+     "items": [
+      "Construction and infrastructure projects",
+      "Industrial and manufacturing companies",
+      "Equipment suppliers and rental companies",
+      "Energy, utilities and project cargo teams"
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "What is the difference between flatbed and curtain-side trailers?",
+     "A flatbed trailer has an open deck, suited to machinery, steel and cargo loaded by crane or from the side. A curtain-side trailer has a covered body with sliding side curtains, suited to palletised goods that need weather protection and side loading."
+    ],
+    [
+     "Can you move oversized cargo?",
+     "Heavy and oversized loads can be arranged where suitable equipment is available and the route can be permitted. Share the dimensions and weight so the team can confirm what is possible."
+    ],
+    [
+     "Who arranges permits and escorts?",
+     "The requirements for the route are identified and coordinated with the relevant parties. Responsibilities and any related charges are set out in the quotation."
+    ],
+    [
+     "Is loading equipment included?",
+     "Loading and unloading equipment, such as cranes or forklifts, is confirmed job by job. Tell us what is available at each site."
+    ]
+   ],
+   "seo": {
+    "title": "Heavy Equipment Transport in Saudi Arabia | Airzone",
+    "description": "Low-bed, flatbed and curtain-side trailers for machinery, heavy equipment and oversized cargo in Saudi Arabia, matched to the load and permits. Get a quote."
+   }
+  },
+  "ar": {
+   "name": "النقل الثقيل والمقطورات",
+   "title": "حلول النقل الثقيل والمقطورات",
+   "lead": "للبضائع التي تتطلب أكثر من مقطورة مغلقة عادية، ترتّب مجموعة إيرزون شاحنات ثقيلة مع مقطورات مسطحة وجانبية الستائر ومقطورات تجارية أخرى، بما في ذلك الحمولات الثقيلة وكبيرة الحجم متى سمح المسار والتصاريح والمعدات بذلك.",
+   "sections": [
+    {
+     "id": "includes",
+     "title": "ما تشمله الخدمة",
+     "type": "list",
+     "items": [
+      "شاحنات ثقيلة للحمولات الكاملة والثقيلة",
+      "مقطورات مسطحة للآلات والحديد ومواد البناء والبضائع على منصات",
+      "مقطورات جانبية الستائر للبضائع المحمّلة من الجانب والمحمية من الأحوال الجوية",
+      "أنواع أخرى من المقطورات التجارية عند الطلب",
+      "نقل الحمولات الثقيلة وكبيرة الحجم عند توفرها والسماح بها",
+      "تخطيط المسار والتحميل للبضائع خارج المقاسات المعتادة"
+     ]
+    },
+    {
+     "id": "process",
+     "title": "كيف تسير الخدمة",
+     "type": "steps",
+     "items": [
+      {
+       "title": "مواصفات البضاعة",
+       "text": "الأبعاد ووزن كل قطعة والتغليف وطريقة الرفع أو التحميل."
+      },
+      {
+       "title": "اختيار المعدات",
+       "text": "يُحدَّد نوع الشاحنة والمقطورة المناسب للحمولة: مسطحة أو جانبية الستائر أو مقطورة أخرى مناسبة."
+      },
+      {
+       "title": "المسار والتصاريح",
+       "text": "يُراجَع المسار وتُحدَّد متطلبات التصاريح أو المرافقة أو التوقيت لتأكيدها."
+      },
+      {
+       "title": "التحميل والنقل",
+       "text": "يُنسَّق التحميل مع الموقع وتُتابَع الرحلة حتى التسليم."
+      }
+     ]
+    },
+    {
+     "id": "documents",
+     "title": "المعلومات التي ينبغي تجهيزها",
+     "text": "قد تتطلب الحمولات الثقيلة وكبيرة الحجم تصاريح أو مرافقة أو مسارات محددة، وتُؤكَّد المتطلبات لكل رحلة.",
+     "type": "list",
+     "items": [
+      "طول كل قطعة وعرضها وارتفاعها",
+      "وزن كل قطعة والوزن الإجمالي",
+      "نقاط الرفع أو طريقة التحميل",
+      "ظروف الوصول إلى موقع التحميل",
+      "ظروف الوصول ومعدات التفريغ في موقع التسليم",
+      "مواعيد التحميل والتسليم المطلوبة"
+     ]
+    },
+    {
+     "id": "coverage",
+     "title": "نطاق الخدمة",
+     "text": "متاح داخل المملكة العربية السعودية، وفي دول الخليج بعد تأكيد المسار ووفق الأنظمة المعمول بها. يعتمد النقل الثقيل وكبير الحجم على توفر المعدات والتصاريح المطلوبة للمسار، ويُؤكَّد لكل رحلة.",
+     "type": "list",
+     "items": [
+      "مشاريع البناء والبنية التحتية",
+      "الشركات الصناعية والتصنيعية",
+      "موردو المعدات وشركات التأجير",
+      "فرق الطاقة والمرافق وشحنات المشاريع"
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "ما الفرق بين المقطورة المسطحة والمقطورة جانبية الستائر؟",
+     "المقطورة المسطحة ذات سطح مكشوف يناسب الآلات والحديد والبضائع المحمّلة بالرافعة أو من الجانب. أما المقطورة جانبية الستائر فهي مغطاة بستائر جانبية منزلقة وتناسب البضائع على المنصات التي تحتاج إلى حماية من الأحوال الجوية وتحميل جانبي."
+    ],
+    [
+     "هل يمكنكم نقل البضائع كبيرة الحجم؟",
+     "يمكن ترتيب الحمولات الثقيلة وكبيرة الحجم عند توفر المعدات المناسبة وإمكانية الحصول على تصاريح المسار. شاركنا الأبعاد والوزن ليؤكد الفريق ما هو ممكن."
+    ],
+    [
+     "من يرتّب التصاريح والمرافقة؟",
+     "تُحدَّد متطلبات المسار وتُنسَّق مع الأطراف المعنية، وتُوضَّح المسؤوليات وأي رسوم مرتبطة ضمن عرض السعر."
+    ],
+    [
+     "هل تشمل الخدمة معدات التحميل؟",
+     "تُؤكَّد معدات التحميل والتفريغ مثل الرافعات والرافعات الشوكية لكل مهمة. أخبرنا بما يتوفر في كل موقع."
+    ]
+   ],
+   "seo": {
+    "title": "نقل المعدات الثقيلة في السعودية | إيرزون للخدمات اللوجستية",
+    "description": "مقطورات منخفضة ومسطحة وجانبية الستائر لنقل الآلات والمعدات الثقيلة والحمولات كبيرة الحجم في السعودية، وفق الحمولة والتصاريح. اطلب عرض سعر."
+   }
+  }
+ },
+ {
+  "slug": "dayana-local-delivery",
+  "photo": "box-van-local-delivery",
+  "service": "dayana",
+  "related": [
+   "warehousing",
+   "gcc-transportation"
+  ],
+  "en": {
+   "name": "Dayana local delivery",
+   "title": "Dayana local delivery services",
+   "lead": "Dayana is the local delivery service of Airzone Group. It provides 5-metre and 7-metre delivery trucks and vans for city distribution, commercial deliveries and last-mile logistics, connected to Airzone warehousing and transportation.",
+   "sections": [
+    {
+     "id": "includes",
+     "title": "What is included",
+     "type": "list",
+     "items": [
+      "5-metre delivery trucks for medium commercial loads",
+      "7-metre delivery trucks for larger local consignments",
+      "Vans for smaller and more frequent drops",
+      "Scheduled and on-request local delivery runs",
+      "Multi-drop distribution routes",
+      "Coordination with Airzone warehousing for stock-to-door delivery"
+     ]
+    },
+    {
+     "id": "process",
+     "title": "How it works",
+     "type": "steps",
+     "items": [
+      {
+       "title": "Describe the deliveries",
+       "text": "Loading point, delivery areas, number of drops, cargo volume and delivery windows."
+      },
+      {
+       "title": "Vehicle selection",
+       "text": "A van, 5-metre or 7-metre truck is recommended for the load and the drop pattern."
+      },
+      {
+       "title": "Schedule",
+       "text": "Delivery runs are scheduled once or on a recurring basis, as agreed."
+      },
+      {
+       "title": "Delivery",
+       "text": "Deliveries are completed and confirmed according to the agreed arrangement."
+      }
+     ]
+    },
+    {
+     "id": "documents",
+     "title": "Information to prepare",
+     "text": "Service areas, schedules and capacity are confirmed when you request a booking or quotation.",
+     "type": "list",
+     "items": [
+      "Loading point and delivery areas or addresses",
+      "Number of drops per run",
+      "Cargo volume, number of pallets or cartons",
+      "Delivery windows and frequency",
+      "Whether unloading assistance is needed"
+     ]
+    },
+    {
+     "id": "coverage",
+     "title": "Coverage",
+     "text": "Dayana focuses on local delivery and last-mile distribution. Service areas, schedules and vehicle availability are confirmed when you request a booking or quotation.",
+     "type": "list",
+     "items": [
+      "Retailers and e-commerce businesses",
+      "Distributors and wholesalers serving local customers",
+      "Businesses replenishing stores, branches or sites",
+      "Companies moving goods between warehouses and customers"
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "Which vehicle do I need?",
+     "Vans suit smaller, frequent drops; 5-metre trucks suit medium commercial loads; 7-metre trucks suit larger local consignments. The team recommends a vehicle after reviewing your load and drops."
+    ],
+    [
+     "Do you offer same-day delivery?",
+     "Timing depends on vehicle availability, the delivery area and when the goods are ready. A delivery window is agreed with you rather than promised in advance."
+    ],
+    [
+     "Can Dayana deliver stock held in an Airzone warehouse?",
+     "Yes. Local delivery can be coordinated with Airzone warehousing so that stock moves from storage to your customers in one arrangement."
+    ]
+   ],
+   "seo": {
+    "title": "Dayana Local Delivery Trucks & Vans | Airzone Logistics",
+    "description": "Dayana 5-metre and 7-metre trucks and vans for city distribution, store replenishment and last-mile delivery in Saudi Arabia. Request a vehicle."
+   }
+  },
+  "ar": {
+   "name": "Dayana للتوصيل المحلي",
+   "title": "خدمات Dayana للتوصيل المحلي",
+   "lead": "Dayana هي خدمة التوصيل المحلي التابعة لمجموعة إيرزون، وتوفر شاحنات توصيل بطول 5 أمتار و7 أمتار وعربات فان للتوزيع داخل المدن والتوصيل التجاري والتوصيل للميل الأخير، مع ربطها بخدمات التخزين والنقل لدى إيرزون.",
+   "sections": [
+    {
+     "id": "includes",
+     "title": "ما تشمله الخدمة",
+     "type": "list",
+     "items": [
+      "شاحنات توصيل بطول 5 أمتار للحمولات التجارية المتوسطة",
+      "شاحنات توصيل بطول 7 أمتار للشحنات المحلية الأكبر",
+      "عربات فان للتوصيلات الأصغر والأكثر تكراراً",
+      "رحلات توصيل محلية مجدولة أو عند الطلب",
+      "مسارات توزيع متعددة نقاط التسليم",
+      "التنسيق مع مستودعات إيرزون للتوصيل من المخزون إلى الباب"
+     ]
+    },
+    {
+     "id": "process",
+     "title": "كيف تسير الخدمة",
+     "type": "steps",
+     "items": [
+      {
+       "title": "صف التوصيلات",
+       "text": "نقطة التحميل ومناطق التسليم وعدد نقاط التوصيل وحجم البضاعة ونوافذ التسليم."
+      },
+      {
+       "title": "اختيار المركبة",
+       "text": "نوصي بعربة فان أو شاحنة 5 أمتار أو 7 أمتار وفق الحمولة ونمط التوصيل."
+      },
+      {
+       "title": "الجدولة",
+       "text": "تُجدوَل رحلات التوصيل لمرة واحدة أو بشكل متكرر حسب الاتفاق."
+      },
+      {
+       "title": "التوصيل",
+       "text": "تُنفَّذ التوصيلات وتُؤكَّد وفق الترتيب المتفق عليه."
+      }
+     ]
+    },
+    {
+     "id": "documents",
+     "title": "المعلومات التي ينبغي تجهيزها",
+     "text": "تُؤكَّد مناطق الخدمة والجداول والسعة عند طلب الحجز أو عرض السعر.",
+     "type": "list",
+     "items": [
+      "نقطة التحميل ومناطق أو عناوين التسليم",
+      "عدد نقاط التوصيل في كل رحلة",
+      "حجم البضاعة أو عدد المنصات أو الكراتين",
+      "نوافذ التسليم وتكرار الرحلات",
+      "هل تحتاج إلى مساعدة في التفريغ"
+     ]
+    },
+    {
+     "id": "coverage",
+     "title": "نطاق الخدمة",
+     "text": "تركّز Dayana على التوصيل المحلي والتوزيع للميل الأخير. تُؤكَّد مناطق الخدمة والجداول وتوفر المركبات عند طلب الحجز أو عرض السعر.",
+     "type": "list",
+     "items": [
+      "متاجر التجزئة والتجارة الإلكترونية",
+      "الموزعون وتجار الجملة الذين يخدمون عملاء محليين",
+      "الشركات التي تزوّد متاجرها أو فروعها أو مواقعها",
+      "الشركات التي تنقل البضائع بين المستودعات والعملاء"
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "ما المركبة التي أحتاجها؟",
+     "تناسب عربات الفان التوصيلات الصغيرة المتكررة، وشاحنات 5 أمتار الحمولات التجارية المتوسطة، وشاحنات 7 أمتار الشحنات المحلية الأكبر. يوصي الفريق بالمركبة بعد مراجعة حمولتك ونقاط التوصيل."
+    ],
+    [
+     "هل تقدمون التوصيل في اليوم نفسه؟",
+     "يعتمد التوقيت على توفر المركبات ومنطقة التسليم وجاهزية البضاعة. نتفق معك على نافذة تسليم بدلاً من الوعد بها مسبقاً."
+    ],
+    [
+     "هل يمكن لـ Dayana توصيل المخزون المحفوظ في مستودعات إيرزون؟",
+     "نعم. يمكن تنسيق التوصيل المحلي مع خدمات التخزين لدى إيرزون لتنتقل البضائع من المستودع إلى عملائك ضمن ترتيب واحد."
+    ]
+   ],
+   "seo": {
+    "title": "Dayana للتوصيل المحلي داخل المدن | إيرزون للخدمات اللوجستية",
+    "description": "شاحنات Dayana بطول 5 و7 أمتار وعربات فان للتوزيع داخل المدن وتزويد المتاجر والتوصيل للميل الأخير في السعودية. اطلب مركبة."
+   }
+  }
+ },
+ {
+  "slug": "warehousing",
+  "photo": "warehousing-cover",
+  "service": "warehousing",
+  "related": [
+   "container-destuffing",
+   "dayana-local-delivery",
+   "customs-clearance"
+  ],
+  "en": {
+   "name": "Warehousing",
+   "title": "Warehousing and storage in Saudi Arabia",
+   "lead": "Temperature-controlled and general storage in Riyadh, Dammam, Jeddah and Jubail, connected to customs clearance, road transport and Dayana local delivery.",
+   "notice": {
+    "title": "Matched to your requirements",
+    "text": "Not every facility offers every service. Space, temperature ranges, handling services and certifications are confirmed for your goods and location before storage begins."
+   },
+   "sections": [
+    {
+     "id": "categories",
+     "title": "Storage for different types of cargo",
+     "type": "cards",
+     "items": [
+      {
+       "title": "General cargo & ambient storage",
+       "text": "Packaged goods that do not need temperature control, stored on racking or floor positions.",
+       "points": [
+        "Commercial and industrial goods",
+        "Cartons and palletised stock"
+       ]
+      },
+      {
+       "title": "Temperature-controlled warehousing",
+       "text": "Storage for goods that must stay within a set range, in all four cities. Chilled and frozen requirements are matched to a suitable facility.",
+       "points": [
+        "Chilled storage",
+        "Frozen storage",
+        "Range confirmed per product"
+       ]
+      },
+      {
+       "title": "Palletised cargo storage",
+       "text": "Pallet positions for regular inbound and outbound flows, with receiving and dispatch.",
+       "points": [
+        "Standard and mixed pallets",
+        "Inbound from ports and suppliers"
+       ]
+      },
+      {
+       "title": "Retail, wholesale & FMCG inventory",
+       "text": "Stock held close to market, ready for store replenishment through Dayana.",
+       "points": [
+        "Store and branch replenishment",
+        "Promotional and seasonal stock"
+       ]
+      },
+      {
+       "title": "Food & beverage storage",
+       "text": "Dry, chilled and frozen food stored in line with the product’s requirements and applicable rules.",
+       "points": [
+        "Imported and local products",
+        "Linked to SFDA clearance"
+       ]
+      },
+      {
+       "title": "Industrial materials & spare parts",
+       "text": "Raw materials, components and spare parts for factories, plants and projects.",
+       "points": [
+        "Maintenance and project stock",
+        "Bulk commercial inventory where suitable"
+       ]
+      },
+      {
+       "title": "Pharmaceutical & healthcare storage",
+       "text": "Considered only where suitable approvals, infrastructure and procedures exist for the product."
+      },
+      {
+       "title": "E-commerce & packaging inventory",
+       "text": "Stock and packaging materials for online orders and distribution programmes."
+      },
+      {
+       "title": "Project cargo & oversized goods",
+       "text": "Yard or warehouse space where the facility can accommodate the dimensions."
+      },
+      {
+       "title": "Short-term, long-term & overflow storage",
+       "text": "From a few days after customs release to long-term contracts, plus overflow capacity for seasonal peaks."
+      }
+     ]
+    },
+    {
+     "id": "services",
+     "title": "Warehouse operations & value-added services",
+     "text": "Services available where the facility supports them, confirmed in your storage quotation.",
+     "note": "Live stock visibility, system integrations or customer dashboards are not offered unless confirmed in writing.",
+     "type": "cards",
+     "items": [
+      {
+       "title": "Receiving & inspection",
+       "points": [
+        "Receiving and unloading",
+        "Container unloading",
+        "Goods inspection and receiving records"
+       ]
+      },
+      {
+       "title": "Storage & inventory",
+       "points": [
+        "Pallet storage",
+        "Inventory tracking",
+        "Stock reporting"
+       ]
+      },
+      {
+       "title": "Order preparation",
+       "points": [
+        "Picking and packing",
+        "Repacking and labelling",
+        "Returns processing"
+       ]
+      },
+      {
+       "title": "Dispatch & distribution",
+       "points": [
+        "Dispatch and loading coordination",
+        "Cross-docking",
+        "Warehouse-to-store distribution"
+       ]
+      },
+      {
+       "title": "Conditions & operations",
+       "points": [
+        "Temperature control for suitable goods",
+        "Temperature monitoring where equipped"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "connected",
+     "title": "From customs release to the customer",
+     "type": "cards",
+     "items": [
+      {
+       "title": "Inbound from customs",
+       "text": "Cleared imports move straight from the port, airport or border into storage."
+      },
+      {
+       "title": "Between cities",
+       "text": "Full truckloads rebalance stock between Riyadh and the coasts."
+      },
+      {
+       "title": "Out to stores and customers",
+       "text": "Dayana trucks and vans deliver orders across the city."
+      }
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "What types of goods can be stored?",
+     "General and ambient goods, palletised stock, retail and FMCG inventory, food and beverages, industrial materials and spare parts, and temperature-controlled goods. Regulated products such as medicines are considered only where suitable approvals and infrastructure exist."
+    ],
+    [
+     "What temperatures can you store at?",
+     "Temperature ranges vary by facility and are confirmed for your product before storage. Tell us the required range and any handling instructions."
+    ],
+    [
+     "Is short-term storage possible?",
+     "Yes: short-term storage after customs release or between deliveries, as well as long-term and seasonal overflow arrangements."
+    ]
+   ],
+   "seo": {
+    "title": "Warehousing in Riyadh, Dammam, Jeddah & Jubail | Airzone",
+    "description": "Temperature-controlled and general warehousing in Riyadh, Dammam, Jeddah and Jubail, with receiving, container destuffing and dispatch. Request a storage quote."
+   }
+  },
+  "ar": {
+   "name": "التخزين",
+   "title": "التخزين والمستودعات في المملكة العربية السعودية",
+   "lead": "تخزين متحكم بحرارته وتخزين عام في الرياض والدمام وجدة والجبيل، مرتبط بالتخليص الجمركي والنقل البري والتوصيل المحلي عبر Dayana.",
+   "notice": {
+    "title": "وفق متطلباتك",
+    "text": "لا يقدم كل مرفق جميع الخدمات، وتُؤكَّد المساحة ونطاقات الحرارة وخدمات المناولة والشهادات لبضائعك وموقعك قبل بدء التخزين."
+   },
+   "sections": [
+    {
+     "id": "categories",
+     "title": "تخزين لأنواع مختلفة من البضائع",
+     "type": "cards",
+     "items": [
+      {
+       "title": "تخزين البضائع العامة في درجة الحرارة العادية",
+       "text": "البضائع المعبأة التي لا تحتاج إلى تحكم بالحرارة، تُخزَّن على رفوف أو على الأرضية.",
+       "points": [
+        "البضائع التجارية والصناعية",
+        "الكراتين والمخزون على منصات"
+       ]
+      },
+      {
+       "title": "التخزين المتحكم بحرارته",
+       "text": "تخزين للبضائع التي يجب أن تبقى ضمن نطاق محدد في المدن الأربع، وتُطابَق متطلبات التبريد والتجميد مع مرفق مناسب.",
+       "points": [
+        "التخزين المبرد",
+        "التخزين المجمد",
+        "يُؤكَّد النطاق لكل منتج"
+       ]
+      },
+      {
+       "title": "تخزين البضائع على منصات",
+       "text": "مواقع للمنصات للتدفقات المنتظمة الواردة والصادرة مع الاستلام والإرسال.",
+       "points": [
+        "المنصات القياسية والمختلطة",
+        "الوارد من الموانئ والموردين"
+       ]
+      },
+      {
+       "title": "مخزون التجزئة والجملة والسلع الاستهلاكية",
+       "text": "مخزون قريب من السوق وجاهز لإعادة تزويد المتاجر عبر Dayana.",
+       "points": [
+        "إعادة تزويد المتاجر والفروع",
+        "المخزون الترويجي والموسمي"
+       ]
+      },
+      {
+       "title": "تخزين الأغذية والمشروبات",
+       "text": "تخزين الأغذية الجافة والمبردة والمجمدة وفق متطلبات المنتج والأنظمة المطبقة.",
+       "points": [
+        "المنتجات المستوردة والمحلية",
+        "مرتبط بفسح الهيئة العامة للغذاء والدواء"
+       ]
+      },
+      {
+       "title": "المواد الصناعية وقطع الغيار",
+       "text": "المواد الخام والمكونات وقطع الغيار للمصانع والمنشآت والمشاريع.",
+       "points": [
+        "مخزون الصيانة والمشاريع",
+        "المخزون التجاري بالجملة عند الملاءمة"
+       ]
+      },
+      {
+       "title": "تخزين الأدوية ومنتجات الرعاية الصحية",
+       "text": "يُنظر فيه فقط عند توفر الموافقات والبنية التحتية والإجراءات المناسبة للمنتج."
+      },
+      {
+       "title": "مخزون التجارة الإلكترونية ومواد التغليف",
+       "text": "المخزون ومواد التغليف للطلبات الإلكترونية وبرامج التوزيع."
+      },
+      {
+       "title": "شحنات المشاريع والبضائع كبيرة الحجم",
+       "text": "مساحة في الساحة أو المستودع عندما يستوعب المرفق الأبعاد."
+      },
+      {
+       "title": "التخزين قصير وطويل المدة والتخزين الإضافي",
+       "text": "من أيام قليلة بعد الفسح الجمركي إلى عقود طويلة المدة، إضافة إلى سعة إضافية لمواسم الذروة."
+      }
+     ]
+    },
+    {
+     "id": "services",
+     "title": "عمليات المستودعات والخدمات المضافة",
+     "text": "خدمات متاحة حيث يدعمها المرفق، وتُؤكَّد في عرض سعر التخزين.",
+     "note": "لا تُقدَّم إتاحة المخزون الفورية أو تكامل الأنظمة أو لوحات العملاء ما لم يُؤكَّد ذلك كتابياً.",
+     "type": "cards",
+     "items": [
+      {
+       "title": "الاستلام والفحص",
+       "points": [
+        "الاستلام والتفريغ",
+        "تفريغ الحاويات",
+        "فحص البضائع وسجلات الاستلام"
+       ]
+      },
+      {
+       "title": "التخزين والمخزون",
+       "points": [
+        "تخزين المنصات",
+        "تتبع المخزون",
+        "تقارير المخزون"
+       ]
+      },
+      {
+       "title": "تجهيز الطلبات",
+       "points": [
+        "الانتقاء والتعبئة",
+        "إعادة التعبئة ووضع الملصقات",
+        "معالجة المرتجعات"
+       ]
+      },
+      {
+       "title": "الإرسال والتوزيع",
+       "points": [
+        "تنسيق الإرسال والتحميل",
+        "المناولة المباشرة",
+        "التوزيع من المستودع إلى المتاجر"
+       ]
+      },
+      {
+       "title": "الظروف والتشغيل",
+       "points": [
+        "التحكم بالحرارة للبضائع المناسبة",
+        "مراقبة الحرارة عند توفر التجهيزات"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "connected",
+     "title": "من الفسح الجمركي إلى العميل",
+     "type": "cards",
+     "items": [
+      {
+       "title": "الوارد من الجمارك",
+       "text": "تنتقل الواردات المفسوحة مباشرة من الميناء أو المطار أو المنفذ إلى التخزين."
+      },
+      {
+       "title": "بين المدن",
+       "text": "تعيد الشحنات الكاملة توزيع المخزون بين الرياض والسواحل."
+      },
+      {
+       "title": "إلى المتاجر والعملاء",
+       "text": "توصل شاحنات Dayana وعرباتها الطلبات داخل المدينة."
+      }
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "ما أنواع البضائع التي يمكن تخزينها؟",
+     "البضائع العامة والعادية والمخزون على منصات ومخزون التجزئة والسلع الاستهلاكية والأغذية والمشروبات والمواد الصناعية وقطع الغيار والبضائع المتحكم بحرارتها، ولا يُنظر في المنتجات الخاضعة للتنظيم كالأدوية إلا عند توفر الموافقات والبنية المناسبة."
+    ],
+    [
+     "ما درجات الحرارة المتاحة للتخزين؟",
+     "تختلف نطاقات الحرارة حسب المرفق وتُؤكَّد لمنتجك قبل التخزين، فأخبرنا بالنطاق المطلوب وأي تعليمات للمناولة."
+    ],
+    [
+     "هل يمكن التخزين لمدة قصيرة؟",
+     "نعم، تخزين قصير المدة بعد الفسح الجمركي أو بين عمليات التوصيل، إضافة إلى ترتيبات طويلة المدة والتخزين الإضافي الموسمي."
+    ]
+   ],
+   "seo": {
+    "title": "مستودعات وتخزين في الرياض والدمام وجدة والجبيل | إيرزون",
+    "description": "مستودعات تخزين متحكم بحرارته وتخزين عام في الرياض والدمام وجدة والجبيل، مع الاستلام وتفريغ الحاويات والإرسال. اطلب عرض سعر."
+   }
+  }
+ },
+ {
+  "slug": "container-destuffing",
+  "photo": "port-cranes",
+  "service": "destuffing",
+  "related": [
+   "sea-freight",
+   "warehousing",
+   "customs-clearance"
+  ],
+  "en": {
+   "name": "Container destuffing and handling",
+   "title": "Container destuffing, unloading and cargo handling in Saudi Arabia",
+   "lead": "Destuffing means unloading cargo from a shipping container; stuffing means loading it. Airzone coordinates both, together with receiving, counting, palletising, storage and onward delivery, so imported goods move from the container to the shelf or site in one plan.",
+   "notice": {
+    "title": "Equipment and labour are confirmed job by job",
+    "text": "Handling equipment, labour, location and timing are confirmed after the team reviews your container list, cargo and packing. Handling capacities are not published, and heavy or unusual items are assessed individually before they are accepted."
+   },
+   "sections": [
+    {
+     "id": "definitions",
+     "title": "Destuffing and stuffing explained",
+     "type": "cards",
+     "items": [
+      {
+       "title": "Destuffing (unloading)",
+       "text": "Removing cargo from a shipping container after it arrives, also called unstuffing or devanning. Goods are identified against the shipping documents, then sorted, recorded and moved to storage or dispatch.",
+       "points": [
+        "Typical for imports after customs release",
+        "Ends with goods received into storage or sent onward"
+       ]
+      },
+      {
+       "title": "Stuffing (loading)",
+       "text": "Loading cargo into a container for shipment, also called vanning. Weight is spread and goods are secured so they travel safely, and the container is sealed for the journey.",
+       "points": [
+        "Typical for exports and re-exports",
+        "Offered where available, confirmed per job"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "services",
+     "title": "From container door to storage or dispatch",
+     "type": "cards",
+     "items": [
+      {
+       "title": "Import container destuffing",
+       "text": "Unloading 20ft and 40ft containers after release, with cargo checked against the packing list."
+      },
+      {
+       "title": "General cargo unloading",
+       "text": "Mixed cargo, bags, drums and loose items unloaded and separated by type."
+      },
+      {
+       "title": "Palletised cargo unloading",
+       "text": "Pallets unloaded and checked for visible damage, leaning or broken wrapping."
+      },
+      {
+       "title": "Carton and packaged-goods unloading",
+       "text": "Floor-loaded cartons unloaded by hand and stacked by product, batch or order."
+      },
+      {
+       "title": "Industrial equipment unloading",
+       "text": "Machinery and crated equipment, assessed individually for weight, lifting points and access."
+      },
+      {
+       "title": "Warehouse receiving after destuffing",
+       "text": "Goods received into the warehouse record so stock can be stored and released."
+      },
+      {
+       "title": "Cargo sorting and segregation",
+       "text": "Separated by SKU, purchase order, batch, customer or destination."
+      },
+      {
+       "title": "Palletising and repalletising",
+       "text": "Loose goods built onto pallets and wrapped, or damaged pallets rebuilt, where offered."
+      },
+      {
+       "title": "Counting and receiving records",
+       "text": "Package counts recorded against the documents, with shortages or overages noted."
+      },
+      {
+       "title": "Inspection and visible-damage reporting",
+       "text": "External condition noted and photographed where included. This is not a quality inspection or insurance survey."
+      },
+      {
+       "title": "Transfer into suitable storage",
+       "text": "Ambient or temperature-controlled storage in Riyadh, Dammam, Jeddah or Jubail, subject to suitability."
+      },
+      {
+       "title": "Container loading for outbound cargo",
+       "text": "Export and re-export containers loaded and secured, where available."
+      },
+      {
+       "title": "Dispatch and onward transport",
+       "text": "Unloaded goods delivered to customers, stores or sites by road, including Dayana local delivery."
+      }
+     ]
+    },
+    {
+     "id": "workflow",
+     "title": "How a destuffing job runs",
+     "type": "steps",
+     "items": [
+      {
+       "title": "Confirm the details",
+       "text": "Container type, cargo, packing and unloading requirements."
+      },
+      {
+       "title": "Coordinate arrival",
+       "text": "Container collection from the port and delivery slot."
+      },
+      {
+       "title": "Arrange equipment and labour",
+       "text": "Matched to the cargo and confirmed for the job."
+      },
+      {
+       "title": "Unload and identify",
+       "text": "Cargo unloaded and identified against the documents."
+      },
+      {
+       "title": "Record",
+       "text": "Quantities and visible discrepancies, where included."
+      },
+      {
+       "title": "Move to storage or dispatch",
+       "text": "Goods taken to the designated area."
+      },
+      {
+       "title": "Deliver or store",
+       "text": "Onward delivery arranged or goods stored."
+      },
+      {
+       "title": "Return the empty",
+       "text": "Empty container returned where applicable."
+      }
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "What is the difference between destuffing and stuffing?",
+     "Destuffing is unloading cargo from a container, usually after import. Stuffing is loading cargo into a container, usually for export."
+    ],
+    [
+     "Can you unload floor-loaded cartons?",
+     "Yes, this can be arranged. Floor-loaded cartons are unloaded by hand and take longer than palletised cargo, which is reflected in the quotation. Palletising can be added afterwards where offered."
+    ],
+    [
+     "Do you report damaged or missing cargo?",
+     "Where included in the scope, visible external damage and differences against the packing list are recorded, with photos. It is not a quality inspection; for insurance claims an independent surveyor may be needed."
+    ],
+    [
+     "Where does unloading take place?",
+     "At a warehouse arranged by Airzone in Riyadh, Dammam, Jeddah or Jubail, or at your own premises where suitable. The location is confirmed in the quotation."
+    ],
+    [
+     "Can you return the empty container?",
+     "Yes, where applicable the empty is returned to the depot nominated by the shipping line. Returning it within the free time helps avoid detention charges."
+    ]
+   ],
+   "seo": {
+    "title": "Container Destuffing & Unloading in Saudi Arabia | Airzone",
+    "description": "Container destuffing, unloading and cargo handling in Saudi Arabia: receiving, counting, palletising, damage reporting, storage, stuffing and onward delivery."
+   }
+  },
+  "ar": {
+   "name": "تفريغ الحاويات والمناولة",
+   "title": "تفريغ الحاويات ومناولة البضائع في المملكة العربية السعودية",
+   "lead": "تفريغ الحاوية يعني إخراج البضائع من حاوية الشحن، وتحميلها يعني تعبئتها فيها. تنسق إيرزون الخدمتين مع الاستلام والعدّ والتحميل على منصات والتخزين والتوصيل، لتنتقل البضائع المستوردة من الحاوية إلى الرف أو الموقع ضمن خطة واحدة.",
+   "notice": {
+    "title": "تُؤكَّد المعدات والعمالة لكل مهمة",
+    "text": "تُؤكَّد معدات المناولة والعمالة والموقع والتوقيت بعد مراجعة الفريق لقائمة الحاويات والبضاعة وطريقة تعبئتها. لا ننشر طاقات مناولة، وتُقيَّم القطع الثقيلة أو غير المعتادة كلٌ على حدة قبل قبولها."
+   },
+   "sections": [
+    {
+     "id": "definitions",
+     "title": "شرح تفريغ الحاويات وتحميلها",
+     "type": "cards",
+     "items": [
+      {
+       "title": "التفريغ (Destuffing)",
+       "text": "إخراج البضائع من حاوية الشحن بعد وصولها، ويُسمى أيضاً Unstuffing أو Devanning. تُطابَق البضائع مع مستندات الشحن ثم تُفرز وتُسجَّل وتُنقل إلى التخزين أو الإرسال.",
+       "points": [
+        "شائع للواردات بعد الفسح الجمركي",
+        "ينتهي باستلام البضائع في المستودع أو إرسالها"
+       ]
+      },
+      {
+       "title": "التحميل (Stuffing)",
+       "text": "تعبئة البضائع في الحاوية للشحن، وتُسمى أيضاً Vanning. يُوزَّع الوزن وتُثبَّت البضائع لتنتقل بأمان، ثم تُختم الحاوية للرحلة.",
+       "points": [
+        "شائع للصادرات وإعادة التصدير",
+        "متاح حيث يتوفر ويُؤكَّد لكل مهمة"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "services",
+     "title": "من باب الحاوية إلى التخزين أو الإرسال",
+     "type": "cards",
+     "items": [
+      {
+       "title": "تفريغ حاويات الاستيراد",
+       "text": "تفريغ حاويات 20 و40 قدماً بعد الفسح مع مطابقة البضائع لقائمة التعبئة."
+      },
+      {
+       "title": "تفريغ البضائع العامة",
+       "text": "تفريغ البضائع المختلطة والأكياس والبراميل والقطع السائبة وفصلها حسب النوع."
+      },
+      {
+       "title": "تفريغ البضائع على منصات",
+       "text": "تفريغ المنصات وفحصها من أي ضرر ظاهر أو ميلان أو تمزق في التغليف."
+      },
+      {
+       "title": "تفريغ الكراتين والبضائع المعبأة",
+       "text": "تفريغ الكراتين المحمّلة على أرضية الحاوية يدوياً ورصّها حسب المنتج أو الدفعة أو الطلب."
+      },
+      {
+       "title": "تفريغ المعدات الصناعية",
+       "text": "الآلات والمعدات في الصناديق، وتُقيَّم كل قطعة من حيث الوزن ونقاط الرفع وإمكانية الوصول."
+      },
+      {
+       "title": "الاستلام في المستودع بعد التفريغ",
+       "text": "استلام البضائع وتسجيلها في المستودع ليتسنى تخزينها وصرفها."
+      },
+      {
+       "title": "فرز البضائع وفصلها",
+       "text": "الفصل حسب رمز المنتج أو أمر الشراء أو الدفعة أو العميل أو الوجهة."
+      },
+      {
+       "title": "التحميل على منصات وإعادة التحميل",
+       "text": "تحميل البضائع السائبة على منصات وتغليفها، أو إعادة بناء المنصات التالفة، حيث تتوفر الخدمة."
+      },
+      {
+       "title": "العدّ وسجلات الاستلام",
+       "text": "تسجيل عدد الطرود مقابل المستندات مع إثبات أي نقص أو زيادة."
+      },
+      {
+       "title": "المعاينة والإبلاغ عن الأضرار الظاهرة",
+       "text": "إثبات الحالة الخارجية وتصويرها عند تضمينها في النطاق. ولا يُعد ذلك فحص جودة أو معاينة تأمينية."
+      },
+      {
+       "title": "النقل إلى التخزين المناسب",
+       "text": "تخزين في حرارة الجو أو متحكم بحرارته في الرياض أو الدمام أو جدة أو الجبيل بحسب الملاءمة."
+      },
+      {
+       "title": "تحميل الحاويات للشحنات الصادرة",
+       "text": "تحميل حاويات التصدير وإعادة التصدير وتثبيت البضائع فيها حيث تتوفر الخدمة."
+      },
+      {
+       "title": "الإرسال والنقل",
+       "text": "توصيل البضائع بعد تفريغها إلى العملاء أو المتاجر أو المواقع براً، بما في ذلك التوصيل المحلي عبر Dayana."
+      }
+     ]
+    },
+    {
+     "id": "workflow",
+     "title": "كيف تسير مهمة التفريغ",
+     "type": "steps",
+     "items": [
+      {
+       "title": "تأكيد التفاصيل",
+       "text": "نوع الحاوية والبضاعة وطريقة التعبئة ومتطلبات التفريغ."
+      },
+      {
+       "title": "تنسيق الوصول",
+       "text": "استلام الحاوية من الميناء وموعد التسليم."
+      },
+      {
+       "title": "ترتيب المعدات والعمالة",
+       "text": "تُختار بما يناسب البضاعة وتُؤكَّد للمهمة."
+      },
+      {
+       "title": "التفريغ والتعرّف",
+       "text": "تفريغ البضائع ومطابقتها مع المستندات."
+      },
+      {
+       "title": "التسجيل",
+       "text": "الكميات وأي فروقات ظاهرة عند تضمينها."
+      },
+      {
+       "title": "النقل إلى التخزين أو الإرسال",
+       "text": "نقل البضائع إلى المنطقة المحددة."
+      },
+      {
+       "title": "التوصيل أو التخزين",
+       "text": "ترتيب التوصيل أو تخزين البضائع."
+      },
+      {
+       "title": "إعادة الحاوية الفارغة",
+       "text": "إعادة الحاوية الفارغة عند الاقتضاء."
+      }
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "ما الفرق بين تفريغ الحاوية وتحميلها؟",
+     "التفريغ هو إخراج البضائع من الحاوية، وغالباً بعد الاستيراد. والتحميل هو تعبئة البضائع في الحاوية، وغالباً للتصدير."
+    ],
+    [
+     "هل يمكنكم تفريغ الكراتين المحمّلة على أرضية الحاوية؟",
+     "نعم، يمكن ترتيب ذلك. تُفرَّغ الكراتين المحمّلة على الأرضية يدوياً وتستغرق وقتاً أطول من البضائع على منصات، وينعكس ذلك في عرض السعر. ويمكن إضافة التحميل على منصات بعدها حيث تتوفر الخدمة."
+    ],
+    [
+     "هل تبلّغون عن البضائع التالفة أو الناقصة؟",
+     "عند تضمين ذلك في النطاق، تُسجَّل الأضرار الخارجية الظاهرة والفروقات مقارنة بقائمة التعبئة مع الصور. ولا يُعد ذلك فحص جودة، وقد تحتاج مطالبات التأمين إلى معاين مستقل."
+    ],
+    [
+     "أين يتم التفريغ؟",
+     "في مستودع ترتبه إيرزون في الرياض أو الدمام أو جدة أو الجبيل، أو في مقرك إن كان مناسباً. ويُؤكَّد الموقع في عرض السعر."
+    ],
+    [
+     "هل يمكنكم إعادة الحاوية الفارغة؟",
+     "نعم، تُعاد الحاوية الفارغة عند الاقتضاء إلى الساحة التي يحددها الخط الملاحي. وتساعد إعادتها خلال المهلة المجانية على تجنب رسوم الاحتجاز."
+    ]
+   ],
+   "seo": {
+    "title": "تفريغ الحاويات ومناولة البضائع في السعودية | إيرزون",
+    "description": "تفريغ الحاويات ومناولة البضائع في المملكة: الاستلام والعدّ والتحميل على منصات والإبلاغ عن الأضرار والتخزين وتحميل الحاويات والتوصيل."
+   }
+  }
+ }
+]

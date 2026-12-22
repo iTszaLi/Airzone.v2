@@ -1,0 +1,52 @@
+---
+/** One service page. Copy comes from data/services*.  */
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Faq from '../components/Faq.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { pair, to, type Lang } from '../i18n';
+import { pageName, servicePages, type Kind } from '../data/services';
+import { ask, logistics, travel } from '../data/contacts';
+import { abs, org } from '../seo';
+interface Props { lang: Lang; kind: Kind; slug: string }
+const { lang, kind, slug } = Astro.props, T = pair(lang), L = to(lang), page = servicePages[kind].find(p => p.slug === slug)!, c = page[lang], log = kind === 'logistics', who = log ? logistics : travel;
+const hub = log ? T('Logistics', 'اللوجستية') : T('Travel', 'السفر'), path = L(`/${kind}/${slug}`);
+const purpose = ({ umrah: 'umrah', 'corporate-travel': 'business' } as Record<string, string>)[slug];
+const form = L(log ? `/logistics?service=${page.service}#note` : `/travel${purpose ? `?purpose=${purpose}` : ''}#pass`);
+const wa = ask(kind, log ? T(`Hello Airzone Logistics, I would like to ask about: ${c.name}.`, `مرحباً إيرزون للخدمات اللوجستية، أود الاستفسار عن: ${c.name}.`) : T(`Hello Airzone Travel, I would like to ask about: ${c.name}.`, `مرحباً إيرزون للسفر، أود الاستفسار عن: ${c.name}.`));
+const [first, ...rest] = c.faqs;
+const schema = [
+  { '@type': 'Service', '@id': `${abs(path)}#service`, name: c.title, serviceType: page.en.name, description: c.lead, url: abs(path), provider: org[kind], areaServed: (slug === 'gcc-transportation' ? ['Saudi Arabia', 'United Arab Emirates', 'Kuwait', 'Qatar', 'Bahrain', 'Oman'] : ['Saudi Arabia']).map(name => ({ '@type': 'Country', name })) },
+  { '@type': 'FAQPage', '@id': `${abs(path)}#faq`, inLanguage: lang, mainEntity: c.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<Base lang={lang} world={kind} title={c.seo.title} description={c.seo.description} crumbs={[{ name: hub, path: L(`/${kind}`) }, { name: c.name, path }]} schema={schema} hidden={page.confirm}>
+  <section class="sp-hero"><Photo name={page.photo} eager="first" class="sp-img" alt="" /><div class="wrap">
+    <Crumbs lang={lang} trail={[{ name: hub, path: L(`/${kind}`) }, { name: c.name }]} />
+    <h1 class="h1">{c.title}</h1><p class="lede">{c.lead}</p>
+    <div class="sp-go"><a class="btn" href={form}>{log ? T('Request a quote', 'اطلب عرض سعر') : T('Plan a trip', 'خطط لرحلة')}</a><a class="btn btn-line" href={wa} target="_blank" rel="noopener">{T('Ask on WhatsApp', 'اسأل عبر واتساب')}</a></div>
+  </div></section>
+
+  <section class="sp-top wrap">
+    <div class="sp-answer"><h2>{first[0]}</h2><p>{first[1]}</p></div>
+    {c.notice && <aside class="sp-note" aria-label={c.notice.title}><b>{c.notice.title}</b><p>{c.notice.text}</p></aside>}
+  </section>
+
+  {c.sections.map(s => <section class:list={['sp-sec', 'wrap', s.type]} id={s.id} aria-labelledby={`${s.id}-t`}>
+    <div class="sp-head"><h2 class="h2" id={`${s.id}-t`}>{s.title}</h2>{s.text && <p>{s.text}</p>}</div>
+    {s.type === 'cards' && <ul class="sp-cards">{s.items.map(i => <li><h3>{i.title}</h3>{i.text && <p>{i.text}</p>}{i.points && i.points.length > 0 && <ul>{i.points.map(p => <li>{p}</li>)}</ul>}</li>)}</ul>}
+    {s.type === 'steps' && <ol class="sp-steps">{s.items.map(i => <li><div><h3>{i.title}</h3>{i.text && <p>{i.text}</p>}</div></li>)}</ol>}
+    {s.type === 'list' && <ul class="sp-list">{s.items.map(i => <li>{i}</li>)}</ul>}
+    {s.type === 'table' && <div class="sp-table" tabindex="0" role="region" aria-label={s.title}><table><thead><tr>{s.head.map(h => h ? <th scope="col">{h}</th> : <td></td>)}</tr></thead><tbody>{s.rows.map(r => <tr>{r.map((v, i) => i ? <td>{v}</td> : <th scope="row">{v}</th>)}</tr>)}</tbody></table></div>}
+    {s.note && <p class="fine">{s.note}</p>}
+  </section>)}
+
+  {rest.length > 0 && <Faq title={T('Common questions', 'أسئلة شائعة')} items={rest} />}
+
+  <section class="sp-end aurora"><i class="au a1"></i><i class="au a2"></i><i class="au a3"></i><div class="wrap">
+    <h2 class="h2">{log ? T('Tell us what’s moving', 'أخبرنا بما ستنقله') : T('Tell us where you’d like to go', 'أخبرنا إلى أين تود السفر')}</h2>
+    <p>{T('Call', 'اتصل على')} <a href={who.phone.href}><bdi dir="ltr">{who.phone.label}</bdi></a> {T('or email', 'أو راسلنا على')} <a href={`mailto:${who.email}`}>{who.email}</a></p>
+    <a class="btn" href={form}>{log ? T('Request a quote', 'اطلب عرض سعر') : T('Plan a trip', 'خطط لرحلة')}</a>
+    <div class="sp-rel"><h3>{T('Related services', 'خدمات ذات صلة')}</h3><ul>{page.related.map(r => <li><a href={L(`/${kind}/${r}`)}>{pageName(kind, r, lang)}</a></li>)}</ul></div>
+  </div></section>
+</Base>

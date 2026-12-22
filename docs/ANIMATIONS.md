@@ -10,7 +10,7 @@
 | 6, 7 | Logo marquee, two rows | Home: one row per company, each under its own logo and heading. No logos inside the rows (owner's request) |
 | 8 | Logo reveal | Opening screen |
 | 9 | Count-up | Home, four figures |
-| 10 | Network map | Home hero (cargo side): tilted Gulf map, eight places, comets along each route. Route map on Logistics |
+| 10 | Network map | Home hero (cargo side): tilted Gulf map, nine places, comets along each route. Route map on Logistics |
 | 11 | Staggered reveal | Service tiles, contact cards, questions |
 | 12 | Sticky scroll | Home hero, truck and plane scenes |
 | 13 | Horizontal scroll | Home, "Where next?" (computer screens) |

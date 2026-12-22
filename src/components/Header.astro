@@ -3,13 +3,14 @@ import { pair, to, twin, type Lang } from '../i18n';
 import { getLogistics } from '../data/logistics';
 import { getTravel } from '../data/travel';
 import Photo from './Photo.astro';
+import { pageName, pagesFor, travelPageAt } from '../data/services';
 interface Props { lang: Lang }
 const { lang } = Astro.props, T = pair(lang), L = to(lang), other = twin(Astro.url.pathname, lang);
-const here = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/', cur = (h: string) => (here === L(h) ? 'page' as const : undefined);
+const here = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/', cur = (h: string) => (here === L(h) ? 'page' as const : h !== '/' && here.startsWith(`${L(h)}/`) ? 'true' as const : undefined);
 const { groups } = getLogistics(lang), { services } = getTravel(lang);
 const menus = [
-  { href: '/logistics', name: T('Logistics', 'اللوجستية'), logo: 'airzone-logistics-logo-640.webp', w: 640, h: 164, alt: 'Airzone Logistics Services Est', photo: 'semi-truck-open-road', cta: T('Request a quote', 'اطلب عرض سعر'), ctaHref: '/logistics#note', cols: groups.map(g => ({ title: g.name, links: g.services.map(s => [s.name, `/logistics#${s.id}`]) })) },
-  { href: '/travel', name: T('Travel', 'السفر'), logo: 'airzone-travel-logo-320.webp', w: 320, h: 268, alt: 'Airzone Travel and Tourism', photo: 'maldives-island-villas', cta: T('Plan a trip', 'خطط لرحلة'), ctaHref: '/travel#pass', cols: [{ title: T('Services', 'الخدمات'), links: services.map(s => [s.name, '/travel#services']) }, { title: T('Start here', 'ابدأ من هنا'), links: [[T('Destinations', 'الوجهات'), '/travel'], [T('Suggested trips', 'رحلات مقترحة'), '/travel#ideas'], [T('Trip request', 'طلب رحلة'), '/travel#pass']] }] },
+  { href: '/logistics', name: T('Logistics', 'اللوجستية'), logo: 'airzone-logistics-logo-640.webp', w: 640, h: 164, alt: 'Airzone Logistics Services Est', photo: 'airzone-truck-card', cta: T('Request a quote', 'اطلب عرض سعر'), ctaHref: '/logistics#note', cols: groups.map(g => ({ title: g.name, links: g.services.flatMap(s => pagesFor[s.id].map(p => [pageName('logistics', p, lang), `/logistics/${p}`])) })) },
+  { href: '/travel', name: T('Travel', 'السفر'), logo: 'airzone-travel-logo-320.webp', w: 320, h: 268, alt: 'Airzone Travel and Tourism', photo: 'airliner-over-island', cta: T('Plan a trip', 'خطط لرحلة'), ctaHref: '/travel#pass', cols: [{ title: T('Services', 'الخدمات'), links: services.map((s, i) => [s.name, travelPageAt[i] ? `/travel/${travelPageAt[i]}` : '/travel#services']) }, { title: T('Start here', 'ابدأ من هنا'), links: [[T('Destinations', 'الوجهات'), '/travel#windows'], [T('Suggested trips', 'رحلات مقترحة'), '/travel#ideas'], [T('Trip request', 'طلب رحلة'), '/travel#pass']] }] },
 ];
 ---
 <a class="skip" href="#main">{T('Skip to content', 'انتقل إلى المحتوى')}</a>

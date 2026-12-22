@@ -4,23 +4,27 @@ import '@fontsource-variable/alexandria/wght.css';
 import '../styles/global.css';
 import font from '@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url';
 import arabic from '@fontsource-variable/alexandria/files/alexandria-arabic-wght-normal.woff2?url';
-import { pair, twin, type Lang } from '../i18n';
+import { pair, type Lang } from '../i18n';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Dock from '../components/Dock.astro';
-interface Props { title: string; description: string; world?: 'logistics' | 'travel'; lang: Lang }
-const { title, description, world, lang } = Astro.props, T = pair(lang), other = twin(Astro.url.pathname, lang), self = twin(other, lang === 'ar' ? 'en' : 'ar');
+import { abs, both, clean, graph, site, type Crumb } from '../seo';
+interface Props { title: string; description: string; world?: 'logistics' | 'travel'; lang: Lang; crumbs?: Crumb[]; schema?: object[]; hidden?: boolean; lost?: boolean }
+const { title, description, world, lang, crumbs, schema, hidden, lost } = Astro.props, T = pair(lang), path = clean(Astro.url.pathname), urls = both(path, lang);
+const share = abs('/assets/brand/social-share-v2.png');
 ---
 <!doctype html>
 <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
   <head>
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title><meta name="description" content={description} />
-    {/* Design proposal: kept out of search so it does not compete with the current site. Remove before launch. */}
     <meta name="theme-color" content="#040a18" /><meta name="color-scheme" content="dark" />
-    <meta name="robots" content="noindex" />
-    <link rel="alternate" hreflang={lang} href={new URL(self, Astro.site)} /><link rel="alternate" hreflang={lang === 'ar' ? 'en' : 'ar'} href={new URL(other, Astro.site)} />
-    <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:image" content="/assets/brand/social-share-v2.png" />
+    {/* Whole site stays out of search until "indexable" is true in src/data/site.json; `hidden` pages wait for the company to confirm the service. */}
+    <meta name="robots" content={site.indexable && !hidden && !lost ? 'index, follow, max-image-preview:large, max-snippet:-1' : 'noindex, follow'} />
+    {!lost && <link rel="canonical" href={abs(path)} />}
+    {!lost && <><link rel="alternate" hreflang="en" href={abs(urls.en)} /><link rel="alternate" hreflang="ar" href={abs(urls.ar)} /><link rel="alternate" hreflang="x-default" href={abs(urls.en)} /></>}
+    <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:type" content="website" /><meta property="og:site_name" content="Airzone Group" /><meta property="og:url" content={abs(path)} /><meta property="og:locale" content={lang === 'ar' ? 'ar_SA' : 'en_US'} /><meta property="og:image" content={share} /><meta name="twitter:card" content="summary_large_image" />
+    {!lost && <script is:inline type="application/ld+json" set:html={JSON.stringify(graph({ lang, path, title, description, crumbs, extra: schema })).replace(/</g, '\\u003c')} />}
     <script is:inline>
       // Branded opening on first load and refresh, page wipe between pages. Both clear themselves if scripts fail.
       (function (d) { var s = {}; try { s = sessionStorage } catch (e) {} if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; if (s.azWipe) { d.classList.add('wipe-in'); try { s.removeItem('azWipe') } catch (e) {} } else { var n = (performance.getEntriesByType('navigation')[0] || {}).type; if (n !== 'back_forward') d.classList.add('boot', 'booting') } })(document.documentElement);

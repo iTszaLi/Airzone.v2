@@ -1,1 +1,250 @@
-{ "cleanUrls": true, "trailingSlash": false }
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/logistics/transportation",
+      "destination": "/logistics/gcc-transportation",
+      "permanent": false
+    },
+    {
+      "source": "/ar/logistics/transportation",
+      "destination": "/ar/logistics/gcc-transportation",
+      "permanent": false
+    },
+    {
+      "source": "/logistics/freight-forwarding",
+      "destination": "/logistics/sea-freight",
+      "permanent": false
+    },
+    {
+      "source": "/ar/logistics/freight-forwarding",
+      "destination": "/ar/logistics/sea-freight",
+      "permanent": false
+    },
+    {
+      "source": "/logistics/import-export",
+      "destination": "/logistics/customs-clearance",
+      "permanent": false
+    },
+    {
+      "source": "/ar/logistics/import-export",
+      "destination": "/ar/logistics/customs-clearance",
+      "permanent": false
+    },
+    {
+      "source": "/logistics/industries",
+      "destination": "/logistics",
+      "permanent": false
+    },
+    {
+      "source": "/ar/logistics/industries",
+      "destination": "/ar/logistics",
+      "permanent": false
+    },
+    {
+      "source": "/logistics/request-quote",
+      "destination": "/logistics",
+      "permanent": false
+    },
+    {
+      "source": "/ar/logistics/request-quote",
+      "destination": "/ar/logistics",
+      "permanent": false
+    },
+    {
+      "source": "/logistics/ata-carnet",
+      "destination": "/logistics/customs-clearance",
+      "permanent": false
+    },
+    {
+      "source": "/ar/logistics/ata-carnet",
+      "destination": "/ar/logistics/customs-clearance",
+      "permanent": false
+    },
+    {
+      "source": "/logistics/exhibition-event-logistics",
+      "destination": "/logistics",
+      "permanent": false
+    },
+    {
+      "source": "/ar/logistics/exhibition-event-logistics",
+      "destination": "/ar/logistics",
+      "permanent": false
+    },
+    {
+      "source": "/logistics/warehousing-riyadh",
+      "destination": "/logistics/warehousing",
+      "permanent": false
+    },
+    {
+      "source": "/ar/logistics/warehousing-riyadh",
+      "destination": "/ar/logistics/warehousing",
+      "permanent": false
+    },
+    {
+      "source": "/logistics/warehousing-dammam",
+      "destination": "/logistics/warehousing",
+      "permanent": false
+    },
+    {
+      "source": "/ar/logistics/warehousing-dammam",
+      "destination": "/ar/logistics/warehousing",
+      "permanent": false
+    },
+    {
+      "source": "/logistics/warehousing-jeddah",
+      "destination": "/logistics/warehousing",
+      "permanent": false
+    },
+    {
+      "source": "/ar/logistics/warehousing-jeddah",
+      "destination": "/ar/logistics/warehousing",
+      "permanent": false
+    },
+    {
+      "source": "/logistics/warehousing-jubail",
+      "destination": "/logistics/warehousing",
+      "permanent": false
+    },
+    {
+      "source": "/ar/logistics/warehousing-jubail",
+      "destination": "/ar/logistics/warehousing",
+      "permanent": false
+    },
+    {
+      "source": "/travel/hotels",
+      "destination": "/travel/flights",
+      "permanent": false
+    },
+    {
+      "source": "/ar/travel/hotels",
+      "destination": "/ar/travel/flights",
+      "permanent": false
+    },
+    {
+      "source": "/travel/international-tours",
+      "destination": "/travel/holiday-packages",
+      "permanent": false
+    },
+    {
+      "source": "/ar/travel/international-tours",
+      "destination": "/ar/travel/holiday-packages",
+      "permanent": false
+    },
+    {
+      "source": "/travel/domestic-tours",
+      "destination": "/travel/holiday-packages",
+      "permanent": false
+    },
+    {
+      "source": "/ar/travel/domestic-tours",
+      "destination": "/ar/travel/holiday-packages",
+      "permanent": false
+    },
+    {
+      "source": "/travel/airport-transfers",
+      "destination": "/travel",
+      "permanent": false
+    },
+    {
+      "source": "/ar/travel/airport-transfers",
+      "destination": "/ar/travel",
+      "permanent": false
+    },
+    {
+      "source": "/travel/enquiry",
+      "destination": "/travel",
+      "permanent": false
+    },
+    {
+      "source": "/ar/travel/enquiry",
+      "destination": "/ar/travel",
+      "permanent": false
+    },
+    {
+      "source": "/destinations",
+      "destination": "/travel",
+      "permanent": false
+    },
+    {
+      "source": "/ar/destinations",
+      "destination": "/ar/travel",
+      "permanent": false
+    },
+    {
+      "source": "/locations",
+      "destination": "/contact",
+      "permanent": false
+    },
+    {
+      "source": "/ar/locations",
+      "destination": "/ar/contact",
+      "permanent": false
+    },
+    {
+      "source": "/track",
+      "destination": "/logistics",
+      "permanent": false
+    },
+    {
+      "source": "/ar/track",
+      "destination": "/ar/logistics",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-624MfFRJ5BCWp1anMPffoEUPCKaSXx+YXoLuNkFadgE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    }
+  ]
+}

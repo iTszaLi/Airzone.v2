@@ -24,6 +24,6 @@ const draw = (geo, min) => { let d = '', px = 0, py = 0, sx = 0, sy = 0; const p
 const gulf = { 682: 'sa', 784: 'ae', 414: 'kw', 634: 'qa', '048': 'bh', 512: 'om' }, all = world.objects.countries;
 const out = { lift, H, plane: { unit, center: C }, gulf: {}, land: draw(feature(world, world.objects.land), 1.6), borders: draw(mesh(world, all, (a, b) => a !== b), 1.6), places: {} };
 for (const g of all.geometries) if (gulf[g.id]) out.gulf[gulf[g.id]] = draw(feature(world, g), .9);
-for (const [k, lat, lng] of [['riyadh', 24.71, 46.68], ['jeddah', 21.49, 39.19], ['jubail', 27.0, 49.62], ['kuwait', 29.37, 47.98], ['bahrain', 26.2, 50.55], ['qatar', 25.29, 51.53], ['uae', 24.45, 54.38], ['oman', 23.59, 58.41]]) { const [x, y] = bend(...plane([lng, lat])); out.places[k] = [Math.round(x * 10) / 10, Math.round((y - lift) * 10) / 10]; }
+for (const [k, lat, lng] of [['riyadh', 24.71, 46.68], ['jeddah', 21.49, 39.19], ['jubail', 27.0, 49.62], ['dammam', 26.43, 50.10], ['kuwait', 29.37, 47.98], ['bahrain', 26.2, 50.55], ['qatar', 25.29, 51.53], ['uae', 24.45, 54.38], ['oman', 23.59, 58.41]]) { const [x, y] = bend(...plane([lng, lat])); out.places[k] = [Math.round(x * 10) / 10, Math.round((y - lift) * 10) / 10]; }
 writeFileSync(new URL('../../src/data/network-map.json', import.meta.url), JSON.stringify(out));
 console.log(out.places, 'KB', JSON.stringify(out).length / 1024 | 0);

@@ -3,11 +3,12 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Faq from '../components/Faq.astro';
 import RouteMap from '../components/RouteMap.astro';
-import { pair, type Lang } from '../i18n';
+import { pageName, pagesFor } from '../data/services';
+import { pair, to, type Lang } from '../i18n';
 import { getLogistics } from '../data/logistics';
 import { ask } from '../data/contacts';
 interface Props { lang: Lang }
-const { lang } = Astro.props, T = pair(lang), { groups, vehicles, faqs } = getLogistics(lang), all = groups.flatMap(g => g.services);
+const { lang } = Astro.props, T = pair(lang), L = to(lang), { groups, vehicles, faqs } = getLogistics(lang), all = groups.flatMap(g => g.services);
 const about = (name: string) => T(`Hello Airzone Logistics, I would like to ask about ${name.toLowerCase().replace('gcc', 'GCC').replace('dayana', 'Dayana')}.`, `مرحباً إيرزون للخدمات اللوجستية، أود الاستفسار عن ${name}.`);
 const steps = [[T('You send the details', 'ترسل التفاصيل'), T('Cargo, route, dates and any special handling.', 'البضاعة والمسار والتواريخ وأي مناولة خاصة.')], [T('We plan and quote', 'نخطط ونسعّر'), T('Vehicle, storage and customs steps are matched, then confirmed in writing.', 'نحدد المركبة والتخزين وخطوات الجمارك ونؤكدها كتابياً.')], [T('We coordinate the move', 'ننسق النقل'), T('One team handles loading, border documents, storage and delivery with you.', 'فريق واحد يتابع معك التحميل ومستندات الحدود والتخزين والتسليم.')], [T('We keep you informed', 'نبقيك على اطلاع'), T('You get updates at the agreed stages until the cargo arrives.', 'تصلك التحديثات في المراحل المتفق عليها حتى وصول الشحنة.')]];
 ---
@@ -17,21 +18,29 @@ const steps = [[T('You send the details', 'ترسل التفاصيل'), T('Cargo
       <div class="lhero-copy">
         <h1>{T('Tell us what’s moving.', 'أخبرنا بما ستنقله.')}</h1>
         <p>{T('Fill in the cargo note and send it to our team on WhatsApp or by email. We reply with a written quotation that sets out the scope, price and responsibilities.', 'املأ بطاقة الشحنة وأرسلها إلى فريقنا عبر واتساب أو البريد، ونرد بعرض سعر مكتوب يوضح نطاق العمل والسعر والمسؤوليات.')}</p>
-        <form class="lookup" data-lookup><label for="ref">{T('Already shipping with us?', 'لديك شحنة معنا؟')}</label><div><input id="ref" name="ref" placeholder={T('Shipment number', 'رقم الشحنة')} autocomplete="off" required /><button>{T('Ask for an update', 'اطلب تحديثاً')}</button></div></form>
+        <form class="lookup" id="update" data-lookup><label for="ref">{T('Already shipping with us? Ask for an update', 'لديك شحنة معنا؟ اطلب تحديثاً')}</label><div><input id="ref" name="ref" placeholder={T('Your shipment reference', 'رقم مرجع شحنتك')} autocomplete="off" maxlength="40" aria-describedby="ref-hint" required /><button>{T('Ask on WhatsApp', 'اسأل عبر واتساب')}</button></div><p class="doc-hint" id="ref-hint">{T('This sends your reference to our logistics team, and a person replies with the latest status. It is not live tracking.', 'يرسل هذا الرقم إلى فريق اللوجستية ويرد عليك أحد الموظفين بآخر حالة. هذه ليست خدمة تتبع مباشر.')}</p></form>
       </div>
       <form class="note" id="note" data-doc="logistics" novalidate>
         <div class="note-top"><img src="/assets/brand/airzone-logistics-logo-640.webp" width="640" height="164" alt="Airzone Logistics Services Est" /><b>{T('Cargo note', 'بطاقة الشحنة')}</b></div>
-        <div class="note-route"><label>{T('From', 'من')}<input name="from" placeholder={T('Jeddah', 'جدة')} autocomplete="off" required /></label><svg class="flip" viewBox="0 0 60 24" aria-hidden="true"><path d="M2 12h50M44 4l9 8-9 8" fill="none" stroke="currentColor" stroke-width="3" /></svg><label>{T('To', 'إلى')}<input name="to" placeholder={T('Riyadh', 'الرياض')} autocomplete="off" required /></label></div>
+        <div class="note-route"><label>{T('From', 'من')}<input name="from" placeholder={T('City or port', 'مدينة أو ميناء')} autocomplete="off" maxlength="80" required /></label><svg class="flip" viewBox="0 0 60 24" aria-hidden="true"><path d="M2 12h50M44 4l9 8-9 8" fill="none" stroke="currentColor" stroke-width="3" /></svg><label>{T('To', 'إلى')}<input name="to" placeholder={T('City or port', 'مدينة أو ميناء')} autocomplete="off" maxlength="80" required /></label></div>
         <div class="note-grid">
-          <label class="w2">{T('Service', 'الخدمة')}<select name="service"><option value="">{T('Not sure yet', 'لم أحدد بعد')}</option>{all.map(s => <option>{s.name}</option>)}</select></label>
-          <label class="w2">{T('Cargo', 'البضاعة')}<input name="cargo" placeholder={T('12 pallets of tiles', '12 منصة بلاط')} autocomplete="off" required /></label>
-          <label>{T('Weight or size', 'الوزن أو الحجم')}<input name="weight" placeholder={T('9 tonnes', '9 أطنان')} autocomplete="off" /></label>
+          <label class="w2">{T('Service', 'الخدمة')}<select name="service"><option value="">{T('Not sure yet', 'لم أحدد بعد')}</option>{all.map(s => <option data-id={s.id}>{s.name}</option>)}</select></label>
+          <label class="w2">{T('Cargo', 'البضاعة')}<input name="cargo" placeholder={T('What are you sending?', 'ماذا سترسل؟')} autocomplete="off" maxlength="160" required /></label>
+          <label>{T('Weight or size', 'الوزن أو الحجم')}<input name="weight" placeholder={T('kg, tonnes or m³', 'كجم أو طن أو م³')} autocomplete="off" maxlength="80" /></label>
           <label>{T('Ready on', 'جاهزة في')}<input name="date" type="date" /></label>
-          <label class="w2">{T('Vehicle', 'المركبة')}<select name="vehicle"><option value="">{T('Recommend one', 'اقترحوا لي')}</option>{vehicles.map(v => <option>{v.name}</option>)}</select></label>
-          <label class="w2">{T('Your name and company', 'اسمك وشركتك')}<input name="name" autocomplete="name" /></label>
+          <label>{T('Your name', 'اسمك')}<input name="name" autocomplete="name" maxlength="80" required /></label>
+          <label>{T('Mobile', 'الجوال')}<input name="phone" type="tel" dir="ltr" autocomplete="tel" maxlength="20" placeholder="+966" /></label>
         </div>
+        <details class="more"><summary>{T('Add vehicle, company and documents', 'أضف المركبة والشركة والمستندات')}</summary><div class="note-grid">
+          <label class="w2">{T('Vehicle', 'المركبة')}<select name="vehicle"><option value="">{T('Recommend one', 'اقترحوا لي')}</option>{vehicles.map(v => <option>{v.name}</option>)}</select></label>
+          <label class="w2">{T('Special handling', 'مناولة خاصة')}<select name="handling"><option value="">{T('None', 'لا يوجد')}</option><option>{T('Temperature controlled', 'تحكم بالحرارة')}</option><option>{T('Fragile', 'قابلة للكسر')}</option><option>{T('Oversized or heavy', 'كبيرة الحجم أو ثقيلة')}</option><option>{T('Dangerous goods', 'مواد خطرة')}</option></select></label>
+          <label>{T('Company', 'الشركة')}<input name="company" autocomplete="organization" maxlength="100" /></label>
+          <label>{T('Email', 'البريد')}<input name="email" type="email" dir="ltr" autocomplete="email" maxlength="120" /></label>
+          <label class="w2 file">{T('Documents to attach', 'مستندات للإرفاق')}<input name="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.xlsx,.docx" aria-describedby="files-hint" /></label>
+        </div><p class="doc-hint" id="files-hint">{T('Files stay on your device. We list their names in the message, and you attach them once WhatsApp or your email opens.', 'تبقى الملفات على جهازك. نذكر أسماءها في الرسالة، وترفقها أنت بعد فتح واتساب أو البريد.')}</p></details>
         <p class="doc-err" role="alert" hidden></p>
         <div class="doc-send"><button class="btn btn-wa" name="via" value="wa">{T('Send on WhatsApp', 'أرسل عبر واتساب')}</button><button class="btn btn-line" name="via" value="mail">{T('Send by email', 'أرسل بالبريد')}</button></div>
+        <div class="doc-done" role="status" hidden></div>
         <p class="doc-hint">{T('Opens your own app with the note filled in. This website stores nothing.', 'يفتح تطبيقك مع البطاقة معبأة. هذا الموقع لا يحفظ أي بيانات.')}</p>
         <div class="bars" aria-hidden="true"></div>
       </form>
@@ -51,7 +60,7 @@ const steps = [[T('You send the details', 'ترسل التفاصيل'), T('Cargo
   <section class="svc wrap" id="services">
     <h2 class="h2">{T('Everything between origin and delivery', 'كل ما بين الانطلاق والتسليم')}</h2>
     {groups.map(g => <div class="svc-group" id={g.id}><div class="svc-name"><h3>{g.name}</h3><p>{g.intro}</p></div>
-      <div class="svc-list">{g.services.map(s => <details id={s.id} name="svc" data-peek={s.photo}><summary>{s.name}</summary><div class="svc-body"><Photo name={s.photo} sizes="(max-width:800px) 90vw, 380px" /><div><p>{s.text}</p><a class="link" target="_blank" rel="noopener" href={ask('logistics', about(s.name))}>{T('Ask about this on WhatsApp', 'اسأل عنها عبر واتساب')}</a></div></div></details>)}</div></div>)}
+      <div class="svc-list">{g.services.map(s => <details id={s.id} name="svc" data-peek={s.photo}><summary>{s.name}</summary><div class="svc-body"><Photo name={s.photo} sizes="(max-width:800px) 90vw, 380px" /><div><p>{s.text}</p>{pagesFor[s.id].map(p => <a class="link" href={L(`/logistics/${p}`)}>{T('More about', 'المزيد عن')} {pageName('logistics', p, lang)}</a>)}<a class="link" target="_blank" rel="noopener" href={ask('logistics', about(s.name))}>{T('Ask about this on WhatsApp', 'اسأل عنها عبر واتساب')}</a></div></div></details>)}</div></div>)}
   </section>
 
   <RouteMap lang={lang} />

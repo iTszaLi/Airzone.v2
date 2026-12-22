@@ -1,10 +1,13 @@
 import { pair, type Lang } from '../i18n';
 export const getTravel = (lang: Lang) => { const T = pair(lang); return {
   windows: [
-    { id: T('Maldives', 'المالديف'), photo: 'maldives-atolls', region: T('Indian Ocean', 'المحيط الهندي'), text: T('Atolls, lagoons and island resorts. Best for honeymoons and rest.', 'جزر مرجانية وبحيرات ومنتجعات. مثالية لشهر العسل والاسترخاء.') },
-    { id: T('Santorini', 'سانتوريني'), photo: 'santorini-oia', region: T('Greece', 'اليونان'), text: T('Cliffside villages above the Aegean. Best for couples and photography.', 'قرى على المنحدرات فوق بحر إيجه. مثالية للأزواج والتصوير.') },
+    { id: T('Maldives', 'المالديف'), photo: 'maldives-villa', region: T('Indian Ocean', 'المحيط الهندي'), text: T('Atolls, lagoons and island resorts. Best for honeymoons and rest.', 'جزر مرجانية وبحيرات ومنتجعات. مثالية لشهر العسل والاسترخاء.') },
+    { id: T('Istanbul', 'إسطنبول'), photo: 'istanbul-sunset', region: T('Türkiye', 'تركيا'), text: T('Mosques, bazaars and ferries on the Bosphorus. Best for families and first trips.', 'مساجد وأسواق وعبّارات في البوسفور. مثالية للعائلات والرحلة الأولى.') },
+    { id: T('Paris', 'باريس'), photo: 'paris-eiffel-dusk', region: T('France', 'فرنسا'), text: T('The Eiffel Tower, museums and the Seine. Best for culture and cuisine.', 'برج إيفل والمتاحف ونهر السين. مثالية للثقافة والمطبخ.') },
+    { id: T('London', 'لندن'), photo: 'london-big-ben', region: T('United Kingdom', 'المملكة المتحدة'), text: T('Landmarks, parks, theatre and shopping. Best for families and city breaks.', 'معالم وحدائق ومسارح وتسوق. مثالية للعائلات ورحلات المدن.') },
+    { id: T('Kuala Lumpur', 'كوالالمبور'), photo: 'kuala-lumpur-towers', region: T('Malaysia', 'ماليزيا'), text: T('Skyline, food and easy trips to the islands. Best for families and honeymoons.', 'أبراج ومأكولات ورحلات سهلة إلى الجزر. مثالية للعائلات وشهر العسل.') },
     { id: T('Dubai', 'دبي'), photo: 'dubai-skyline', region: T('United Arab Emirates', 'الإمارات العربية المتحدة'), text: T('Skyline, shopping and family attractions. Best for short breaks.', 'ناطحات سحاب وتسوق ومعالم للعائلة. مثالية للعطلات القصيرة.') },
-    { id: T('Paris', 'باريس'), photo: 'paris-seine', region: T('France', 'فرنسا'), text: T('Museums, boulevards and the Seine. Best for culture and cuisine.', 'متاحف وجادات ونهر السين. مثالية للثقافة والمطبخ.') },
+    { id: T('Santorini', 'سانتوريني'), photo: 'santorini-oia', region: T('Greece', 'اليونان'), text: T('Cliffside villages above the Aegean. Best for couples and photography.', 'قرى على المنحدرات فوق بحر إيجه. مثالية للأزواج والتصوير.') },
     { id: T('Bali', 'بالي'), photo: 'bali-terraces', region: T('Indonesia', 'إندونيسيا'), text: T('Terraces, temples and tropical coast. Best for nature and wellness.', 'مدرجات ومعابد وساحل استوائي. مثالية للطبيعة والاستجمام.') },
     { id: T('Tokyo', 'طوكيو'), photo: 'tokyo-night', region: T('Japan', 'اليابان'), text: T('Neighbourhoods, food and city lights. Best for first visits to Japan.', 'أحياء ومأكولات وأضواء المدينة. مثالية للزيارة الأولى لليابان.') },
   ],
@@ -28,7 +31,9 @@ export const getTravel = (lang: Lang) => { const T = pair(lang); return {
     { name: T('Visa guidance', 'إرشادات التأشيرات'), text: T('Requirements explained and applications organised. The issuing authority decides.', 'نوضح المتطلبات وننظم الطلب، والقرار للجهة المصدرة.') },
     { name: T('Transfers and insurance', 'التنقلات والتأمين'), text: T('Airport pick-ups, and travel insurance on request.', 'الاستقبال من المطار، وتأمين السفر عند الطلب.') },
   ],
-  purposes: [T('Family trip', 'رحلة عائلية'), T('Honeymoon', 'شهر عسل'), T('Business travel', 'سفر أعمال'), T('Umrah', 'عمرة'), T('Sports event', 'فعالية رياضية'), T('Adventure', 'مغامرة'), T('Luxury travel', 'سفر فاخر'), T('Medical travel', 'سفر علاجي'), T('Other', 'أخرى')],
+  purposes: [
+    ['family', T('Family trip', 'رحلة عائلية')], ['honeymoon', T('Honeymoon', 'شهر عسل')], ['business', T('Business travel', 'سفر أعمال')], ['umrah', T('Umrah', 'عمرة')], ['sports', T('Sports event', 'فعالية رياضية')], ['adventure', T('Adventure', 'مغامرة')], ['luxury', T('Luxury travel', 'سفر فاخر')], ['medical', T('Medical travel', 'سفر علاجي')], ['other', T('Other', 'أخرى')],
+  ] as [string, string][],
   faqs: [
     [T('Is my trip booked when I send a request?', 'هل تُحجز رحلتي فور إرسال الطلب؟'), T('No. Prices and availability are confirmed in a written proposal. Bookings are made only after you approve it and its change and cancellation terms.', 'لا. نؤكد السعر والتوفر في عرض مكتوب، ولا يتم الحجز إلا بعد موافقتك عليه وعلى شروط التعديل والإلغاء.')],
     [T('Can a trip be planned to my budget?', 'هل يمكن تخطيط الرحلة وفق ميزانيتي؟'), T('Yes. Share a budget range and your priorities, and we suggest options that balance experience, quality and cost.', 'نعم. شاركنا نطاق ميزانيتك وأولوياتك، ونقترح خيارات توازن بين التجربة والجودة والتكلفة.')],

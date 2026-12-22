@@ -5,7 +5,7 @@ import { pair, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props, T = pair(lang);
 ---
-<Base lang={lang} title={T('Photo credits | Airzone Group', 'حقوق الصور | مجموعة إيرزون')} description={T('Photographers and licences for the images on this website.', 'المصورون وتراخيص الصور في هذا الموقع.')}>
-  <section class="wrap creds"><h1 class="h1">{T('Photo credits', 'حقوق الصور')}</h1><p class="lede">{T('Most photos are illustrative and do not show Airzone vehicles, sites or staff. Images are cropped and resized.', 'معظم الصور توضيحية ولا تُظهر مركبات إيرزون أو مواقعها أو موظفيها، وقد قُصّت وغُيّر حجمها.')}</p>
+<Base lang={lang} title={T('Photo credits | Airzone Group', 'حقوق الصور | مجموعة إيرزون')} description={T('Photographers and licences for the images on this website.', 'أسماء المصورين ومصادر الصور وتراخيص استخدامها في موقع مجموعة إيرزون.')}>
+  <section class="wrap creds"><h1 class="h1">{T('Photo credits', 'حقوق الصور')}</h1><p class="lede">{T('Most photos are illustrative and do not show Airzone vehicles, sites or staff. Images are cropped and resized, and some are sharpened or colour adjusted.', 'معظم الصور توضيحية ولا تُظهر مركبات إيرزون أو مواقعها أو موظفيها، وقد قُصّت وغُيّر حجمها، وحُسّنت حدة بعضها أو ألوانه.')}</p>
   <ul>{Object.values(photos as Record<string, any>).map(p => <li><b>{(lang === 'ar' && p.altAr) || p.alt}</b><span dir="ltr">{p.source ? <a href={p.source}>{p.credit}</a> : p.credit}, {p.licenseUrl ? <a href={p.licenseUrl}>{p.license}</a> : p.license}</span></li>)}<li><b>{T('Earth and map terrain', 'صور الأرض وتضاريس الخريطة')}</b><span dir="ltr">NASA Earth Observatory, map tiles by <a href="https://www.npmjs.com/package/@freetiler/nasa-bluemarble">FreeTiler.com</a>; borders by <a href="https://www.naturalearthdata.com">Natural Earth</a></span></li></ul></section>
 </Base>

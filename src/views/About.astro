@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
+import { travel } from '../data/contacts';
 import { pair, to, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props, T = pair(lang), L = to(lang);
@@ -12,6 +13,17 @@ const cards = [[T('Written commitments', 'التزامات مكتوبة'), T('Sc
   <section class="abt-two wrap">
     <article><img src="/assets/brand/airzone-logistics-logo-640.webp" width="640" height="164" alt="Airzone Logistics Services Est" /><h2>{T('For things that have to arrive', 'لكل ما يجب أن يصل')}</h2><p>{T('Airzone Logistics coordinates customs clearance, freight, road transport and temperature-controlled storage, with warehousing in Riyadh, Dammam, Jeddah and Jubail and road delivery across the GCC.', 'تنسق إيرزون للخدمات اللوجستية التخليص الجمركي والشحن والنقل البري والتخزين المتحكم بحرارته، مع مستودعات في الرياض والدمام وجدة والجبيل وتوصيل بري إلى دول الخليج.')}</p><a class="link" href={L('/logistics')}>{T('See logistics services', 'الخدمات اللوجستية')}</a></article>
     <article><img src="/assets/brand/airzone-travel-logo-320.webp" width="320" height="268" alt="Airzone Travel and Tourism" /><h2>{T('For people who want to go', 'لكل من يريد أن يسافر')}</h2><p>{T('Airzone Travel & Tourism arranges flights, hotels, holiday packages, Umrah travel and business trips from its office in Al Malaz, Riyadh.', 'ترتب إيرزون للسفر والسياحة الطيران والفنادق وباقات العطلات وسفر العمرة ورحلات العمل من مكتبها في حي الملز بالرياض.')}</p><a class="link" href={L('/travel')}>{T('See travel services', 'خدمات السفر')}</a></article>
+  </section>
+  <section class="facts wrap" aria-labelledby="facts-t"><h2 class="h2" id="facts-t">{T('Airzone at a glance', 'إيرزون في لمحة')}</h2>
+    <dl>
+      <div><dt>{T('The group', 'المجموعة')}</dt><dd>{T('Airzone Group, a Saudi business group with two companies.', 'مجموعة إيرزون، مجموعة أعمال سعودية تضم شركتين.')}</dd></div>
+      <div><dt>{T('Logistics company', 'شركة اللوجستية')}</dt><dd>{T('Airzone Logistics (Airzone Logistics Services Est): customs coordination, air and sea freight, road transport and storage for businesses.', 'إيرزون للخدمات اللوجستية (Airzone Logistics Services Est): تنسيق الجمارك والشحن الجوي والبحري والنقل البري والتخزين للشركات.')}</dd></div>
+      <div><dt>{T('Travel company', 'شركة السفر')}</dt><dd>{T('Airzone Travel & Tourism: flights, hotels, holidays, Umrah travel and corporate trips.', 'إيرزون للسفر والسياحة: الطيران والفنادق والعطلات وسفر العمرة ورحلات الشركات.')}</dd></div>
+      <div><dt>{T('Storage cities', 'مدن التخزين')}</dt><dd>{T('Riyadh, Dammam, Jeddah and Jubail.', 'الرياض والدمام وجدة والجبيل.')}</dd></div>
+      <div><dt>{T('Road delivery', 'التوصيل البري')}</dt><dd>{T('Across Saudi Arabia and to the UAE, Kuwait, Qatar, Bahrain and Oman. These are delivery destinations, not Airzone offices.', 'داخل المملكة وإلى الإمارات والكويت وقطر والبحرين وعُمان. هذه وجهات توصيل وليست مكاتب لإيرزون.')}</dd></div>
+      <div><dt>{T('Travel office', 'مكتب السفر')}</dt><dd><a href={travel.map} target="_blank" rel="noopener">{T(travel.address, travel.addressAr)}</a></dd></div>
+    </dl>
+    <p class="facts-say">{T('Our aim is to make cargo movements and important journeys easier to plan. We focus on understanding what you need, coordinating the details carefully, and making commitments we can keep.', 'هدفنا أن يصبح نقل البضائع والرحلات المهمة أيسر في التخطيط. نحرص على فهم احتياجك وتنسيق التفاصيل بعناية، والالتزام بما يمكننا الوفاء به.')}</p>
   </section>
   <section class="vow"><div class="wrap"><h2 class="h2">{T('What you can expect from both', 'ما تتوقعه من الشركتين')}</h2>
     <div class="deck" role="group" aria-roledescription="carousel" aria-label={T('Our commitments', 'التزاماتنا')} data-deck>

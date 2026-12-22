@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { legal } from '../data/legal';
+import { pair, to, type Lang } from '../i18n';
+interface Props { lang: Lang; doc: 'privacy' | 'terms' }
+const { lang, doc } = Astro.props, T = pair(lang), L = to(lang), d = legal[doc][lang];
+---
+<Base lang={lang} title={`${d.title} | ${T('Airzone Group', 'مجموعة إيرزون')}`} description={d.description} crumbs={[{ name: d.title, path: L(`/${doc}`) }]}>
+  <section class="wrap creds legal"><Crumbs lang={lang} trail={[{ name: d.title }]} /><h1 class="h1">{d.title}</h1><p class="lede">{d.lead}</p>
+    {d.sections.map(([h, ps]) => <section><h2>{h}</h2><div>{ps.map(p => <p>{p}</p>)}</div></section>)}
+    <p class="fine"><a class="link" href={L('/contact')}>{T('Contact either team', 'تواصل مع أي من الفريقين')}</a></p></section>
+</Base>

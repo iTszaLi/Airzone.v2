@@ -1,10 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import ContactDocs from '../components/ContactDocs.astro';
-import { pair, type Lang } from '../i18n';
+import { pair, to, type Lang } from '../i18n';
 interface Props { lang: Lang }
-const { lang } = Astro.props, T = pair(lang);
+const { lang } = Astro.props, T = pair(lang), L = to(lang);
 ---
 <Base lang={lang} title={T('Contact Airzone Group', 'تواصل مع مجموعة إيرزون')} description={T('Call, WhatsApp or email Airzone Logistics and Airzone Travel & Tourism in Saudi Arabia.', 'اتصل أو راسل إيرزون للخدمات اللوجستية وإيرزون للسفر والسياحة في المملكة العربية السعودية.')}>
   <section class="talk page aurora"><i class="au a1"></i><i class="au a2"></i><i class="au a3"></i><div class="wrap"><h1 class="h1">{T('Cargo or journey?', 'بضاعة أم رحلة؟')}</h1><p class="lede">{T('Each business has its own team, so you reach the people who can answer.', 'لكل شركة فريقها، لتصل مباشرة إلى من يستطيع إجابتك.')}</p><ContactDocs lang={lang} /></div></section>
+  <section class="prep wrap" aria-labelledby="prep-t"><h2 class="h2" id="prep-t">{T('Help us answer in one reply', 'ساعدنا على الرد من أول مرة')}</h2><div>
+    <article><h3>{T('For cargo, tell us', 'للشحنات، أخبرنا بـ')}</h3><ul>{[T('Where it starts and where it goes', 'نقطة الانطلاق والوجهة'), T('What it is, with weight and size', 'نوع البضاعة ووزنها وأبعادها'), T('When it will be ready', 'موعد جاهزيتها'), T('Any temperature or handling needs', 'أي متطلبات للحرارة أو المناولة')].map(x => <li>{x}</li>)}</ul><a class="link" href={L('/logistics#note')}>{T('Fill in the cargo note', 'املأ بطاقة الشحنة')}</a></article>
+    <article><h3>{T('For a trip, tell us', 'للرحلات، أخبرنا بـ')}</h3><ul>{[T('Where you would like to go', 'الوجهة التي تفضلها'), T('Your dates, and how flexible they are', 'تواريخك ومدى مرونتها'), T('Who is travelling, with children’s ages', 'المسافرون وأعمار الأطفال'), T('Your budget range', 'نطاق ميزانيتك')].map(x => <li>{x}</li>)}</ul><a class="link" href={L('/travel#pass')}>{T('Fill in the trip request', 'املأ طلب الرحلة')}</a></article>
+    <article><h3>{T('Already shipping with us?', 'لديك شحنة معنا؟')}</h3><p>{T('Send your shipment reference and a person on the logistics team replies with the latest status.', 'أرسل رقم مرجع شحنتك ويرد عليك أحد موظفي اللوجستية بآخر حالة.')}</p><a class="link" href={L('/logistics#update')}>{T('Ask for an update', 'اطلب تحديثاً')}</a></article>
+  </div><p class="fine">{T('Visiting the travel office? Call first so the right person is there. Opening hours are not published here yet.', 'تنوي زيارة مكتب السفر؟ اتصل أولاً ليكون الموظف المناسب في انتظارك. لم تُنشر ساعات العمل هنا بعد.')}</p></section>
 </Base>

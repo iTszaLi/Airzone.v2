@@ -74,16 +74,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://commons.wikimedia.org/wiki/File:Riyadh_Skyline.jpg"
  },
- "maldives-atolls": {
-  "w": 1920,
-  "h": 1440,
-  "alt": "Aerial view of coral atolls and turquoise lagoons in the Maldives",
-  "altAr": "منظر جوي لجزر مرجانية وبحيرات فيروزية في جزر المالديف",
-  "credit": "Frédéric Ducarme",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "source": "https://commons.wikimedia.org/wiki/File:Baa_atoll_islands.JPG"
- },
  "maldives-island-villas": {
   "w": 1920,
   "h": 1078,
@@ -113,16 +103,6 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
   "source": "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_Night_View_01.jpg"
- },
- "paris-seine": {
-  "w": 1920,
-  "h": 1230,
-  "alt": "The Eiffel Tower and Pont Alexandre III over the Seine at night",
-  "altAr": "برج إيفل وجسر ألكسندر الثالث فوق نهر السين ليلاً",
-  "credit": "Getfunky Paris",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-  "source": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg"
  },
  "bali-terraces": {
   "w": 1920,
@@ -260,5 +240,71 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
   "source": "https://commons.wikimedia.org/wiki/File:Aircraft_cargo_(ULD)_loader_in_operaton.jpg"
+ },
+ "airport-terminal": {
+  "w": 1920,
+  "h": 1282,
+  "alt": "Travellers walking through an airport departure hall",
+  "altAr": "مسافرون يسيرون في صالة المغادرة بالمطار",
+  "credit": "kallerna",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Helsinki_airport_departure_hall_1.jpg"
+ },
+ "airzone-truck-card": {
+  "w": 1400,
+  "h": 1213,
+  "alt": "White Airzone Logistics truck on a desert highway",
+  "altAr": "شاحنة إيرزون اللوجستية البيضاء على طريق صحراوي",
+  "credit": "Airzone Group",
+  "license": "Company artwork"
+ },
+ "airliner-over-island": {
+  "w": 1400,
+  "h": 1259,
+  "alt": "Airliner flying above a green tropical island",
+  "altAr": "طائرة ركاب تحلق فوق جزيرة استوائية خضراء",
+  "credit": "Airzone Group",
+  "license": "Company artwork"
+ },
+ "istanbul-sunset": {
+  "w": 1400,
+  "h": 1110,
+  "alt": "Istanbul skyline with ferries on the water at sunset",
+  "altAr": "أفق إسطنبول والعبّارات على الماء عند الغروب",
+  "credit": "Supplied by Airzone Group",
+  "license": "Licence to be confirmed before launch"
+ },
+ "maldives-villa": {
+  "w": 1400,
+  "h": 1110,
+  "alt": "Overwater villa with a pool above a clear Maldives lagoon",
+  "altAr": "فيلا فوق الماء مع مسبح في بحيرة صافية بالمالديف",
+  "credit": "Supplied by Airzone Group",
+  "license": "Licence to be confirmed before launch"
+ },
+ "paris-eiffel-dusk": {
+  "w": 1400,
+  "h": 1110,
+  "alt": "The Eiffel Tower and the Seine at dusk",
+  "altAr": "برج إيفل ونهر السين عند الغسق",
+  "credit": "Supplied by Airzone Group",
+  "license": "Licence to be confirmed before launch"
+ },
+ "kuala-lumpur-towers": {
+  "w": 1400,
+  "h": 1110,
+  "alt": "The Petronas Towers and the Kuala Lumpur skyline",
+  "altAr": "برجا بتروناس وأفق كوالالمبور",
+  "credit": "Supplied by Airzone Group",
+  "license": "Licence to be confirmed before launch"
+ },
+ "london-big-ben": {
+  "w": 1400,
+  "h": 1110,
+  "alt": "Big Ben, Westminster Bridge and the River Thames in London",
+  "altAr": "ساعة بيغ بن وجسر وستمنستر ونهر التايمز في لندن",
+  "credit": "Supplied by Airzone Group",
+  "license": "Licence to be confirmed before launch"
  }
 }

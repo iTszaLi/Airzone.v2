@@ -1,0 +1,6 @@
+---
+import View from '../../views/Service.astro';
+import { servicePages } from '../../data/services';
+export const getStaticPaths = () => servicePages.travel.map(p => ({ params: { service: p.slug } }));
+---
+<View lang="en" kind="travel" slug={Astro.params.service!} />

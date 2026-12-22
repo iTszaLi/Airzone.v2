@@ -1,0 +1,6 @@
+---
+import { pair, to, type Lang } from '../i18n';
+interface Props { lang: Lang; trail: { name: string; path?: string }[] }
+const { lang, trail } = Astro.props, T = pair(lang);
+---
+<nav class="crumbs" aria-label={T('Breadcrumb', 'مسار التنقل')}><ol><li><a href={to(lang)('/')}>{T('Home', 'الرئيسية')}</a></li>{trail.map(c => <li>{c.path ? <a href={c.path}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}</ol></nav>

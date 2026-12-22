@@ -9,7 +9,10 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check": "tsc --noEmit -p .",
+    "headers": "node tests/vercel-config.mjs",
+    "test": "npm run check && npm run build && npm run headers && playwright test"
   },
   "dependencies": {
     "@fontsource-variable/alexandria": "^5.3.1",
@@ -19,6 +22,9 @@
     "three": "^0.188.0"
   },
   "devDependencies": {
-    "@types/three": "^0.188.0"
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "@types/three": "^0.188.0",
+    "axe-core": "^4.14.1"
   }
 }

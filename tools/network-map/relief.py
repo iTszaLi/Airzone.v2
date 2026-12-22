@@ -22,4 +22,4 @@ img = ((land * (1 - sea) + water * sea) * 255)[..., ::-1].astype(np.float32)
 out = img.clip(0, 255).astype(np.uint8)
 ex = np.clip(np.minimum(np.arange(int(W * S)), int(W * S) - 1 - np.arange(int(W * S))) / (.16 * W * S), 0, 1); ey = np.clip(np.minimum(np.arange(int(Hh * S)), int(Hh * S) - 1 - np.arange(int(Hh * S))) / (.12 * Hh * S), 0, 1)
 soft = lambda t: t * t * (3 - 2 * t); out = np.dstack([out, (np.outer(soft(ey), soft(ex)) * 255).astype(np.uint8)])  # soft edges, so no straight border shows
-os.makedirs(f'{R}/public/assets/map', exist_ok=True); p = f'{R}/public/assets/map/relief.webp'; cv2.imwrite(p, out, [cv2.IMWRITE_WEBP_QUALITY, 72]); print(out.shape, os.path.getsize(p) // 1024, 'KB')
+os.makedirs(f'{R}/public/assets/map', exist_ok=True); p = f'{R}/public/assets/map/relief.webp'; cv2.imwrite(p, out, [cv2.IMWRITE_WEBP_QUALITY, 72]); small = cv2.resize(out, None, fx=.42, fy=.42, interpolation=cv2.INTER_AREA); cv2.imwrite(p.replace('.webp', '-small.webp'), small, [cv2.IMWRITE_WEBP_QUALITY, 74]); print(out.shape, os.path.getsize(p) // 1024, 'KB')

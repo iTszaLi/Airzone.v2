@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin, MorphSVGPlugin, Mot
 const root = document.documentElement, $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)], $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, mouse = matchMedia('(hover: hover) and (pointer: fine)').matches, wide = matchMedia('(min-width: 901px)').matches;
 const T = (en: string, a: string) => (root.lang === 'ar' ? a : en);
-gsap.defaults({ ease: 'power4.out' });
+gsap.defaults({ ease: 'power4.out' }); gsap.config({ nullTargetWarn: false }); // most targets exist only on some pages
 
 // Opening screen: parts after the logo reveal, or as soon as the visitor scrolls, taps or presses a key
 if (root.classList.contains('booting')) {
