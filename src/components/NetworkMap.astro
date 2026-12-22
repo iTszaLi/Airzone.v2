@@ -18,13 +18,14 @@ const wait = [0, 3.4, 1.7, 5.1, 2.5, 4.2, .9];
     <svg class="net-svg" viewBox="420 120 1180 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <clipPath id="net-gulf">{Object.values(gulf).map(d => <path d={d} />)}</clipPath>
-        <linearGradient id="net-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f8cff" stop-opacity=".40" /><stop offset="1" stop-color="#0d4fc0" stop-opacity=".22" /></linearGradient>
-        <linearGradient id="net-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c3c94" /><stop offset="1" stop-color="#04102c" /></linearGradient>
+        <linearGradient id="net-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3da" stop-opacity=".16" /><stop offset="1" stop-color="#7a4a1c" stop-opacity=".10" /></linearGradient>
+        <linearGradient id="net-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6c3e" /><stop offset="1" stop-color="#3a2413" /></linearGradient>
         <linearGradient id="net-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050f26" /><stop offset="1" stop-color="#050f26" stop-opacity="0" /></linearGradient>
-        <radialGradient id="net-pool"><stop offset="0" stop-color="#2f8dff" stop-opacity=".5" /><stop offset="1" stop-color="#2f8dff" stop-opacity="0" /></radialGradient>
-        {routes.map(r => <linearGradient id={`net-line-${r.id}`} gradientUnits="userSpaceOnUse" x1={hx} y1={hy} x2={r.to[0]} y2={r.to[1] + .01}><stop offset="0" stop-color="#5fa8ff" stop-opacity=".12" /><stop offset=".45" stop-color="#8cc2ff" stop-opacity=".6" /><stop offset="1" stop-color="#e6f3ff" stop-opacity=".95" /></linearGradient>)}
+        <radialGradient id="net-pool"><stop offset="0" stop-color="#fff0c8" stop-opacity=".28" /><stop offset="1" stop-color="#fff0c8" stop-opacity="0" /></radialGradient>
+        {routes.map(r => <linearGradient id={`net-line-${r.id}`} gradientUnits="userSpaceOnUse" x1={hx} y1={hy} x2={r.to[0]} y2={r.to[1] + .01}><stop offset="0" stop-color="#fff" stop-opacity=".25" /><stop offset=".45" stop-color="#fff" stop-opacity=".8" /><stop offset="1" stop-color="#fff" /></linearGradient>)}
       </defs>
       <image href="/assets/map/relief.webp" x="100" y="60" width="1700" height="960" preserveAspectRatio="none" />
+      <rect class="net-dim" x="99" y="59" width="1702" height="962" />
       <rect x="99" y="59" width="1702" height="230" fill="url(#net-far)" />
       <path class="net-borders" d={map.borders} />
       <path class="net-coast" d={map.land} />
@@ -35,6 +36,7 @@ const wait = [0, 3.4, 1.7, 5.1, 2.5, 4.2, .9];
           {Object.entries(gulf).map(([k, d]) => <path class="net-land" data-gulf={k} d={d} />)}</g>
       </g>
       <g class="net-grounds">{routes.map(r => <path d={r.ground} data-to={r.id} pathLength="1" />)}</g>
+      <g class="net-cases">{routes.map(r => <path d={r.d} data-to={r.id} />)}</g>
       <g class="net-routes">{routes.map(r => <path class="net-route" d={r.d} data-to={r.id} stroke={`url(#net-line-${r.id})`} />)}</g>
       <g class="net-lights">{routes.map((r, i) => <g style={`--d:${wait[i]}s`} data-to={r.id}><ellipse class="net-land-ring" cx={r.to[0]} cy={r.to[1]} rx="13" ry="8" />{[[24, 'tail'], [13, 'mid'], [5, 'near'], [.6, 'core']].map(([l, c]) => <path class={`net-light ${c}`} d={r.d} pathLength="100" style={`--l:${l}`} />)}</g>)}</g>
       <g class="net-marks">{places.map(p => <g class:list={['net-mark', { hub: p.id === 'riyadh' }]} data-place={p.id} transform={`translate(${at[p.id].join(' ')})`}><g class="net-pop">{p.id === 'riyadh' && <ellipse class="net-wave" rx="15" ry="9.500" />}<ellipse class="net-ring" rx={p.id === 'riyadh' ? 9 : 5} ry={p.id === 'riyadh' ? 5.6 : 3.1} /><path class="net-stem" d={p.id === 'riyadh' ? 'M0 0V-22' : 'M0 0V-14'} /><circle cy={p.id === 'riyadh' ? -24 : -15} r={p.id === 'riyadh' ? 5.6 : 3.7} /></g></g>)}</g>

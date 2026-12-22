@@ -58,10 +58,10 @@ export function startNetwork(net: HTMLElement, calm: boolean) {
     .from(cam, { scale: .78, rotationX: -18, y: -20, transformPerspective: 1600, duration: 2.9, ease: 'power3.inOut', clearProps: 'transform' }, 0)
     .from('.net-slab', { y: 13, opacity: 0, duration: 1.3 }, 1.1)
     .from(pick('.net-mark').map(m => m.querySelector('.net-pop')), { scale: .4, opacity: 0, duration: .6, stagger: .09, clearProps: 'opacity,transform' }, 2.1)
-    .from(routes, { drawSVG: '0%', duration: 1.15, ease: 'power2.inOut', stagger: .13, clearProps: 'strokeDasharray,strokeDashoffset' }, 2.35).from('.net-grounds path', { opacity: 0, duration: .8, stagger: .13 }, 2.6)
+    .from(routes, { drawSVG: '0%', duration: 1.15, ease: 'power2.inOut', stagger: .13, clearProps: 'strokeDasharray,strokeDashoffset' }, 2.35).from('.net-grounds path, .net-cases path', { opacity: 0, duration: .8, stagger: .13 }, 2.6)
     .from(pick('.net-leads '), { opacity: 0, duration: .4, stagger: .07, clearProps: 'opacity' }, 3).from(pick('.net-labels '), { opacity: 0, duration: .5, stagger: .07, clearProps: 'opacity' }, 3);
   // Starts as the opening screen parts, or at once when there is none
-  if (document.documentElement.classList.contains('boot')) { document.addEventListener('airzone:enter', () => tl.play(), { once: true }); setTimeout(() => tl.play(), 4200); } else tl.play();
+  if (document.documentElement.classList.contains('boot')) { document.addEventListener('airzone:enter', () => tl.play(), { once: true }); setTimeout(() => tl.play(), 6800); } else tl.play();
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) { const mx = gsap.quickTo(cam, 'x', { duration: 1.4, ease: 'power3' }), my = gsap.quickTo(cam, 'y', { duration: 1.4, ease: 'power3' }); net.closest('.hero')!.addEventListener('pointermove', e => { if (!net.classList.contains('live') || net.classList.contains('has-focus')) return; const p = e as PointerEvent; mx((p.clientX / innerWidth - .5) * -14); my((p.clientY / innerHeight - .5) * -9); }); }
   new IntersectionObserver(e => net.classList.toggle('away', !e[0].isIntersecting)).observe(net);
   return { active: (on: boolean) => { if (!on) { close(); hide(); if (tl.progress() < 1) tl.timeScale(6); } net.classList.toggle('off', !on); } };

@@ -1,6 +1,5 @@
 ---
 import { pair, to, twin, type Lang } from '../i18n';
-import { logistics } from '../data/contacts';
 import { getLogistics } from '../data/logistics';
 import { getTravel } from '../data/travel';
 import Photo from './Photo.astro';
@@ -25,7 +24,6 @@ const menus = [
     <li><a href={L('/contact')} aria-current={cur('/contact')}>{T('Contact', 'تواصل')}</a></li>
   </ul></nav>
   <div class="head-end">
-    <a class="head-call" href={logistics.phone.href}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 3.500h3l1.500 4.500-2.200 1.600a12 12 0 0 0 5.600 5.600L16 13l4.500 1.500v3a3 3 0 0 1-3.300 3A15.500 15.500 0 0 1 3.500 6.800a3 3 0 0 1 3-3.300Z" /></svg><span><small>{T('Call logistics', 'اتصل باللوجستية')}</small><bdi dir="ltr">{logistics.phone.label}</bdi></span></a>
     <a class="head-lang" href={other} hreflang={lang === 'ar' ? 'en' : 'ar'} lang={lang === 'ar' ? 'en' : 'ar'}>{lang === 'ar' ? 'English' : 'العربية'}</a>
     <a class="btn btn-white head-cta" href={L('/logistics#note')}>{T('Get a quote', 'اطلب عرض سعر')}</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label={T('Open menu', 'افتح القائمة')}><i></i><i></i><i></i></button>

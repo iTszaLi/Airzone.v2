@@ -22,7 +22,7 @@ const { title, description, world, lang } = Astro.props, T = pair(lang), other =
     <link rel="alternate" hreflang={lang} href={new URL(self, Astro.site)} /><link rel="alternate" hreflang={lang === 'ar' ? 'en' : 'ar'} href={new URL(other, Astro.site)} />
     <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:image" content="/assets/brand/social-share-v2.png" />
     <script is:inline>
-      // Branded opening once per visit, page wipe between pages. Both clear themselves if scripts fail.
+      // Branded opening on first load and refresh, page wipe between pages. Both clear themselves if scripts fail.
       (function (d) { var s = {}; try { s = sessionStorage } catch (e) {} if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; if (s.azWipe) { d.classList.add('wipe-in'); try { s.removeItem('azWipe') } catch (e) {} } else { var n = (performance.getEntriesByType('navigation')[0] || {}).type; if (n !== 'back_forward') d.classList.add('boot', 'booting') } })(document.documentElement);
     </script>
     <link rel="icon" type="image/png" href="/assets/brand/favicon-v2-96.png" /><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon-v2.png" />

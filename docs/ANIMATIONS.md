@@ -7,7 +7,7 @@
 | 3 | Video background | Home, travel scene (company's own aeroplane video) |
 | 4 | Animated gradient | Contact sections |
 | 5 | Blur to focus | Introductory text |
-| 6, 7 | Logo marquee, two rows | Home: one row per company, each under its own logo and heading |
+| 6, 7 | Logo marquee, two rows | Home: one row per company, each under its own logo and heading. No logos inside the rows (owner's request) |
 | 8 | Logo reveal | Opening screen |
 | 9 | Count-up | Home, four figures |
 | 10 | Network map | Home hero (cargo side): tilted Gulf map, eight places, comets along each route. Route map on Logistics |

@@ -15,8 +15,8 @@ gsap.defaults({ ease: 'power4.out' });
 if (root.classList.contains('booting')) {
   const evs = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const; let done = false;
   const enter = () => { if (done) return; done = true; evs.forEach(e => removeEventListener(e, enter)); root.classList.add('boot-open'); document.dispatchEvent(new Event('airzone:enter')); setTimeout(() => root.classList.remove('booting', 'boot-open'), 1300); };
-  evs.forEach(e => addEventListener(e, enter, { passive: true })); setTimeout(enter, Math.max(0, 2500 - performance.now()));
-  if (!calm) gsap.from('.hero h1 button, .hero .says', { y: 60, autoAlpha: 0, duration: 1.2, stagger: .12, delay: Math.max(0, 2.75 - performance.now() / 1000), clearProps: 'transform,opacity,visibility' });
+  evs.forEach(e => addEventListener(e, enter, { passive: true })); setTimeout(enter, Math.max(0, 4900 - performance.now()));
+  if (!calm) gsap.from('.hero h1 button, .hero .says', { y: 60, autoAlpha: 0, duration: 1.2, stagger: .12, delay: Math.max(0, 5.15 - performance.now() / 1000), clearProps: 'transform,opacity,visibility' });
 }
 // Header turns solid, progress line, back to top
 const top = $('.top')!, run = $('.top-run')!, bar = $('.progress')!;
