@@ -1,0 +1,19 @@
+---
+interface Props { over?: boolean }
+const { over = false } = Astro.props;
+const here = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const links = [['/logistics', 'Logistics'], ['/travel', 'Travel'], ['/about', 'About the group'], ['/contact', 'Contact']];
+---
+<a class="skip" href="#main">Skip to content</a>
+<header class:list={['head', { over }]}>
+  <nav class="head-side" aria-label="Businesses">{links.slice(0, 2).map(([h, t]) => <a href={h} aria-current={here === h ? 'page' : undefined}>{t}</a>)}</nav>
+  <a class="head-logo" href="/" aria-label="Airzone Group, home"><img src="/assets/brand/airzone-group-logo-transparent-480.png" width="480" height="237" alt="Airzone Group" /></a>
+  <nav class="head-side end" aria-label="Company">{links.slice(2).map(([h, t]) => <a href={h} aria-current={here === h ? 'page' : undefined}>{t}</a>)}</nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<dialog id="menu" class="menu" aria-label="Menu">
+  <div class="menu-top"><img src="/assets/brand/airzone-group-logo-transparent-240.png" width="240" height="119" alt="" /><button type="button" data-close>Close</button></div>
+  <a class="menu-big log" href="/logistics">Logistics<span>Customs, freight, transport and storage</span></a>
+  <a class="menu-big trv" href="/travel">Travel<span>Flights, holidays and business trips</span></a>
+  <div class="menu-small"><a href="/">Home</a><a href="/about">About the group</a><a href="/contact">Contact</a></div>
+</dialog>

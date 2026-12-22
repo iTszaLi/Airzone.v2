@@ -1,0 +1,9 @@
+---
+import photos from '../data/photos.json';
+interface Props { name: string; sizes?: string; eager?: boolean; class?: string; alt?: string }
+const { name, sizes = '100vw', eager = false, class: cls, alt } = Astro.props;
+const p = (photos as Record<string, { w: number; h: number; alt: string }>)[name];
+const widths = name.endsWith('-cover') ? [640, 1024] : [800, 1400];
+const src = (w: number) => `/assets/photo/${name}-${w}.webp`;
+---
+<img class={cls} src={src(widths[1])} srcset={widths.map(w => `${src(w)} ${w}w`).join(', ')} sizes={sizes} width={p.w} height={p.h} alt={alt ?? p.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />

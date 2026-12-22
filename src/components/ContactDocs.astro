@@ -1,0 +1,27 @@
+---
+import { logistics as l, travel as t } from '../data/contacts';
+---
+<div class="docs">
+  <article class="doc doc-log">
+    <img src="/assets/brand/airzone-logistics-logo-640.webp" width="640" height="164" alt="Airzone Logistics Services Est" loading="lazy" />
+    <p>Quotes, customs, freight, transport and storage.</p>
+    <dl>
+      <div><dt>Call</dt><dd><a href={l.phone.href}>{l.phone.label}</a><a href={l.phone2.href}>{l.phone2.label}</a></dd></div>
+      <div><dt>WhatsApp</dt><dd><a href={l.hello} target="_blank" rel="noopener">{l.whatsappLabel}</a></dd></div>
+      <div><dt>Email</dt><dd><a href={`mailto:${l.email}`}>{l.email}</a></dd></div>
+      <div><dt>Warehousing</dt><dd>Riyadh, Dammam, Jeddah, Jubail</dd></div>
+    </dl>
+    <a class="btn" href="/logistics#note">Request a logistics quote</a>
+  </article>
+  <article class="doc doc-trv">
+    <img src="/assets/brand/airzone-travel-logo-640.webp" width="640" height="536" alt="Airzone Travel and Tourism" loading="lazy" />
+    <p>Holidays, flights, hotels, Umrah and business trips.</p>
+    <dl>
+      <div><dt>Call</dt><dd><a href={t.phone.href}>{t.phone.label}</a></dd></div>
+      <div><dt>WhatsApp</dt><dd><a href={t.hello} target="_blank" rel="noopener">{t.whatsappLabel}</a></dd></div>
+      <div><dt>Email</dt><dd><a href={`mailto:${t.email}`}>{t.email}</a></dd></div>
+      <div><dt>Office</dt><dd><a href={t.map} target="_blank" rel="noopener">{t.address}</a></dd></div>
+    </dl>
+    <a class="btn" href="/travel#pass">Request a trip plan</a>
+  </article>
+</div>

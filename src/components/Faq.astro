@@ -1,0 +1,5 @@
+---
+interface Props { items: [string, string][]; title: string }
+const { items, title } = Astro.props;
+---
+<section class="faq wrap"><h2 class="h2">{title}</h2><div>{items.map(([q, a]) => <details name="faq"><summary>{q}</summary><p>{a}</p></details>)}</div></section>

@@ -1,0 +1,29 @@
+---
+import '@fontsource-variable/mona-sans/wdth.css';
+import '../styles/global.css';
+import font from '@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Dock from '../components/Dock.astro';
+interface Props { title: string; description: string; world?: 'logistics' | 'travel'; over?: boolean }
+const { title, description, world, over } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title><meta name="description" content={description} />
+    {/* Design proposal: kept out of search so it does not compete with the current site. Remove before launch. */}
+    <meta name="robots" content="noindex" />
+    <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:image" content="/assets/brand/social-share-v2.png" />
+    <link rel="icon" type="image/png" href="/assets/brand/favicon-v2-96.png" /><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon-v2.png" />
+    <link rel="preload" as="font" type="font/woff2" href={font} crossorigin />
+  </head>
+  <body class={world ?? 'group'}>
+    <Header over={over} />
+    <main id="main"><slot /></main>
+    <Footer />
+    <Dock world={world} />
+    <script>import '../scripts/site.ts';</script>
+  </body>
+</html>

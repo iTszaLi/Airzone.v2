@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import ContactDocs from '../components/ContactDocs.astro';
+const needs = [
+  ['log', 'Clear customs', 'Import, export and temporary admission', '/logistics#customs-clearance', 'customs-clearance-cover'],
+  ['log', 'Truck a load across the Gulf', 'Road freight in Saudi Arabia and five neighbouring countries', '/logistics#gcc', 'semi-truck-open-road'],
+  ['log', 'Ship by air or sea', 'Freight with documents and delivery', '/logistics#freight', 'container-ship'],
+  ['log', 'Store goods', 'Warehousing in four Saudi cities', '/logistics#warehousing', 'warehousing-cover'],
+  ['trv', 'Take the family away', 'Holiday packages planned around you', '/travel#ideas', 'maldives-island-villas'],
+  ['trv', 'Send staff on business', 'Corporate flights, hotels and changes', '/travel#services', 'airport-hall'],
+  ['trv', 'Arrange Umrah travel', 'For individuals, families and groups', '/travel#services', 'airliner-wing'],
+];
+---
+<Base title="Airzone Group | Logistics and travel in Saudi Arabia" description="Airzone Group is two businesses in Saudi Arabia: Airzone Logistics for customs, freight, transport and storage, and Airzone Travel & Tourism for holidays and business trips." over>
+  <section class="split" data-split>
+    <h1 class="sr">Airzone Group: logistics and travel in Saudi Arabia</h1>
+    <div class="split-log" data-side="log">
+      <img class="split-truck" src="/assets/photo/truck-hero.webp" width="1224" height="992" alt="Airzone Logistics truck on a desert highway" fetchpriority="high" />
+      <div class="split-copy">
+        <h2>We move<br />cargo.</h2>
+        <p>Customs clearance, freight, road transport and storage for businesses in Saudi Arabia and the GCC.</p>
+        <a class="btn btn-log" href="/logistics">Go to Airzone Logistics</a>
+      </div>
+    </div>
+    <i class="arc arc-1"></i><i class="arc arc-2"></i><i class="arc arc-3"></i>
+    <div class="split-trv" data-side="trv">
+      <img class="split-plane" src="/assets/photo/plane-hero.webp" width="1672" height="941" alt="Airliner above a small tropical island, seen from the air" />
+      <div class="split-copy">
+        <h2>We plan<br />journeys.</h2>
+        <p>Holidays, flights, hotels, Umrah and business trips, arranged from our office in Riyadh.</p>
+        <a class="btn btn-trv" href="/travel">Go to Airzone Travel</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="needs wrap" aria-labelledby="needs-t">
+    <h2 class="h2" id="needs-t">What do you need to do?</h2>
+    <div class="needs-grid" data-needs>
+      <ul>{needs.map(([w, t, s, h, p], i) => <li><a class={w} href={h} data-photo={i}><b>{t}</b><span>{s}</span></a></li>)}</ul>
+      <div class="needs-view" aria-hidden="true">{needs.map(([, , , , p], i) => <div class:list={[{ on: i === 0 }]}><Photo name={p} sizes="40vw" alt="" /></div>)}</div>
+    </div>
+  </section>
+
+  <section class="city">
+    <Photo name="riyadh-skyline" />
+    <div class="city-copy">
+      <h2>Clear communication and realistic commitments.</h2>
+      <p>Two businesses, one standard. We learn what you need, coordinate the details carefully, and confirm the scope and price in writing before work starts.</p>
+      <a class="link" href="/about">About Airzone Group</a>
+    </div>
+  </section>
+
+  <section class="wrap talk"><h2 class="h2">Go straight to the right team</h2><ContactDocs /></section>
+</Base>

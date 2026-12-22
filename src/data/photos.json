@@ -1,0 +1,246 @@
+{
+ "customs-clearance-cover": {
+  "w": 1024,
+  "h": 572,
+  "alt": "Airzone Logistics customs-clearance inspection at a shipping container terminal",
+  "credit": "Airzone Logistics Services Est",
+  "license": "Supplied by Airzone Logistics"
+ },
+ "warehousing-cover": {
+  "w": 1024,
+  "h": 572,
+  "alt": "Modern logistics warehouse with pallet racks, stored cargo and forklifts",
+  "credit": "Airzone Logistics Services Est",
+  "license": "Supplied by Airzone Logistics"
+ },
+ "semi-truck-open-road": {
+  "w": 1920,
+  "h": 1280,
+  "alt": "Semi-trailer truck travelling on a highway through dry scrubland",
+  "credit": "Tom Jackson",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "source": "https://unsplash.com/photos/Rhwj3cPwc6o"
+ },
+ "multi-axle-flatbed-trailer": {
+  "w": 1920,
+  "h": 1280,
+  "alt": "Multi-axle flatbed semi-trailer inside an industrial hall",
+  "credit": "Forest Plum",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "source": "https://unsplash.com/photos/mFgpVNt62Kg"
+ },
+ "box-van-local-delivery": {
+  "w": 1920,
+  "h": 1280,
+  "alt": "White box van driving on a city road",
+  "credit": "JavyGo",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "source": "https://unsplash.com/photos/ZdySMOIicMo"
+ },
+ "port-cranes": {
+  "w": 2048,
+  "h": 1365,
+  "alt": "Ship-to-shore cranes standing over a container terminal",
+  "credit": "Robinson Niñal / Presidential Photojournalists Division (PPD)",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Ship-to-shore_cranes_at_the_Davao_International_Container_Terminal.jpg"
+ },
+ "container-ship": {
+  "w": 1920,
+  "h": 1280,
+  "alt": "A loaded container ship moored at a port quay",
+  "credit": "Martin Dörsch",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Container_ship_in_Koper_2013.jpg"
+ },
+ "riyadh-skyline": {
+  "w": 1920,
+  "h": 1080,
+  "alt": "The Riyadh skyline at dusk",
+  "credit": "B.alotaby",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Riyadh_Skyline.jpg"
+ },
+ "maldives-atolls": {
+  "w": 1920,
+  "h": 1440,
+  "alt": "Aerial view of coral atolls and turquoise lagoons in the Maldives",
+  "credit": "Frédéric Ducarme",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Baa_atoll_islands.JPG"
+ },
+ "maldives-island-villas": {
+  "w": 1920,
+  "h": 1078,
+  "alt": "Aerial view of a Maldives island with overwater villas",
+  "credit": "dronepicr",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Malediven_Atoll_Luftbild_(28800485916).jpg"
+ },
+ "santorini-oia": {
+  "w": 1920,
+  "h": 1275,
+  "alt": "Whitewashed houses and windmills of Oia, Santorini, at sunset",
+  "credit": "LBM1948",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Santorini,_Oia_29.jpg"
+ },
+ "dubai-skyline": {
+  "w": 1920,
+  "h": 1440,
+  "alt": "The Dubai skyline and Burj Khalifa at dusk across the water",
+  "credit": "Sergei Gussev",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_Night_View_01.jpg"
+ },
+ "paris-seine": {
+  "w": 1920,
+  "h": 1230,
+  "alt": "The Eiffel Tower and Pont Alexandre III over the Seine at night",
+  "credit": "Getfunky Paris",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg"
+ },
+ "bali-terraces": {
+  "w": 1920,
+  "h": 1280,
+  "alt": "Rice terraces and palm trees in Bali",
+  "credit": "Vyacheslav Argenberg",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Rice_terraces,_Bali.jpg"
+ },
+ "tokyo-night": {
+  "w": 1920,
+  "h": 1080,
+  "alt": "Tokyo skyline at night with Tokyo Tower",
+  "credit": "David Kernan",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg"
+ },
+ "cappadocia": {
+  "w": 1920,
+  "h": 1440,
+  "alt": "Hot-air balloons over the rock formations of Cappadocia, Türkiye",
+  "credit": "Netha Hussain",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Cappadocia_from_hot_air_balloon_64.jpg"
+ },
+ "abu-dhabi-mosque": {
+  "w": 1920,
+  "h": 1080,
+  "alt": "Sheikh Zayed Grand Mosque in Abu Dhabi silhouetted at sunset",
+  "credit": "PotatoWitch",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Sheikh_Zayed_Mosque_Silhouette.jpg"
+ },
+ "family-beach": {
+  "w": 1920,
+  "h": 1280,
+  "alt": "A calm tropical beach framed by palm trees",
+  "credit": "U.S. Government (public domain)",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:USVI_IMG_5166_-_Tropical_foliage_frames_a_serene_beach_and_turquoise_water_with_palm_trees_swaying_gently_in_the_breeze.jpg"
+ },
+ "luxury-pool": {
+  "w": 1920,
+  "h": 1280,
+  "alt": "A resort infinity pool and palm trees at sunset",
+  "credit": "Recal Media recalmedia",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Negombo_Beach_resort_pool_(Unsplash).jpg"
+ },
+ "sports-stadium": {
+  "w": 1920,
+  "h": 782,
+  "alt": "A floodlit football stadium during an evening match",
+  "credit": "Krzysztof Popławski",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Mecz_pi%C5%82karski_Wis%C5%82a_Krak%C3%B3w_-_Zag%C5%82%C4%99bie_Sosnwoiec,_28_pa%C5%BAdziernika_2022,_Po%C5%BCegnanie_Stadionu_Ludowego,_KP.jpg"
+ },
+ "medical-planning": {
+  "w": 1920,
+  "h": 1280,
+  "alt": "A stethoscope beside a laptop computer",
+  "credit": "Daniel Sone (photographer)",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Stethoscope_and_Laptop_Computer_-_Nci-vol-9713-300.jpg"
+ },
+ "adventure-ridge": {
+  "w": 1920,
+  "h": 1282,
+  "alt": "Hikers on a mountain ridge at sunrise",
+  "credit": "Jakub Hałun",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Babia_G%C3%B3ra_po_wschodzie_s%C5%82o%C5%84ca,_20210620_0451_7539.jpg"
+ },
+ "airliner-wing": {
+  "w": 1920,
+  "h": 1275,
+  "alt": "An airliner wing above sunlit clouds",
+  "credit": "U.S. Department of Agriculture",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:A_wing_tip_of_an_airplane_(40118125441).jpg"
+ },
+ "airport-hall": {
+  "w": 1920,
+  "h": 1282,
+  "alt": "A bright, quiet airport departure hall",
+  "credit": "kallerna",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Helsinki_airport_departure_hall_2.jpg"
+ },
+ "container-yard": {
+  "w": 1920,
+  "h": 1440,
+  "alt": "Stacked shipping containers at a port container terminal",
+  "credit": "Pierre Marshall",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Zhangjiagang_win_hanverky_container_terminal_port_2024-04.jpg"
+ },
+ "jeddah-port": {
+  "w": 1920,
+  "h": 1442,
+  "alt": "Container cranes at Jeddah Islamic Port across the Red Sea",
+  "credit": "Meshari Alawfi",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Jeddah_Islamic_Port.jpg"
+ },
+ "exhibition-stand": {
+  "w": 1920,
+  "h": 1081,
+  "alt": "An exhibition stand with display counters and seating in a trade-show hall",
+  "credit": "Matti Blume",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:EBACE_2019,_Le_Grand-Saconnex_(EB190646).jpg"
+ },
+ "air-cargo-loader": {
+  "w": 1920,
+  "h": 1440,
+  "alt": "An air cargo container being loaded into an aircraft hold",
+  "credit": "Jamesshliu",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Aircraft_cargo_(ULD)_loader_in_operaton.jpg"
+ }
+}
