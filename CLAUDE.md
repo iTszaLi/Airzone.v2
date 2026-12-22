@@ -38,6 +38,6 @@ Astro 7 (static), plain CSS, TypeScript, GSAP (ScrollTrigger, SplitText, DrawSVG
 
 - Remove `noindex` in `src/layouts/Base.astro`.
 - Add privacy and terms pages (a Saudi lawyer must approve them) and Arabic pages with right-to-left layout.
-- Keep `/credits`: several photo licences require it. Earth images: NASA, via the MIT-licensed three-globe package.
+- Keep `/credits`: several photo licences require it. Earth images: NASA Earth Observatory (Blue Marble tiles by FreeTiler.com; night lights and clouds from NASA Visible Earth). `region.webp` is a sharper map of 14 to 82 E, 0 to 46 N used for the cargo close-up.
 - Test on a real iPhone and Android phone and in Safari.
 - `npm audit` reports moderate advisories in Astro's build tools (css-what). They are not in the published site.

@@ -4,14 +4,14 @@ type Mode = 'log' | 'trv';
 type City = [name: string, lat: number, lng: number, side?: string];
 const RUH: City = ['Riyadh', 24.7, 46.7];
 const routes: Record<Mode, City[]> = {
-  log: [['Jeddah', 21.5, 39.2], ['Jubail', 27, 49.66, 'up'], ['Kuwait', 29.37, 47.98], ['Bahrain', 26.1, 50.55], ['Qatar', 25.2, 51.45, 'down'], ['UAE', 24.4, 54.6], ['Oman', 23.5, 58.3]],
-  trv: [['Maldives', 3.2, 73.2], ['Istanbul', 41, 28.97], ['Santorini', 36.4, 25.4], ['Paris', 48.85, 2.35], ['Bali', -8.4, 115.2], ['Tokyo', 35.7, 139.7]],
+  log: [['Jeddah', 21.5, 39.2], ['Jubail', 27, 49.66, 'up'], ['Kuwait', 29.37, 47.98], ['Bahrain', 26.1, 50.55, 'mid'], ['Qatar', 25.2, 51.45, 'down'], ['UAE', 24.4, 54.6], ['Oman', 23.5, 58.3]],
+  trv: [['Maldives', 3.2, 73.2], ['Istanbul', 41, 28.97, 'up'], ['Santorini', 36.4, 25.4], ['Paris', 48.85, 2.35], ['Bali', -8.4, 115.2], ['Tokyo', 35.7, 139.7]],
 };
 const views: Record<Mode, { lat: number; lng: number; fov: number; dist: number }> = {
   log: { lat: 15, lng: 47, fov: 17.5, dist: 3.4 },
   trv: { lat: 15, lng: 68, fov: 41, dist: 3.4 },
 };
-const tint: Record<Mode, T.Color> = { log: new T.Color('#4fb4ff'), trv: new T.Color('#ff8a4a') };
+const tint: Record<Mode, T.Color> = { log: new T.Color('#1487ff'), trv: new T.Color('#ff7a35') };
 const vec = (lat: number, lng: number, r = 1) => {
   const p = T.MathUtils.degToRad(90 - lat), t = T.MathUtils.degToRad(lng + 180);
   return new T.Vector3(-r * Math.sin(p) * Math.cos(t), r * Math.cos(p), r * Math.sin(p) * Math.sin(t));
@@ -19,30 +19,54 @@ const vec = (lat: number, lng: number, r = 1) => {
 
 export function startGlobe(host: HTMLElement, labels: HTMLElement, calm: boolean) {
   const gl = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  gl.setPixelRatio(Math.min(devicePixelRatio, 1.75)); host.append(gl.domElement);
+  gl.setPixelRatio(Math.min(devicePixelRatio, 2)); host.append(gl.domElement);
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .1, 60);
-  const load = new T.TextureLoader(), tex = (u: string) => { const t = load.load(u, () => { host.dataset.ready = '1'; dirty = true; }); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; };
   let dirty = true;
+  const base = host.dataset.tex ?? '/assets/globe/', aniso = gl.capabilities.getMaxAnisotropy();
+  const blank = new T.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); blank.needsUpdate = true;
+  const fades: { u: { value: number } }[] = [];
+  /** Loads a map into a uniform; `fade` eases the finer maps in once they arrive. */
+  const map = (name: string, color: boolean, slot: { value: T.Texture }, fade?: { value: number }) => new T.TextureLoader().load(base + name, x => { x.colorSpace = color ? T.SRGBColorSpace : T.NoColorSpace; x.anisotropy = aniso; if (!name.startsWith('region')) x.wrapS = T.RepeatWrapping; slot.value = x; if (fade) fades.push({ u: fade }); if (name === 'day.webp') host.dataset.ready = '1'; dirty = true; });
+  const U = { day: { value: blank as T.Texture }, night: { value: blank as T.Texture }, fine: { value: blank as T.Texture }, fineNight: { value: blank as T.Texture }, cloud: { value: blank as T.Texture }, hasFine: { value: 0 }, hasFineNight: { value: 0 }, hasCloud: { value: 0 }, spin: { value: 0 }, haze: { value: .3 }, sun: { value: new T.Vector3(1, .3, 0) }, eye: { value: new T.Vector3() } };
+  map('day.webp', true, U.day); map('night.webp', false, U.night);
+  setTimeout(() => { map('region.webp', true, U.fine, U.hasFine); map('region-night.webp', false, U.fineNight, U.hasFineNight); map('clouds.webp', false, U.cloud, U.hasCloud); }, 60);
 
+  // Satellite Earth: sunlit side, city lights on the dark side, cloud shadows, sun glint on water, blue air at the edge.
+  // `fine` is a sharper map of the Middle East: 14 to 82 E, 0 to 46 N.
   const earth = new T.ShaderMaterial({
-    uniforms: { night: { value: tex(host.dataset.night!) }, day: { value: tex(host.dataset.day!) }, sun: { value: new T.Vector3(1, .3, 0) }, eye: { value: new T.Vector3() } },
+    uniforms: U,
     vertexShader: 'varying vec2 u;varying vec3 n;void main(){u=uv;n=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: `uniform sampler2D night,day;uniform vec3 sun,eye;varying vec2 u;varying vec3 n;
-      void main(){vec3 N=normalize(n);float d=dot(N,normalize(sun));vec3 D=texture2D(day,u).rgb,L=texture2D(night,u).rgb;
-      float land=smoothstep(.0,.16,D.r-D.b*.55);
-      vec3 dark=mix(vec3(.006,.03,.085),vec3(.022,.058,.125),land)+D*vec3(.026,.058,.12);
-      float glow=max(0.,max(L.r,L.g)-.045);
-      vec3 c=dark+vec3(1.,.62,.26)*glow*7.5;
-      c=mix(c,D*1.15+vec3(.0,.02,.05),smoothstep(-.05,.55,d)*.9);
-      float f=pow(1.-max(dot(N,normalize(eye-N)),0.),3.2);c+=vec3(.12,.45,1.)*f*(.75+.5*smoothstep(-.4,.6,d));
+    fragmentShader: `uniform sampler2D day,night,fine,fineNight,cloud;uniform float hasFine,hasFineNight,hasCloud,spin,haze;uniform vec3 sun,eye;varying vec2 u;varying vec3 n;
+      void main(){vec3 N=normalize(n),S=normalize(sun),V=normalize(eye-N);
+      vec2 r=vec2((u.x*360.-194.)/68.,(u.y*180.-90.)/46.);vec2 e=smoothstep(vec2(0.),vec2(.08),r)*smoothstep(vec2(0.),vec2(.08),1.-r);float k=e.x*e.y;
+      vec3 A=texture2D(day,u).rgb;float L=texture2D(night,u).r;
+      if(k>0.){vec2 q=clamp(r,0.,1.);A=mix(A,texture2D(fine,q).rgb,k*hasFine);L=mix(L,texture2D(fineNight,q).r,k*hasFineNight);}
+      float water=max(smoothstep(.002,.02,A.b-A.r),1.-smoothstep(.004,.014,A.r+A.g));
+      float g=dot(A,vec3(.3,.59,.11));A=mix(vec3(g),A,1.12);
+      float ndl=dot(N,S),lit=smoothstep(-.10,.30,ndl);
+      float shade=1.-texture2D(cloud,u+vec2(spin-.0022,.0014)).r*.5*hasCloud*haze;
+      A+=vec3(.004,.030,.085)*water;
+      vec3 c=A*(1.62*pow(max(ndl,0.),.72)*shade+.03)*lit;
+      c+=vec3(1.,.42,.16)*.05*exp(-pow((ndl-.04)*12.,2.))*(1.-water*.7);
+      vec3 H=normalize(S+V);c+=vec3(1.,.93,.80)*water*(pow(max(dot(N,H),0.),160.)*.30+pow(max(dot(N,H),0.),22.)*.045)*lit;
+      vec3 dark=A*vec3(.045,.07,.13)+vec3(.0015,.005,.013);
+      float li=pow(L,1.35);c+=(1.-lit)*(dark+mix(vec3(1.,.55,.20),vec3(1.,.86,.62),L)*li*2.3);
+      float f=pow(1.-max(dot(N,V),0.),3.);c=mix(c,vec3(.20,.48,1.)*(.10+.95*smoothstep(-.25,.7,ndl)),f*.72);
+      c=c/(1.+max(c-.72,0.)*.55);
       gl_FragColor=vec4(c,1.);
       #include <colorspace_fragment>
       }`,
   });
-  scene.add(new T.Mesh(new T.SphereGeometry(1, 96, 96), earth));
-  const air = new T.ShaderMaterial({ side: T.BackSide, transparent: true, depthWrite: false, uniforms: { eye: { value: new T.Vector3() } },
+  scene.add(new T.Mesh(new T.SphereGeometry(1, 128, 96), earth));
+  const sky = new T.Mesh(new T.SphereGeometry(1.007, 128, 96), new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: U,
+    vertexShader: 'varying vec2 u;varying vec3 n;void main(){u=uv;n=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: `uniform sampler2D cloud;uniform float hasCloud,spin,haze;uniform vec3 sun,eye;varying vec2 u;varying vec3 n;void main(){vec3 N=normalize(n);float c=texture2D(cloud,u+vec2(spin,0.)).r,d=dot(N,normalize(sun)),lit=smoothstep(-.12,.35,d);c=smoothstep(.10,.95,c);gl_FragColor=vec4(mix(vec3(.04,.06,.11),mix(vec3(1.,.72,.52),vec3(1.),smoothstep(.05,.4,d)),lit),c*hasCloud*haze*(.25+.75*lit));
+      #include <colorspace_fragment>
+      }` }));
+  scene.add(sky);
+  const air = new T.ShaderMaterial({ side: T.BackSide, transparent: true, depthWrite: false, uniforms: { eye: U.eye, sun: U.sun },
     vertexShader: 'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: `uniform vec3 eye;varying vec3 p;void main(){vec3 r=normalize(p-eye);float b=length(cross(eye,r));float a=smoothstep(1.17,.985,b);gl_FragColor=vec4(.18,.52,1.,pow(a,2.8)*.9);}` });
+    fragmentShader: `uniform vec3 eye,sun;varying vec3 p;void main(){vec3 r=normalize(p-eye);float b=length(cross(eye,r));vec3 q=normalize(eye-r*dot(eye,r));float a=smoothstep(1.17,.985,b),d=.30+.85*smoothstep(-.45,.55,dot(q,normalize(sun)));gl_FragColor=vec4(.25,.56,1.,pow(a,3.2)*d);}` });
   scene.add(new T.Mesh(new T.SphereGeometry(1.17, 64, 64), air));
 
   // Stars
@@ -67,19 +91,19 @@ export function startGlobe(host: HTMLElement, labels: HTMLElement, calm: boolean
 
   // Routes
   const sets = {} as Record<Mode, { group: T.Group; mats: T.ShaderMaterial[]; pins: { el: HTMLElement; at: T.Vector3 }[]; dots: T.SpriteMaterial }>;
-  const cv = document.createElement('canvas'); cv.width = cv.height = 64; const cx = cv.getContext('2d')!, gr = cx.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, '#fff'); gr.addColorStop(.22, '#fff'); gr.addColorStop(.3, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64); const dot = new T.CanvasTexture(cv);
+  const cv = document.createElement('canvas'); cv.width = cv.height = 64; const cx = cv.getContext('2d')!, gr = cx.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, '#fff'); gr.addColorStop(.3, '#fff'); gr.addColorStop(.36, 'rgba(255,255,255,.4)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64); const dot = new T.CanvasTexture(cv);
   (['log', 'trv'] as Mode[]).forEach(m => {
     const group = new T.Group(), mats: T.ShaderMaterial[] = [], pins: { el: HTMLElement; at: T.Vector3 }[] = [], small = m === 'log';
-    const dots = new T.SpriteMaterial({ map: dot, color: tint[m], transparent: true, depthWrite: false, blending: T.AdditiveBlending });
+    const dots = new T.SpriteMaterial({ map: dot, color: tint[m], transparent: true, depthWrite: false });
     const pin = (c: City) => { const at = vec(c[1], c[2], 1.004), s = new T.Sprite(dots); s.position.copy(at); s.scale.setScalar(small ? .035 : .06); group.add(s); const el = document.createElement('span'); el.textContent = c[0]; el.className = `pin ${m}${c === RUH ? ' home' : ''} ${c[3] ?? ''}`; labels.append(el); pins.push({ el, at }); return at; };
     const from = pin(RUH);
     routes[m].forEach((c, i) => {
       const to = pin(c), len = from.distanceTo(to), up = 1 + len * (small ? .3 : .34);
       const q = new T.CubicBezierCurve3(from, from.clone().lerp(to, .25).normalize().multiplyScalar(up), from.clone().lerp(to, .75).normalize().multiplyScalar(up), to);
-      const mat = new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: { c: { value: tint[m] }, time: { value: i * .37 }, op: { value: small ? 1 : 0 } },
+      const mat = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { c: { value: tint[m] }, time: { value: i * .37 }, op: { value: small ? 1 : 0 } },
         vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-        fragmentShader: 'uniform vec3 c;uniform float time,op;varying vec2 u;void main(){float h=fract(time*.32),d=h-u.x;d=d<0.?d+1.:d;float t=exp(-d*7.);gl_FragColor=vec4(c*(.42+t*1.5)+t*t*.9,op*(.5+t*.5));}' });
-      mats.push(mat); group.add(new T.Mesh(new T.TubeGeometry(q, 48, small ? .0024 : .0048, 6), mat));
+        fragmentShader: 'uniform vec3 c;uniform float time,op;varying vec2 u;void main(){float h=fract(time*.32),d=h-u.x;d=d<0.?d+1.:d;float t=exp(-d*7.);gl_FragColor=vec4(mix(c,vec3(1.),t*t),op*(.7+t*.3));\n#include <colorspace_fragment>\n}' });
+      mats.push(mat); group.add(new T.Mesh(new T.TubeGeometry(q, 48, small ? .0027 : .0052, 6), mat));
     });
     sets[m] = { group, mats, pins, dots }; scene.add(group);
   });
@@ -104,8 +128,10 @@ export function startGlobe(host: HTMLElement, labels: HTMLElement, calm: boolean
     // Wide screens hold the Earth on the right; narrow ones in the lower half
     cam.setViewOffset(W, H, wide ? -W * .22 : 0, wide ? -H * .06 * (1 - cur.mix) : -H * (.2 + .15 * (1 - cur.mix)), W, H);
     cam.updateProjectionMatrix(); cam.updateMatrixWorld();
-    earth.uniforms.eye.value.copy(cam.position); air.uniforms.eye.value.copy(cam.position);
-    v.set(1.5, .75, -.75).applyQuaternion(cam.quaternion); earth.uniforms.sun.value.copy(v);
+    U.eye.value.copy(cam.position); U.haze.value = .42 + .5 * cur.mix; if (!calm) U.spin.value = age * .00035;
+    fades.forEach(f => { f.u.value += (1 - f.u.value) * (calm ? 1 : 1 - Math.exp(-dt * 2.2)); });
+    // Sun to the right on wide screens, below on narrow ones, so the headline always sits over the night side
+    if (wide) v.set(1, .3 + .1 * cur.mix, .72 - .32 * cur.mix); else v.set(.55, -.75, .62); U.sun.value.copy(v.applyQuaternion(cam.quaternion));
     orbit.quaternion.copy(cam.quaternion); orbit.rotateZ(.34); orbit.rotateX(.3);
     ribbons.forEach(r => { r.uniforms.time.value = age; if (!calm) { const p = Math.min(1, Math.max(0, (age - r.userData.delay) / 1.8)); r.uniforms.grow.value = 1 - Math.pow(1 - p, 4); } r.uniforms.op.value = .12 + .88 * cur.mix; });
     (['log', 'trv'] as Mode[]).forEach(m => { const s = sets[m], o = m === 'trv' ? cur.mix : 1 - cur.mix; s.group.visible = o > .02; s.dots.opacity = o; s.mats.forEach(x => { x.uniforms.op.value = o; if (!calm) x.uniforms.time.value += dt; });

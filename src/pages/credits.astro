@@ -4,5 +4,5 @@ import photos from '../data/photos.json';
 ---
 <Base title="Photo credits | Airzone Group" description="Photographers and licences for the images on this website.">
   <section class="wrap creds"><h1 class="h1">Photo credits</h1><p class="lede">Most photos are illustrative and do not show Airzone vehicles, sites or staff. Images are cropped and resized.</p>
-  <ul>{Object.values(photos as Record<string, any>).map(p => <li><b>{p.alt}</b><span>{p.source ? <a href={p.source}>{p.credit}</a> : p.credit}, {p.licenseUrl ? <a href={p.licenseUrl}>{p.license}</a> : p.license}</span></li>)}<li><b>Earth by day and night</b><span>NASA, public domain</span></li></ul></section>
+  <ul>{Object.values(photos as Record<string, any>).map(p => <li><b>{p.alt}</b><span>{p.source ? <a href={p.source}>{p.credit}</a> : p.credit}, {p.licenseUrl ? <a href={p.licenseUrl}>{p.license}</a> : p.license}</span></li>)}<li><b>Earth by day and night</b><span>NASA Earth Observatory, map tiles by <a href="https://www.npmjs.com/package/@freetiler/nasa-bluemarble">FreeTiler.com</a></span></li></ul></section>
 </Base>
