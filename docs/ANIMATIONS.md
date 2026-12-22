@@ -1,0 +1,42 @@
+# Animations and where to see them
+
+| # | Animation | Where |
+| --- | --- | --- |
+| 1 | Text reveal | Every large heading, word by word |
+| 2 | Parallax | Photos on Travel, About, Logistics and the Riyadh scene |
+| 3 | Video background | Home, travel scene (company's own aeroplane video) |
+| 4 | Animated gradient | Contact sections |
+| 5 | Blur to focus | Introductory text |
+| 6, 7 | Logo marquee, two rows | Home, below the Earth. Uses the three Airzone logos and services, as no client logos are approved |
+| 8 | Logo reveal | Opening screen |
+| 9 | Count-up | Home, four figures |
+| 10 | Network map | Earth routes on Home, route map on Logistics |
+| 11 | Staggered reveal | Service tiles, contact cards, questions |
+| 12 | Sticky scroll | Home hero, truck and plane scenes |
+| 13 | Horizontal scroll | Home, "Where next?" (computer screens) |
+| 14, 35 | Mask and clip-path reveal | Travel trip photos, About photo |
+| 15 | Progress bar | Top of every page |
+| 16 | Scroll storytelling | Logistics, "From enquiry to delivery" |
+| 17 | Magnetic buttons | All buttons, with a mouse |
+| 18 | Custom cursor | Ring that follows the mouse |
+| 19 | Image zoom | Tiles, destinations, trips |
+| 20 | Drawn underline | Menu and footer links |
+| 21 | 3D tilt | Service tiles, contact and company cards |
+| 22 | Image follows cursor | Logistics service list |
+| 23, 25 | Wipe and fade | Between pages |
+| 24, 27 | Full-screen menu, morphing icon | Phone menu |
+| 26 | Preloader | First visit in a session |
+| 28 | 3D globe | Home hero |
+| 29 | 3D scroll | Vehicle stage, boarding pass, destination cards |
+| 30 | Particles | Home, Riyadh scene |
+| 31 | Line drawing | Logistics route map |
+| 32 | Liquid morph | Home: truck to ship to plane; shape behind the figures |
+| 33 | Kinetic type | Home, moving city names |
+| 34 | Route tracking | Truck on the Logistics route map (illustration, not live tracking) |
+| 36 | Accordion | Services and questions |
+| 37 | Carousel | About, company commitments. Add reviews only when real and approved |
+| 38 | Growing timeline | Logistics, "From enquiry to delivery" |
+| 39 | Floating elements | Home, labels on the truck and plane scenes |
+| 40 | Back to top | Every page, with progress ring |
+
+Motion blur: the marquees and city names smear sideways with scroll speed.

@@ -9,6 +9,7 @@ const all = groups.flatMap(g => g.services);
 ---
 <Base world="logistics" title="Airzone Logistics | Customs, freight, transport and storage" description="Customs clearance coordination, air and sea freight, GCC road transport and warehousing in Riyadh, Dammam, Jeddah and Jubail. Request a quote on WhatsApp or by email.">
   <section class="lhero">
+    <Photo name="port-cranes" eager class="lhero-img" alt="" />
     <div class="lhero-in wrap">
       <div class="lhero-copy">
         <h1>Tell us what’s moving.</h1>
@@ -41,37 +42,32 @@ const all = groups.flatMap(g => g.services);
     </div>
   </section>
 
-  <section class="yard" aria-labelledby="yard-t">
-    <div class="wrap yard-head"><h2 class="h2" id="yard-t">Pick the vehicle that fits</h2>
-      <div class="yard-nav"><button type="button" data-yard="-1" aria-label="Previous vehicles"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" /></svg></button><button type="button" data-yard="1" aria-label="Next vehicles"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" /></svg></button></div></div>
-    <ul class="yard-row" tabindex="0" aria-label="Vehicles">{vehicles.map(v => <li>
-      <img src={`/assets/fleet/${v.id}-1024.webp`} srcset={`/assets/fleet/${v.id}-640.webp 640w, /assets/fleet/${v.id}-1024.webp 1024w`} sizes="(max-width:700px) 84vw, 520px" width="1024" height="572" alt={v.name} loading="lazy" />
-      <div><h3>{v.name}</h3><p>{v.body}</p><p><b>Best for</b> {v.best.charAt(0).toLowerCase() + v.best.slice(1)}</p><button type="button" class="link" data-vehicle={v.name}>Add to cargo note</button></div>
-    </li>)}</ul>
-    <p class="wrap yard-foot">We confirm vehicle availability for each booking. Some equipment is operated by partners.</p>
-  </section>
+  <section class="garage" id="vehicles" aria-labelledby="yard-t"><div class="wrap">
+    <h2 class="h2" id="yard-t">Pick the vehicle that fits</h2>
+    <div class="stage" data-garage>
+      <div class="stage-view">{vehicles.map((v, i) => <img class:list={[{ on: i === 0 }]} src={`/assets/fleet/${v.id}-1024.webp`} width="1024" height="572" alt={i === 0 ? v.name : ''} loading={i ? 'lazy' : 'eager'} />)}</div>
+      <div class="stage-info" aria-live="polite"><h3 data-g="name">{vehicles[0].name}</h3><p data-g="body">{vehicles[0].body}</p><p><b>Best for</b> <span data-g="best">{vehicles[0].best.charAt(0).toLowerCase() + vehicles[0].best.slice(1)}</span></p><button type="button" class="btn btn-log" data-vehicle={vehicles[0].name}>Add to cargo note</button></div>
+      <div class="stage-pick" role="group" aria-label="Vehicles">{vehicles.map((v, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-name={v.name} data-body={v.body} data-best={v.best.charAt(0).toLowerCase() + v.best.slice(1)}><img src={`/assets/fleet/${v.id}-640.webp`} width="640" height="358" alt="" loading="lazy" /><span>{v.name}</span></button>)}</div>
+    </div>
+    <p class="fine">We confirm vehicle availability for each booking. Some equipment is operated by partners.</p>
+  </div></section>
 
   <section class="svc wrap" id="services">
     <h2 class="h2">Everything between origin and delivery</h2>
     {groups.map(g => <div class="svc-group" id={g.id}><div class="svc-name"><h3>{g.name}</h3><p>{g.intro}</p></div>
-      <div class="svc-list">{g.services.map(s => <details id={s.id} name="svc"><summary>{s.name}</summary><div class="svc-body"><Photo name={s.photo} sizes="(max-width:800px) 90vw, 380px" /><div><p>{s.text}</p><a class="link" target="_blank" rel="noopener" href={ask('logistics', `Hello Airzone Logistics, I would like to ask about ${s.name.toLowerCase().replace('gcc', 'GCC').replace('ata carnet', 'ATA Carnet').replace('dayana', 'Dayana')}.`)}>Ask about this on WhatsApp</a></div></div></details>)}</div></div>)}
+      <div class="svc-list">{g.services.map(s => <details id={s.id} name="svc" data-peek={s.photo}><summary>{s.name}</summary><div class="svc-body"><Photo name={s.photo} sizes="(max-width:800px) 90vw, 380px" /><div><p>{s.text}</p><a class="link" target="_blank" rel="noopener" href={ask('logistics', `Hello Airzone Logistics, I would like to ask about ${s.name.toLowerCase().replace('gcc', 'GCC').replace('ata carnet', 'ATA Carnet').replace('dayana', 'Dayana')}.`)}>Ask about this on WhatsApp</a></div></div></details>)}</div></div>)}
   </section>
 
   <RouteMap />
 
-  <section class="steps">
-    <Photo name="customs-clearance-cover" sizes="(max-width:900px) 100vw, 50vw" />
-    <div class="steps-copy">
-      <h2 class="h2">From enquiry to delivery</h2>
-      <ol>
-        <li><h3>You send the details</h3><p>Cargo, route, dates and any special handling.</p></li>
-        <li><h3>We plan and quote</h3><p>Vehicle, storage and customs steps are matched, then confirmed in writing.</p></li>
-        <li><h3>We coordinate the move</h3><p>One team handles loading, border documents, storage and delivery with you.</p></li>
-        <li><h3>We keep you informed</h3><p>You get updates at the agreed stages until the cargo arrives.</p></li>
-      </ol>
-      <p class="fine">Customs release, duties and inspection times are decided by the authorities.</p>
-    </div>
-  </section>
+  <section class="story" aria-labelledby="story-t"><div class="wrap story-in">
+    <div class="story-view" aria-hidden="true">{['customs-clearance-cover', 'container-yard', 'semi-truck-open-road', 'warehousing-cover'].map((p, i) => <div class:list={[{ on: i === 0 }]}><Photo name={p} sizes="(max-width:900px) 100vw, 50vw" alt="" /></div>)}</div>
+    <div class="story-copy"><h2 class="h2" id="story-t">From enquiry to delivery</h2>
+      <ol><li class="on"><h3>You send the details</h3><p>Cargo, route, dates and any special handling.</p></li><li><h3>We plan and quote</h3><p>Vehicle, storage and customs steps are matched, then confirmed in writing.</p></li><li><h3>We coordinate the move</h3><p>One team handles loading, border documents, storage and delivery with you.</p></li><li><h3>We keep you informed</h3><p>You get updates at the agreed stages until the cargo arrives.</p></li><i class="grow" aria-hidden="true"></i></ol>
+      <p class="fine">Customs release, duties and inspection times are decided by the authorities.</p></div>
+  </div></section>
+
+  <div class="peek" aria-hidden="true">{all.map(s => <div data-for={s.photo}><Photo name={s.photo} sizes="300px" alt="" /></div>)}</div>
 
   <Faq title="Common questions" items={faqs} />
 </Base>

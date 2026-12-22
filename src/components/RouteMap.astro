@@ -14,9 +14,9 @@ const stops = [
     <g fill="none" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
       <path class="gcc" d="M480 280V60M700 180H860M480 280H860M740 280L860 400H980V510" />
       <path class="ksa" d="M120 400H360L480 280H600L700 180V90" />
-      <path class="run" d="M120 400H360L480 280H600L700 180V90" pathLength="100" />
     </g>
-    {stops.map(s => <g>{s.wh ? <rect x={s.x - 15} y={s.y - 15} width="30" height="30" class="wh" /> : <circle cx={s.x} cy={s.y} r="13" class="ring" />}<text x={s.x + (s.dx ?? -15)} y={s.y + s.dy} text-anchor={s.a}>{s.n}</text></g>)}
+    <g class="mover"><circle r="17" /><path d="M-7 -4h8v8h-8zM2 -1h4l3 3v2h-7z" /></g>
+    {stops.map(s => <g class="stop">{s.wh ? <rect x={s.x - 15} y={s.y - 15} width="30" height="30" class="wh" /> : <circle cx={s.x} cy={s.y} r="13" class="ring" />}<text x={s.x + (s.dx ?? -15)} y={s.y + s.dy} text-anchor={s.a}>{s.n}</text></g>)}
   </svg>
   <ul class="route-key"><li><i class="wh"></i>Warehousing and road transport</li><li><i class="ring"></i>Cross-border road delivery</li></ul>
   <p class="fine">Schematic, not to scale. Each route is confirmed before work begins.</p>

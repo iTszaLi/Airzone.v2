@@ -7,7 +7,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const menu = $<HTMLDialogElement>('#menu'), mb = $('.menu-btn');
 mb?.addEventListener('click', () => { menu?.showModal(); mb.setAttribute('aria-expanded', 'true'); });
 menu?.addEventListener('close', () => mb?.setAttribute('aria-expanded', 'false'));
-$('[data-close]')?.addEventListener('click', () => menu?.close());
+$('[data-close]')?.addEventListener('click', () => { if (!menu || calm) return menu?.close(); menu.classList.add('bye'); setTimeout(() => { menu.classList.remove('bye'); menu.close(); }, 260); });
 
 // Contact dock
 const dock = $('[data-dock]'), db = $('.dock-btn'), dp = $('#dock-panel');
@@ -16,32 +16,9 @@ db?.addEventListener('click', () => setDock(!!dp?.hidden));
 document.addEventListener('click', e => { if (!dock?.contains(e.target as Node)) setDock(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && dp && !dp.hidden) { setDock(false); db?.focus(); } });
 
-// Homepage: the swoosh leans away from the side being pointed at or focused
-const split = $('[data-split]');
-if (split) {
-  const lean = (v: string) => { split.dataset.lean = v; };
-  $$('[data-side]', split).forEach(s => {
-    s.addEventListener('pointerenter', e => { if ((e as PointerEvent).pointerType === 'mouse') lean(s.dataset.side!); });
-    s.addEventListener('focusin', () => lean(s.dataset.side!));
-  });
-  split.addEventListener('pointerleave', () => lean(''));
-  split.addEventListener('focusout', () => lean(''));
-}
-
-// Homepage: photo follows the row being pointed at
-const needs = $('[data-needs]');
-if (needs) {
-  const views = $$('.needs-view > div', needs);
-  $$('a[data-photo]', needs).forEach(a => ['pointerenter', 'focus'].forEach(ev => a.addEventListener(ev, () => views.forEach((v, i) => v.classList.toggle('on', i === Number(a.dataset.photo))))));
-}
-
 // Open the service named in the address
 const openHash = () => { const d = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null; if (d instanceof HTMLDetailsElement) { d.open = true; d.scrollIntoView({ block: 'center' }); } };
 addEventListener('hashchange', openHash); openHash();
-
-// Vehicle row
-const yard = $('.yard-row');
-$$('[data-yard]').forEach(b => b.addEventListener('click', () => yard?.scrollBy({ left: Number(b.dataset.yard) * (yard.firstElementChild!.clientWidth), behavior: calm ? 'auto' : 'smooth' })));
 
 // Cargo note and boarding pass
 const bars = (el: Element | null, text: string) => {
@@ -80,6 +57,16 @@ if (form) {
 }
 const toForm = (name: string, value: string) => { const f = field(name); if (!f || !form) return; f.value = value; f.removeAttribute('aria-invalid'); sync(); form.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); f.focus({ preventScroll: true }); };
 $$('[data-vehicle]').forEach(b => b.addEventListener('click', () => toForm('vehicle', b.dataset.vehicle!)));
+const garage = $('[data-garage]');
+if (garage) {
+  const picks = $$<HTMLButtonElement>('.stage-pick button', garage), pics = $$<HTMLImageElement>('.stage-view img', garage);
+  picks.forEach((p, n) => p.addEventListener('click', () => {
+    picks.forEach(x => x.setAttribute('aria-pressed', String(x === p)));
+    pics.forEach((x, i) => { x.classList.toggle('on', i === n); x.alt = i === n ? p.dataset.name! : ''; });
+    (['name', 'body', 'best'] as const).forEach(k => { $(`[data-g=${k}]`, garage)!.textContent = p.dataset[k]!; });
+    $('[data-vehicle]', garage)!.dataset.vehicle = p.dataset.name;
+  }));
+}
 $$('[data-purpose]').forEach(b => b.addEventListener('click', () => toForm('purpose', b.dataset.purpose!)));
 $$('.link[data-place]').forEach(b => b.addEventListener('click', () => toForm('to', b.dataset.place!)));
 $<HTMLFormElement>('[data-lookup]')?.addEventListener('submit', e => { e.preventDefault(); send('wa', logistics, '', `Hello Airzone Logistics, please send me an update on shipment ${$<HTMLInputElement>('#ref')!.value.trim()}.`); });

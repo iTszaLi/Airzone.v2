@@ -29,4 +29,5 @@ Requires Node 22.12 or newer. On Vercel, import the repository and keep the defa
 - The shipment lookup sends a WhatsApp message to the logistics team. It is not live tracking.
 - Every page has a `noindex` tag so this proposal does not compete with the current site. Remove it in `src/layouts/Base.astro` before launch.
 - English only for now. There is no privacy notice or terms page yet.
+- Animations are listed in `docs/ANIMATIONS.md`. Working rules for Claude Code are in `CLAUDE.md`.
 - Photo licences require credit, so keep the `/credits` page.
