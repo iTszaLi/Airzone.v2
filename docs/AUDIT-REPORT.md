@@ -70,7 +70,7 @@ Not tested: real iPhones and Android phones, Safari, screen readers used by a pe
 | Which GCC road routes are actually run | Logistics |
 | Authority to arrange Umrah and visa help, and the travel licence | Travel |
 | CR and VAT numbers, office hours | Management |
-| Written permission for the six photos supplied by chat (Turkey, Maldives, France, Malaysia, UK, and the container port, which also shows other companies' names: Maersk, MSC, Hanjin), and for the Eiffel Tower lit at night, whose lighting has its own rights | Management |
+| Written permission for the six photos supplied by chat (Turkey, Maldives, France, Malaysia, UK, and the container port, which also shows another company's name: HMM), and for the Eiffel Tower lit at night, whose lighting has its own rights | Management |
 | Privacy notice and terms | Saudi lawyer |
 | Arabic wording | Native reader |
 | Real photos of Airzone trucks, stores and staff | Management |

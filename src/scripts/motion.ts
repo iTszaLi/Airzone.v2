@@ -64,7 +64,7 @@ const start = () => {
   $$('.abt-photo').forEach(p => gsap.from(p, { clipPath: 'ellipse(24% 14% at 50% 60%)', ease: 'none', scrollTrigger: { trigger: p, start: 'top 95%', end: 'top 15%', scrub: .6 } }));
   // Depth
   // Moves less and zooms less than the others, so the port photo stays sharp
-  $$('.lhero-img').forEach(i => gsap.fromTo(i, { yPercent: 0, scale: 1.04, transformOrigin: '50% 0%' }, { yPercent: 5, scale: 1.04, ease: 'none', scrollTrigger: { trigger: i.parentElement, start: 'top top', end: 'bottom top', scrub: true } }));
+  const flip = document.documentElement.dir === 'rtl' ? -1.04 : 1.04; $$('.lhero-img').forEach(i => gsap.fromTo(i, { yPercent: 0, rotation: 0, scaleX: flip, scaleY: 1.04, transformOrigin: '50% 0%' }, { yPercent: 5, rotation: 0, scaleX: flip, scaleY: 1.04, ease: 'none', scrollTrigger: { trigger: i.parentElement, start: 'top top', end: 'bottom top', scrub: true } }));
   $$('.ideas img, .abt-photo img, .pass-sky').forEach(i => gsap.fromTo(i, { yPercent: -7, scale: 1.16 }, { yPercent: 7, scale: 1.16, ease: 'none', scrollTrigger: { trigger: i.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
   $$('.note').forEach(n => gsap.from(n, { rotateY: -18, x: 90, opacity: 0, transformPerspective: 1300, duration: 1.4, delay: .15, clearProps: 'transform,opacity' }));
   $$('.stage, .pass').forEach(n => gsap.from(n, { rotateX: 24, y: 90, transformPerspective: 1300, transformOrigin: '50% 0%', ease: 'none', scrollTrigger: { trigger: n, start: 'top 100%', end: 'top 45%', scrub: .5 } }));

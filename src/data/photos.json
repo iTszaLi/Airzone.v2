@@ -309,12 +309,12 @@
   "credit": "Supplied by Airzone Group",
   "license": "Licence to be confirmed before launch"
  },
- "port-terminal": {
+ "ship-at-berth": {
   "w": 2200,
-  "h": 1760,
+  "h": 1465,
   "wide": 2200,
-  "alt": "Container ship being loaded by red cranes at a port",
-  "altAr": "سفينة حاويات تُحمَّل برافعات حمراء في ميناء",
+  "alt": "Loaded container ship at a berth under blue cranes",
+  "altAr": "سفينة حاويات محمّلة على الرصيف تحت رافعات زرقاء",
   "credit": "Supplied by Airzone Group",
   "license": "Licence to be confirmed before launch",
   "xl": 3200
