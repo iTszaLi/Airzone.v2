@@ -5,7 +5,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props, T = pair(lang), L = to(lang);
 ---
 <div class="docs">
-  <article class="doc doc-log"><img src="/assets/brand/airzone-logistics-logo-640.webp" width="640" height="164" alt="Airzone Logistics Services Est" loading="lazy" />
+  <article class="doc doc-log"><img class="dk" src="/assets/brand/airzone-logistics-wide-960.webp" width="960" height="314" alt="Airzone Logistics" loading="lazy" />
     <p>{T('Quotes, customs, freight, transport and storage.', 'عروض الأسعار والجمارك والشحن والنقل والتخزين.')}</p>
     <dl><div><dt>{T('Call', 'اتصال')}</dt><dd><a href={l.phone.href}><bdi dir="ltr">{l.phone.label}</bdi></a></dd></div><div><dt>{T('WhatsApp', 'واتساب')}</dt><dd><a href={hello('logistics', lang)} target="_blank" rel="noopener"><bdi dir="ltr">{l.whatsappLabel}</bdi></a></dd></div><div><dt>{T('Email', 'البريد')}</dt><dd><a href={`mailto:${l.email}`}>{l.email}</a></dd></div><div><dt>{T('Warehousing', 'التخزين')}</dt><dd>{T('Riyadh, Dammam, Jeddah, Jubail', 'الرياض، الدمام، جدة، الجبيل')}</dd></div></dl>
     <a class="btn" href={L('/logistics#note')}>{T('Request a logistics quote', 'اطلب عرض سعر لوجستي')}</a></article>

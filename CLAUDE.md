@@ -10,7 +10,8 @@ The group has two businesses, and the site must always present both:
 ## Rules from the owner
 
 - Group slogan (22 Dec 2026): "Moving Business. Connecting Journeys." / "نحرّك الأعمال. ونربط الرحلات." on the opening screen, footer and About page. It replaced "One group. Many possibilities."
-- Same logos, phone numbers, WhatsApp numbers and emails as the current site. They live only in `src/data/contacts.ts`. Never change a phone or WhatsApp number. Set by the owner on 22 Dec 2026 (replaces an earlier choice that day): Logistics calls use +966 58 367 1739; Logistics WhatsApp is +966 50 226 0256.
+- Airzone Logistics has a new logo (22 Dec 2026): pin, plane and orange sweep. Files: `brand/airzone-logistics-wide-960.webp` (same artwork arranged sideways, for the site, always on a dark `.dk` plate) and `airzone-logistics-square-640.png` (as supplied). On white surfaces the word AIRZONE is dark blue. The old globe logo must not come back, also not inside photos. Group and Travel logos are unchanged.
+- Same Group and Travel logos, phone numbers, WhatsApp numbers and emails as the current site. They live only in `src/data/contacts.ts`. Never change a phone or WhatsApp number. Set by the owner on 22 Dec 2026 (replaces an earlier choice that day): Logistics calls use +966 58 367 1739; Logistics WhatsApp is +966 50 226 0256.
 - The look must be modern, cinematic and full of motion. The first version (white, flat, static) was rejected as "plain and old".
 - The owner asked for the 40 animations listed in `docs/ANIMATIONS.md`. Keep them working, except the custom cursor, which the owner had removed.
 - The owner removed exhibition cargo and ATA Carnet from the services, and the phone number from the top bar (22 Dec 2026). Do not add them back.

@@ -4,11 +4,11 @@ import { pair, to, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props, T = pair(lang), L = to(lang), B = '/assets/brand/';
 const rows = [
-  { w: 'log', logo: 'airzone-logistics-logo-640.webp', lw: 640, lh: 164, alt: 'Airzone Logistics Services Est', title: T('Our logistics services', 'خدماتنا اللوجستية'), href: '/logistics#services', link: T('See all logistics services', 'كل الخدمات اللوجستية'), items: [T('Customs clearance', 'التخليص الجمركي'), T('GCC road freight', 'الشحن البري الخليجي'), T('Warehousing', 'التخزين'), T('Air freight', 'الشحن الجوي'), T('Sea freight', 'الشحن البحري'), T('Heavy transport', 'النقل الثقيل'), T('Local delivery', 'التوصيل المحلي')] },
+  { w: 'log', logo: 'airzone-logistics-wide-960.webp', lw: 960, lh: 314, alt: 'Airzone Logistics', title: T('Our logistics services', 'خدماتنا اللوجستية'), href: '/logistics#services', link: T('See all logistics services', 'كل الخدمات اللوجستية'), items: [T('Customs clearance', 'التخليص الجمركي'), T('GCC road freight', 'الشحن البري الخليجي'), T('Warehousing', 'التخزين'), T('Air freight', 'الشحن الجوي'), T('Sea freight', 'الشحن البحري'), T('Heavy transport', 'النقل الثقيل'), T('Local delivery', 'التوصيل المحلي')] },
   { w: 'trv', logo: 'airzone-travel-logo-320.webp', lw: 320, lh: 268, alt: 'Airzone Travel and Tourism', title: T('Our travel and tourism services', 'خدماتنا في السفر والسياحة'), href: '/travel#services', link: T('See all travel services', 'كل خدمات السفر'), items: [T('Flights', 'الطيران'), T('Hotels', 'الفنادق'), T('Holiday packages', 'باقات العطلات'), T('Umrah travel', 'سفر العمرة'), T('Corporate travel', 'سفر الشركات'), T('Visa guidance', 'إرشادات التأشيرات'), T('Airport transfers', 'التنقل من المطار'), T('Travel insurance', 'تأمين السفر')] },
 ];
 ---
 <div class="strips">{rows.map(r => <section class:list={['strip', r.w]} aria-label={r.title}>
-  <div class="wrap strip-head"><img class="plate" src={B + r.logo} width={r.lw} height={r.lh} alt={r.alt} /><h2>{r.title}</h2><a class="link" href={L(r.href)}>{r.link}</a></div>
+  <div class="wrap strip-head"><img class={r.w === 'log' ? 'plate dk' : 'plate'} src={B + r.logo} width={r.lw} height={r.lh} alt={r.alt} /><h2>{r.title}</h2><a class="link" href={L(r.href)}>{r.link}</a></div>
   <div class="mq"><div class="mq-track">{[0, 1, 2, 3].map(c => <ul aria-hidden={c ? 'true' : undefined}>{r.items.map(x => <li dir="auto">{x}</li>)}</ul>)}</div></div>
 </section>)}</div>

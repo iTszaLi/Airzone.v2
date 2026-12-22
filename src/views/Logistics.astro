@@ -21,7 +21,7 @@ const steps = [[T('You send the details', 'ترسل التفاصيل'), T('Cargo
         <form class="lookup" id="update" data-lookup><label for="ref">{T('Already shipping with us? Ask for an update', 'لديك شحنة معنا؟ اطلب تحديثاً')}</label><div><input id="ref" name="ref" placeholder={T('Your shipment reference', 'رقم مرجع شحنتك')} autocomplete="off" maxlength="40" aria-describedby="ref-hint" required /><button>{T('Ask on WhatsApp', 'اسأل عبر واتساب')}</button></div><p class="doc-hint" id="ref-hint">{T('This sends your reference to our logistics team, and a person replies with the latest status. It is not live tracking.', 'يرسل هذا الرقم إلى فريق اللوجستية ويرد عليك أحد الموظفين بآخر حالة. هذه ليست خدمة تتبع مباشر.')}</p></form>
       </div>
       <form class="note" id="note" data-doc="logistics" novalidate>
-        <div class="note-top"><img src="/assets/brand/airzone-logistics-logo-640.webp" width="640" height="164" alt="Airzone Logistics Services Est" /><b>{T('Cargo note', 'بطاقة الشحنة')}</b></div>
+        <div class="note-top"><img class="dk" src="/assets/brand/airzone-logistics-wide-960.webp" width="960" height="314" alt="Airzone Logistics" /><b>{T('Cargo note', 'بطاقة الشحنة')}</b></div>
         <div class="note-route"><label>{T('From', 'من')}<input name="from" placeholder={T('City or port', 'المدينة')} autocomplete="off" maxlength="80" required /></label><svg class="flip" viewBox="0 0 60 24" aria-hidden="true"><path d="M2 12h50M44 4l9 8-9 8" fill="none" stroke="currentColor" stroke-width="3" /></svg><label>{T('To', 'إلى')}<input name="to" placeholder={T('City or port', 'المدينة')} autocomplete="off" maxlength="80" required /></label></div>
         <div class="note-grid">
           <label class="w2">{T('Service', 'الخدمة')}<select name="service"><option value="">{T('Not sure yet', 'لم أحدد بعد')}</option>{all.map(s => <option data-id={s.id}>{s.name}</option>)}</select></label>
@@ -66,7 +66,7 @@ const steps = [[T('You send the details', 'ترسل التفاصيل'), T('Cargo
   <RouteMap lang={lang} />
 
   <section class="story" aria-labelledby="story-t"><div class="wrap story-in">
-    <div class="story-view" aria-hidden="true">{['customs-clearance-cover', 'container-yard', 'semi-truck-open-road', 'warehousing-cover'].map((p, i) => <div class:list={[{ on: i === 0 }]}><Photo name={p} sizes="(max-width:900px) 100vw, 50vw" alt="" /></div>)}</div>
+    <div class="story-view" aria-hidden="true">{['customs-officer', 'container-yard', 'semi-truck-open-road', 'warehouse-aisle'].map((p, i) => <div class:list={[{ on: i === 0 }]}><Photo name={p} sizes="(max-width:900px) 100vw, 50vw" alt="" /></div>)}</div>
     <div class="story-copy"><h2 class="h2" id="story-t">{T('From enquiry to delivery', 'من الاستفسار إلى التسليم')}</h2>
       <ol>{steps.map(([h, p], i) => <li class:list={[{ on: i === 0 }]}><h3>{h}</h3><p>{p}</p></li>)}<i class="grow" aria-hidden="true"></i></ol>
       <p class="fine">{T('Customs release, duties and inspection times are decided by the authorities.', 'الفسح الجمركي والرسوم وأوقات المعاينة تحددها الجهات المختصة.')}</p></div>

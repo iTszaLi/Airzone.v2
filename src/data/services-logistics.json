@@ -1,7 +1,7 @@
 [
  {
   "slug": "customs-clearance",
-  "photo": "customs-clearance-cover",
+  "photo": "customs-officer",
   "service": "customs-clearance",
   "related": [
    "customs-documentation",
@@ -1944,7 +1944,7 @@
  },
  {
   "slug": "warehousing",
-  "photo": "warehousing-cover",
+  "photo": "warehouse-aisle",
   "service": "warehousing",
   "related": [
    "container-destuffing",

@@ -1,5 +1,5 @@
 {
- "customs-clearance-cover": {
+ "customs-officer": {
   "w": 1024,
   "h": 572,
   "alt": "Airzone Logistics customs-clearance inspection at a shipping container terminal",
@@ -7,7 +7,7 @@
   "credit": "Airzone Logistics Services Est",
   "license": "Supplied by Airzone Logistics"
  },
- "warehousing-cover": {
+ "warehouse-aisle": {
   "w": 1024,
   "h": 572,
   "alt": "Modern logistics warehouse with pallet racks, stored cargo and forklifts",
@@ -251,7 +251,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "source": "https://commons.wikimedia.org/wiki/File:Helsinki_airport_departure_hall_1.jpg"
  },
- "airzone-truck-card": {
+ "logistics-truck-card": {
   "w": 1400,
   "h": 1213,
   "alt": "White Airzone Logistics truck on a desert highway",

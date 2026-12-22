@@ -9,7 +9,7 @@ const { lang } = Astro.props, T = pair(lang), L = to(lang), other = twin(Astro.u
 const here = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/', cur = (h: string) => (here === L(h) ? 'page' as const : h !== '/' && here.startsWith(`${L(h)}/`) ? 'true' as const : undefined);
 const { groups } = getLogistics(lang), { services } = getTravel(lang);
 const menus = [
-  { href: '/logistics', name: T('Logistics', 'اللوجستية'), logo: 'airzone-logistics-logo-640.webp', w: 640, h: 164, alt: 'Airzone Logistics Services Est', photo: 'airzone-truck-card', cta: T('Request a quote', 'اطلب عرض سعر'), ctaHref: '/logistics#note', cols: groups.map(g => ({ title: g.name, links: g.services.flatMap(s => pagesFor[s.id].map(p => [pageName('logistics', p, lang), `/logistics/${p}`])) })) },
+  { href: '/logistics', name: T('Logistics', 'اللوجستية'), logo: 'airzone-logistics-wide-960.webp', w: 960, h: 314, alt: 'Airzone Logistics', photo: 'logistics-truck-card', cta: T('Request a quote', 'اطلب عرض سعر'), ctaHref: '/logistics#note', cols: groups.map(g => ({ title: g.name, links: g.services.flatMap(s => pagesFor[s.id].map(p => [pageName('logistics', p, lang), `/logistics/${p}`])) })) },
   { href: '/travel', name: T('Travel', 'السفر'), logo: 'airzone-travel-logo-320.webp', w: 320, h: 268, alt: 'Airzone Travel and Tourism', photo: 'airliner-over-island', cta: T('Plan a trip', 'خطط لرحلة'), ctaHref: '/travel#pass', cols: [{ title: T('Services', 'الخدمات'), links: services.map((s, i) => [s.name, travelPageAt[i] ? `/travel/${travelPageAt[i]}` : '/travel#services']) }, { title: T('Start here', 'ابدأ من هنا'), links: [[T('Destinations', 'الوجهات'), '/travel#windows'], [T('Suggested trips', 'رحلات مقترحة'), '/travel#ideas'], [T('Trip request', 'طلب رحلة'), '/travel#pass']] }] },
 ];
 ---
@@ -20,7 +20,7 @@ const menus = [
     <li><a href={L('/')} aria-current={cur('/')}>{T('Home', 'الرئيسية')}</a></li>
     {menus.map((m, i) => <li class:list={['has-mega', i ? 'trv' : 'log']}><a href={L(m.href)} aria-current={cur(m.href)}>{m.name}</a><button type="button" class="mega-btn" aria-expanded="false" aria-controls={`mega-${i}`} aria-label={T(`${m.name} services`, `خدمات ${m.name}`)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></button>
       <div class="mega" id={`mega-${i}`}><div class="mega-in"><div class="mega-cols">{m.cols.map(c => <div><h2>{c.title}</h2>{c.links.map(([t, h]) => <a href={L(h)}>{t}</a>)}</div>)}</div>
-        <a class="mega-card" href={L(m.ctaHref)}><Photo name={m.photo} sizes="280px" alt="" /><img class="plate" src={`/assets/brand/${m.logo}`} width={m.w} height={m.h} alt={m.alt} loading="lazy" /><span>{m.cta}</span></a></div></div></li>)}
+        <a class="mega-card" href={L(m.ctaHref)}><Photo name={m.photo} sizes="280px" alt="" /><img class={m.logo.includes('logistics') ? 'plate dk' : 'plate'} src={`/assets/brand/${m.logo}`} width={m.w} height={m.h} alt={m.alt} loading="lazy" /><span>{m.cta}</span></a></div></div></li>)}
     <li><a href={L('/about')} aria-current={cur('/about')}>{T('About', 'من نحن')}</a></li>
     <li><a href={L('/contact')} aria-current={cur('/contact')}>{T('Contact', 'تواصل')}</a></li>
   </ul></nav>
